@@ -82,22 +82,10 @@ h1{font-size:clamp(56px,6.95vw,100px);line-height:.92;letter-spacing:-.035em;fon
 .brief h2{white-space:nowrap}
 .questpic{position:relative;background:var(--graphite);overflow:hidden;min-height:480px}
 .questpic img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.questpic[data-file="screen"]{background:var(--black)}
-.questpic[data-file="screen"] img{object-fit:contain;object-position:50% 0;inset:0;height:100%}
-.quest-start{position:absolute;inset:auto 0 0;min-height:16%;align-items:center;justify-content:center;display:none;background:var(--panel);color:var(--cream);font:var(--mono);letter-spacing:.08em;text-transform:uppercase}
-.quest-start:hover{background:var(--hi)}
-.quest-start:focus-visible{outline-offset:-4px}
-.questpic[data-file="screen"] .quest-start{display:flex}
-.questpic[data-file="devices"] img{object-fit:contain;padding:32px}
-.questpic figcaption{position:absolute;bottom:16px;left:16px;display:flex;align-items:center;padding:8px 16px;gap:10px;background:var(--panel);color:var(--cream);border-radius:var(--r)}
-.questpic[data-file="screen"] figcaption{display:none}
 .steps{margin:40px 0 24px}
 .steps li{border-top:1px solid var(--line);padding-block:16px}
-.steps button{display:flex;align-items:center;width:100%;font-size:clamp(22px,1.85vw,27px);letter-spacing:-.02em;gap:24px}
-.steps button span{font:26px/1 'Astra Forma Round','Astra Forma';color:var(--muted);width:24px}
-.steps button:after{content:"↗";font:20px/1 Arial;margin-left:auto}
-.steps button[aria-pressed=true]:after{transform:rotate(45deg)}
-.steps button:hover{opacity:.7}
+.steps h3{display:flex;align-items:center;width:100%;font-size:clamp(22px,1.85vw,27px);letter-spacing:-.02em;gap:24px}
+.steps h3 span{font:26px/1 'Astra Forma Round','Astra Forma';color:var(--muted);width:24px}
 .steps p{overflow-wrap:anywhere;margin:6px 0 0 48px;max-width:48ch;color:var(--muted)}
 .textlink{width:fit-content;gap:16px;border-bottom:1px solid var(--muted);font-size:18px}
 .textlink .icon{width:18px;height:18px}
@@ -303,9 +291,9 @@ h1 br{display:none}
 h2{font-size:clamp(30px,8.5vw,44px)}
 .lead{margin-top:16px}
 .steps{margin:24px 0 8px}
-.steps button{gap:12px}
+.steps h3{gap:12px}
 .steps p{margin-left:36px}
-.questpic{height:clamp(320px,110vw,470px);order:0}
+.quest-grid .questpic{display:none}
 
 .mapbox{height:clamp(400px,120vw,550px)}
 .atlas{height:95%}
@@ -407,9 +395,6 @@ footer.band{padding-bottom:20px}
 @media(min-width:721px) and (max-width:950px){.satellite{float:none;width:100%;height:108px;margin:0 0 16px}.story h3{font-size:24px}}
 @media(max-width:720px){.satellite{height:124px}.story h3{font-size:24px}.day li,.guest h3,.story{overflow-wrap:anywhere}}
 @media(max-width:370px){.satellite{float:none;width:100%;height:144px;margin:0 0 16px}}
-.questpic{container-type:inline-size}
-.questpic[data-file="screen"] img{height:min(100%,162cqw);top:auto;bottom:0}
-.quest-start{height:min(16%,26cqw);min-height:0}
 @media(min-width:721px) and (max-width:1070px){.questpic{align-self:center;aspect-ratio:.63;width:100%;min-height:0}}
 @media(max-width:360px){.steps p{margin-left:0}.steps li,.day li{hyphens:auto}.steps p{overflow-wrap:anywhere}}
 
@@ -486,7 +471,7 @@ h3{letter-spacing:-.035em}
 .date span{font-weight:900;font-size:clamp(36px,4.1vw,60px);letter-spacing:-.045em}
 .date{font-weight:500;font-size:clamp(17px,1.7vw,24px)}
 .time{font-size:clamp(16px,1.48vw,21px);line-height:1.35;letter-spacing:-.045em;font-weight:700;font-variant-numeric:tabular-nums}
-.steps button span,.pin{font-size:18px;font-weight:700}
+.steps h3 span,.pin{font-size:18px;font-weight:700}
 .hours span{font-weight:700;letter-spacing:-.04em}
 .launch{background:linear-gradient(112deg,var(--steel),var(--deep))}
 .notice{background:var(--sky)}
@@ -515,7 +500,7 @@ h1,.date,.time{font-variant-numeric:tabular-nums}
  .filters button{font-size:13px;padding:10px}
  .where{font-size:15px}
  .timer{gap:6px}
- .steps button span{font-size:18px}
+ .steps h3 span{font-size:18px}
  .lead,.steps p,.day small{letter-spacing:-.02em}
  #merch h2{font-size:clamp(22px,6.6vw,36px)}
 }
@@ -547,9 +532,8 @@ header nav{margin-left:auto}
 #mode-list button:hover{background:var(--tile)}
 #mode-list button:hover:before{background:var(--fg)}
 /* Нумерация шагов и залов */
-.steps button span{width:36px;flex:none;aspect-ratio:.866;display:grid;place-items:center;background:var(--tile);clip-path:var(--hex);font-size:15px;font-weight:700;color:var(--fg)}
-.steps button[aria-pressed=true] span,.steps button:hover span{background:var(--gold);color:var(--graphite)}
-.steps button{gap:16px}
+.steps h3 span{width:36px;flex:none;aspect-ratio:.866;display:grid;place-items:center;background:var(--tile);clip-path:var(--hex);font-size:15px;font-weight:700;color:var(--fg)}
+.steps h3{gap:16px}
 .steps p{margin-left:52px}
 .mapbox:before,.mapbox:after{content:'';position:absolute;inset:0;pointer-events:none}
 .mapbox:before{background:radial-gradient(var(--cream) .8px,transparent 1.15px) center/8px 8px;opacity:.38;mask-image:linear-gradient(130deg,#000,transparent 33%),linear-gradient(-54deg,#000,transparent 31%)}
@@ -567,8 +551,8 @@ header nav{margin-left:auto}
 @media(min-width:921px) and (max-width:1180px){header nav{gap:14px;font-size:14px}.theme{margin-left:12px}}
 @media(max-width:920px){.theme{margin-left:10px}.quick{margin-right:0}button.key.menu{order:5;margin-left:8px}.brand{margin-right:auto}}
 @media(max-width:720px){
- .steps button span{width:30px;font-size:14px}
- .steps button{gap:12px}.steps p{margin-left:42px}
+ .steps h3 span{width:30px;font-size:14px}
+ .steps h3{gap:12px}.steps p{margin-left:42px}
  .sun{width:36px;height:40px}.sun svg{width:26px}
  .theme{margin-left:5px}button.key.menu{margin-left:4px}
  .mapbox .pin,.mapbox .pin:hover,.mapbox .pin[aria-pressed=true]{width:clamp(24px,7vw,32px);height:clamp(28px,8vw,37px);font-size:15px}
@@ -1515,8 +1499,7 @@ html[data-theme] .light{--muted:var(--slate);--key-ink:var(--ink);--key-fill:var
 html[data-theme] .surface:not(.opening) .airlock .bolt,
 html[data-theme] .surface .airlock .left-leaf b{background:var(--slate);color:var(--cream)}
 html[data-theme] .surface .airlock:is(:hover,:focus-visible) .bolt{background:var(--gold);color:var(--night)}
-html[data-theme] .light .steps button span{background:#dfe2e2}
-html[data-theme] .steps button:is([aria-pressed=true],:hover) span{background:var(--gold);color:var(--night)}
+html[data-theme] .light .steps h3 span{background:#dfe2e2}
 html[data-theme] .notice,.hero .launch{background:linear-gradient(130deg,var(--slate),var(--metal-gray))}
 html[data-theme] .notice{--key-fill:var(--carbon)}
 html[data-theme] .hero .launch:hover{background:var(--slate)}
@@ -1676,7 +1659,6 @@ html[data-theme] .c-portrait .info-switch{--key-ink:var(--card-ink)}
 .m-emblem[data-icon='5']{--icon:url(data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3LjM1OTQiIGhlaWdodD0iMjcuMzU5NCIgdmlld0JveD0iMCAwIDI3LjM1OTQgMjcuMzU5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMjA4OyYjMTQ1OyYjMjA4OyYjMTg0OyYjMjA4OyYjMTkwOyYjMjA4OyYjMTkxOyYjMjA5OyYjMTI4OyYjMjA4OyYjMTg0OyYjMjA4OyYjMTg5OyYjMjA5OyYjMTMwOyYjMjA4OyYjMTgxOyYjMjA5OyYjMTI4OyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik02LjgzOTg0IDIwLjUxOTVINC41NTk5QzMuOTU1MjIgMjAuNTE5NSAzLjM3NTMgMjAuMjc5MyAyLjk0NzczIDE5Ljg1MTdDMi41MjAxNiAxOS40MjQyIDIuMjc5OTUgMTguODQ0MyAyLjI3OTk1IDE4LjIzOTZWMTIuNTM5N0MyLjI3OTk1IDExLjkzNSAyLjUyMDE2IDExLjM1NTEgMi45NDc3MyAxMC45Mjc1QzMuMzc1MyAxMC41IDMuOTU1MjIgMTAuMjU5OCA0LjU1OTkgMTAuMjU5OEgyMi43OTk1QzIzLjQwNDIgMTAuMjU5OCAyMy45ODQxIDEwLjUgMjQuNDExNiAxMC45Mjc1QzI0LjgzOTIgMTEuMzU1MSAyNS4wNzk0IDExLjkzNSAyNS4wNzk0IDEyLjUzOTdWMTguMjM5NkMyNS4wNzk0IDE4Ljg0NDMgMjQuODM5MiAxOS40MjQyIDI0LjQxMTYgMTkuODUxN0MyMy45ODQxIDIwLjI3OTMgMjMuNDA0MiAyMC41MTk1IDIyLjc5OTUgMjAuNTE5NUgyMC41MTk1IiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzIiIGQ9Ik02LjgzOTg0IDEwLjI1OThWMy40MTk5MkM2LjgzOTg0IDMuMTE3NTggNi45NTk5NSAyLjgyNzYzIDcuMTczNzMgMi42MTM4NEM3LjM4NzUyIDIuNDAwMDUgNy42Nzc0OCAyLjI3OTk1IDcuOTc5ODIgMi4yNzk5NUgxOS4zNzk2QzE5LjY4MTkgMi4yNzk5NSAxOS45NzE5IDIuNDAwMDUgMjAuMTg1NiAyLjYxMzg0QzIwLjM5OTQgMi44Mjc2MyAyMC41MTk1IDMuMTE3NTggMjAuNTE5NSAzLjQxOTkyVjEwLjI1OTgiIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjxwYXRoIGlkPSJWZWN0b3JfMyIgZD0iTTcuOTc5ODIgMTUuOTU5NkgxOS4zNzk2QzIwLjAwOTEgMTUuOTU5NiAyMC41MTk1IDE2LjQ3IDIwLjUxOTUgMTcuMDk5NlYyMy45Mzk1QzIwLjUxOTUgMjQuNTY5IDIwLjAwOTEgMjUuMDc5NCAxOS4zNzk2IDI1LjA3OTRINy45Nzk4MkM3LjM1MDIzIDI1LjA3OTQgNi44Mzk4NCAyNC41NjkgNi44Mzk4NCAyMy45Mzk1VjE3LjA5OTZDNi44Mzk4NCAxNi40NyA3LjM1MDIzIDE1Ljk1OTYgNy45Nzk4MiAxNS45NTk2WiIgc3Ryb2tlLXdpZHRoPSIyLjI3OTk1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0id2hpdGUiLz4KPC9nPgo8L3N2Zz4K)}
 .m-emblem[data-icon='6']{--icon:url(data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3LjM1OTQiIGhlaWdodD0iMjcuMzU5NCIgdmlld0JveD0iMCAwIDI3LjM1OTQgMjcuMzU5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMjA4OyYjMTU2OyYjMjA4OyYjMTc2OyYjMjA5OyYjMTI4OyYjMjA5OyYjMTI5Oy0zIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTI1LjA3OTQgMTMuNjc5N0MyNS4wNzk0IDE5Ljk3NTYgMTkuOTc1NiAyNS4wNzk0IDEzLjY3OTcgMjUuMDc5NEM3LjM4Mzc4IDI1LjA3OTQgMi4yNzk5NSAxOS45NzU2IDIuMjc5OTUgMTMuNjc5N0MyLjI3OTk1IDcuMzgzNzggNy4zODM3OCAyLjI3OTk1IDEzLjY3OTcgMi4yNzk5NUMxOS45NzU2IDIuMjc5OTUgMjUuMDc5NCA3LjM4Mzc4IDI1LjA3OTQgMTMuNjc5N1oiIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjxwYXRoIGlkPSJWZWN0b3JfMiIgZD0iTTEzLjY3OTQgMi4yNzk5NUMxMi4xNjc3IDMuNzkxNjUgMTEuMzE4NSA1Ljg0MTk1IDExLjMxODUgNy45Nzk4MkMxMS4zMTg1IDEwLjExNzcgMTIuMTY3NyAxMi4xNjggMTMuNjc5NCAxMy42Nzk3QzE1LjE5MTEgMTUuMTkxNCAxNy4yNDE0IDE2LjA0MDcgMTkuMzc5MyAxNi4wNDA3QzIxLjUxNzIgMTYuMDQwNyAyMy41Njc1IDE1LjE5MTQgMjUuMDc5MiAxMy42Nzk3IiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8L2c+Cjwvc3ZnPgo=)}
 .m-emblem[data-icon='7']{--icon:url(data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3LjM1OTQiIGhlaWdodD0iMjcuMzU5NCIgdmlld0JveD0iMCAwIDI3LjM1OTQgMjcuMzU5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMjA4OyYjMTYxOyYjMjA4OyYjMTkwOyYjMjA5OyYjMTQyOyYjMjA4OyYjMTgzOyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0yMy45Mzk1IDUuNjk5ODdDMjMuOTM5NSA3LjU4ODY0IDE5LjM0NiA5LjExOTc5IDEzLjY3OTcgOS4xMTk3OUM4LjAxMzM4IDkuMTE5NzkgMy40MTk5MiA3LjU4ODY0IDMuNDE5OTIgNS42OTk4N0MzLjQxOTkyIDMuODExMSA4LjAxMzM4IDIuMjc5OTUgMTMuNjc5NyAyLjI3OTk1QzE5LjM0NiAyLjI3OTk1IDIzLjkzOTUgMy44MTExIDIzLjkzOTUgNS42OTk4N1oiIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjxwYXRoIGlkPSJWZWN0b3JfMiIgZD0iTTMuNDE5OTIgNS42OTk4N1YyMS42NTk1QzMuNDE5OTIgMjIuNTY2NSA0LjUwMDg2IDIzLjQzNjQgNi40MjQ5NCAyNC4wNzc4QzguMzQ5MDIgMjQuNzE5MSAxMC45NTg2IDI1LjA3OTQgMTMuNjc5NyAyNS4wNzk0QzE2LjQwMDcgMjUuMDc5NCAxOS4wMTA0IDI0LjcxOTEgMjAuOTM0NCAyNC4wNzc4QzIyLjg1ODUgMjMuNDM2NCAyMy45Mzk1IDIyLjU2NjUgMjMuOTM5NSAyMS42NTk1VjUuNjk5ODciIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjwvZz4KPC9zdmc+Cg==)}
-.m-emblem[data-icon='8']{--icon:url(data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3LjM1OTQiIGhlaWdodD0iMjcuMzU5NCIgdmlld0JveD0iMCAwIDI3LjM1OTQgMjcuMzU5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9InJlYWxtZSI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik03Ljk3OTgyIDIuMjc5OTVIMTkuMzc5NkMyMC42Mzg3IDIuMjc5OTUgMjEuNjU5NSAzLjMwMDcyIDIxLjY1OTUgNC41NTk5VjIyLjc5OTVDMjEuNjU5NSAyNC4wNTg3IDIwLjYzODcgMjUuMDc5NCAxOS4zNzk2IDI1LjA3OTRINy45Nzk4MkM2LjcyMDY0IDI1LjA3OTQgNS42OTk4NyAyNC4wNTg3IDUuNjk5ODcgMjIuNzk5NVY0LjU1OTlDNS42OTk4NyAzLjMwMDcyIDYuNzIwNjQgMi4yNzk5NSA3Ljk3OTgyIDIuMjc5OTVaIiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzIiIGQ9Ik0xMy42Nzk3IDIwLjUxOTVIMTMuNjkxMSIgc3Ryb2tlLXdpZHRoPSIyLjI3OTk1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0id2hpdGUiLz4KPC9nPgo8L3N2Zz4K)}
 </style>
 <style>#halls{scroll-margin-top:calc(var(--head) + 32px)}
 .mission{margin-bottom:clamp(54px,7vw,110px)}
@@ -1723,7 +1705,6 @@ html[data-theme] .mapbox.volume{background:radial-gradient(ellipse at 65% 42%,#2
 [data-group="2"] .m-feature img{width:80%;height:88%;object-fit:contain;margin:auto}
 .m-track{position:relative;justify-content:center;gap:3px;margin:6px auto 0}
 .m-tile{font-size:14px;width:42px;height:36px;font-weight:550;position:relative;color:#4b5460;border-bottom:2px solid #1113}
-.m-tile.checked:before{content:'✓';position:absolute;top:-8px;left:0;right:0;color:#a34310}
 .m-tile:is([aria-pressed=true],:hover){border-color:#e57928;color:#101822;background:#ffffffa8}
 .m-info{padding:24px 6% 34px;gap:clamp(18px,2vw,32px);min-height:145px;justify-content:center}
 .m-status{color:#39424d;font-size:15px;white-space:nowrap;min-width:118px}
@@ -1733,7 +1714,7 @@ html[data-theme] .mapbox.volume{background:radial-gradient(ellipse at 65% 42%,#2
 .m-description h3{margin:0;font-size:clamp(20px,1.7vw,26px);letter-spacing:-.02em;line-height:1.07}
 .m-description p{margin:7px 0 0;font-size:clamp(15px,1.25vw,18px);color:#445262;line-height:1.25}
 .m-action{white-space:nowrap;color:#fff;background:#222d38;min-height:46px}
-.m-action:is(:hover,[aria-pressed=true]){background:#374f61}
+.m-action:hover{background:#374f61}
 .m-arrows button.key{position:absolute;top:42%;left:3%;z-index:3;transform:translateY(-50%);background:#e8e9eb}
 .m-arrows button.key+button{left:auto;right:3%}
 .mission button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
@@ -1856,37 +1837,26 @@ html[data-theme] .mapbox.volume{background:radial-gradient(ellipse at 65% 42%,#2
  content:'';position:absolute;top:111%;left:calc(50% - 5cqw);width:10cqw;height:1.2cqw;
  background:linear-gradient(90deg,#647888 0 42%,transparent 42% 53%,var(--tone) 53% 73%,transparent 73% 80%,#eb823d 80%);
 }
-.m-node[data-offset].checked:not([data-offset="0"]):after{
- content:'✓ 100%';left:0;width:100%;background:none;color:#b24b13;text-align:center;font:600 max(34px,3cqw)/1 'Astra Forma Axis Mono',monospace
-}
 [data-group="0"] .m-info{
- padding:1.6cqw 4cqw 2cqw;min-height:136px;display:grid;grid-template-columns:1fr 50% 1fr;gap:12px;
+ padding:1.6cqw 4cqw 2cqw;min-height:136px;display:grid;grid-template-columns:min(100%,680px);justify-content:center;
 }
 [data-group="0"] .m-description{width:100%;padding:0;text-align:center;border:none;align-self:start}
 .m-index{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 [data-group="0"] .m-description h3{font-size:clamp(18px,1.7cqw,23px)}
 [data-group="0"] .m-description p{font-size:clamp(14px,1.18cqw,16px);line-height:1.3;margin:5px auto 0}
 [data-group="0"] .m-description .m-story{max-width:49ch;color:var(--ink-map);text-wrap:balance}
-[data-group="0"] .m-status strong{font:500 clamp(31px,3.7cqw,50px)/1 'Astra Forma Round';color:var(--ink-map)}
-[data-group="0"] .m-status span{font-size:14px}
-[data-group="0"] .m-action{justify-self:end;border-radius:0;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);padding:15px 23px}
-[data-group="0"] .m-action[aria-pressed=true]{background:#36536a;color:#fff4d8}
-[data-group="0"] .m-action:focus-visible{box-shadow:inset 0 0 0 3px var(--gold)}
 [data-group="0"] .m-track{margin-top:1.25cqw}
 [data-group="0"] .m-tile{font:400 13px 'Astra Forma Axis Mono',monospace}
-[data-group="0"] .m-tile.checked:before{content:'';inset:auto 0 -2px;height:2px;background:#ca6828}
 [data-group="0"] .m-tile[aria-pressed=true]{background:#1b303e;color:white}
 [data-group="0"] .m-arrows button.key{top:calc(39.15cqw + 18px);left:4%;background:transparent}
 [data-group="0"] .m-arrows button.key+button{left:auto;right:4%}
 [data-group="0"] .m-arrows button:disabled{opacity:.28}
 @media(hover:hover){
  .m-node[data-offset]:not([data-offset="0"]):hover{--size:.35}
- [data-group="0"] .m-action:hover{background:#ffbb42;color:#1b303e}
 }
 @container(max-width:870px){
- [data-group="0"] .m-info{grid-template-columns:1fr auto;gap:18px;padding:18px 5%}
+ [data-group="0"] .m-info{padding:18px 5%}
  [data-group="0"] .m-description{grid-column:1/-1;min-height:112px}
- [data-group="0"] .m-status{grid-row:2}
  .m-node[data-offset="2"],.m-node[data-offset="-2"]{opacity:0;pointer-events:none}
  .m-node[data-offset="1"]{--x:94%}
  .m-node[data-offset="-1"]{--x:-94%}
@@ -1906,8 +1876,6 @@ html[data-theme] .mapbox.volume{background:radial-gradient(ellipse at 65% 42%,#2
  [data-group="0"] .m-track{margin-top:16px}
  [data-group="0"] .m-tile{height:38px;font-size:12px}
  [data-group="0"] .m-description{min-height:123px}
- [data-group="0"] .m-status span{font-size:12px}
- [data-group="0"] .m-action{padding:10px 14px;font-size:14px}
  [data-group="0"] .m-caption{font-size:21px}
  .m-badge{border-width:2px}
 }
@@ -2190,14 +2158,14 @@ html:not([data-v="1"]) #mode-list .replay{display:none}
 /* The first screen owns the entire viewport until the three-way lock opens. */
 .triangle-lock,.lock-mark{display:none;pointer-events:none;position:absolute}
 @media(prefers-reduced-motion:no-preference){
- html[data-v="1"] header{position:fixed;inset:0 0 auto;translate:0 var(--iris-y,-101%)}
+ html[data-v="1"] header{position:fixed;inset:0 0 auto}
  html[data-v="1"] .poster-track{--stage:100svh;--travel:168svh}
  [data-v="1"] .poster-track:after{content:'';display:block;height:var(--travel)}
  [data-v="1"] #program{top:var(--travel);scroll-margin-top:calc(-1 * var(--head))}
  [data-v="1"] .stage-pin{display:block;position:sticky;top:0;height:var(--stage);overflow:clip;isolation:isolate}
  [data-v="1"] .stage-pin .billboard{position:absolute;inset:0}
  [data-v="1"] .stage-pin[data-sealed] .billboard,
- [data-v="1"] .stage-pin:not([data-sealed]) .hero{visibility:hidden}
+ [data-v="1"] .stage-pin:not([data-sealed]):not([data-direct]) .hero{visibility:hidden}
  [data-v="1"] .stage-pin .triangle-lock{display:block;inset:0;width:100%;height:100%;z-index:3}
  [data-v="1"] .stage-pin[data-closing] .lock-mark{display:block;z-index:4;left:50%;translate:-50% -50%;opacity:var(--mark)}
  .stage-pin:not([data-closing]) .leaves,.stage-pin:not([data-sealed]) .seated-glass{display:none}
@@ -2426,7 +2394,7 @@ html:not([data-v="1"]) #mode-list .replay{display:none}
  :where([data-v="1"])[data-gate="3"] .stage-pin .admission h2{font-size:min(8vw,5svh)}
 }
 @media(prefers-reduced-motion:no-preference){
- html[data-v="1"] header:not(.light),html[data-v="1"] header:not(.light) nav{background:#121724}
+ html[data-v="1"] header:not(.light) nav{background:#121724}
  /* Carry the lower glass into the first notched divider. */
  html[data-v="1"] .opening:not(.show-lock){background:var(--join-color,#bcc8d9);padding-bottom:0}
  html[data-v="1"][data-theme=auto] .opening:not(.show-lock){padding-bottom:min(32px,2.9vw)}
@@ -2437,19 +2405,10 @@ html:not([data-v="1"]) #mode-list .replay{display:none}
  html[data-v="1"][data-theme=auto] .screen-track:has(>.opening:not(.show-lock)) + #quest>.surface:after{display:none}
  :where([data-v="1"]) .stage-pin .hero .address:hover{text-decoration:underline}
 }
-/* The top leaf carries the live navigation, including the mobile controls. */
+/* A single fixed lockup stays above the poster, leaves and programme. */
 @media(prefers-reduced-motion:no-preference){
- html[data-v="1"] header[data-on-panel],
- html[data-v="1"] header[data-on-panel] nav:not(.open){background:transparent;color:#192e40}
- header[data-on-panel] .bar{padding-top:var(--lip);width:calc(100% - 2 * var(--gate-edge));max-width:none}
- html[data-v="1"] .brand img{width:clamp(236px,22vw,360px)}
- header[data-on-panel] .brand img{filter:brightness(.2) sepia(.35) hue-rotate(155deg) saturate(1.7)}
- header[data-on-panel] :is(#mode-list,nav.open){color:var(--fg)}
- header[data-on-panel][inert]{clip-path:inset(max(0px, var(--lip) - var(--iris-y)) 0 0)}
- .stage-pin .explore{bottom:max(calc(var(--lip) + 4px),env(safe-area-inset-bottom),2.6svh)}
-}
-@media(prefers-reduced-motion:no-preference) and (max-height:430px) and (orientation:landscape){
- header[data-on-panel] .bar,.billboard .cover-brand{height:clamp(42px,12svh,50px)}
+ html[data-v="1"] .billboard .cover-brand{display:none}
+
 }
 @media(prefers-reduced-motion:no-preference) and (max-width:640px) and (min-height:490px) and (max-height:620px){
  html[data-v="1"] #top .stage-pin .hero{--upper:19.5%;--timer-y:34.5%}
@@ -2565,20 +2524,10 @@ header #links.open{display:block}
  content:'';position:absolute;inset:auto 0 0;height:22%;pointer-events:none;z-index:1;
  background:linear-gradient(transparent,rgba(9,24,39,.2) 32%,rgba(9,24,39,.82))
 }
-.explore{
- position:absolute;z-index:2;bottom:max(12px,env(safe-area-inset-bottom),2.6svh);left:50%;translate:-50% 0;
- padding:8px 18px;display:grid;justify-items:center;gap:6px;min-height:44px;
- font-size:clamp(11px,1vw,15px);font-weight:600;letter-spacing:.11em;text-transform:uppercase;
- color:#fff9ee;text-shadow:0 1px 5px #0e1828;white-space:nowrap;opacity:var(--hint,1);transition:none
-}
-.explore svg{color:#ffbf48;filter:drop-shadow(0 1px 2px #142434)}
-@keyframes beckon{0%,100%{translate:0 -1px}50%{translate:0 4px}}
-@media(prefers-reduced-motion:no-preference){.explore svg{animation:beckon 1.85s ease-in-out infinite}}
 @media(prefers-reduced-motion:reduce){
  [data-v="1"] .visit{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
  [data-v="1"] .visit .when{font-size:clamp(20px,2.4vw,36px)}
 }
-@media(max-height:500px) and (orientation:landscape){.explore{bottom:4px;padding-block:2px;gap:0}}
 
 /* One title split across the top leaf. Keep the centre clear for the clock. */
 @media(prefers-reduced-motion:no-preference){
@@ -2844,43 +2793,31 @@ header .sticker-album ~ .menu{margin-left:clamp(16px,2.4vw,36px)}
  [data-buttons="glass"][data-gate="1"] .launch:not(:has([hidden])) .launchtext:after{content:":"}
 }
 
-/* The poster has room for a larger lockup than the navigation bar. */
-@media(prefers-reduced-motion:no-preference){
- html[data-v="1"] .billboard .cover-brand{
-  top:clamp(0px,5.5svh - var(--head)*.5,2.6svh)
- }
- html[data-v="1"] .billboard .cover-brand img{width:min(28vw,49svh,456px)}
-}
-@media(prefers-reduced-motion:no-preference) and (max-aspect-ratio:1/1){
- html[data-v="1"] .billboard .cover-brand{top:clamp(6px,5svh - var(--head)*.5,22px)}
- html[data-v="1"] .billboard .cover-brand img{width:min(66vw,38svh,390px)}
-}
-
-/* The compact gate header opens into a floating navigation bar below the gate. */
+/* The header keeps the same backing, scale and baseline across sections. */
 .flight-links,.flight-ticket{display:none}
 @media(prefers-reduced-motion:no-preference){
- html[data-v="1"] header:not([data-on-panel]){
+ html[data-v="1"] body header{
   background:transparent;color:#fff;pointer-events:none;top:clamp(8px,1vw,18px)
  }
- html[data-v="1"] header:not([data-on-panel]) .bar{
+ html[data-v="1"] header .bar{
   width:min(95vw,1792px);height:clamp(54px,4.2vw,68px);pointer-events:auto;
-  padding-inline:clamp(14px,1.55vw,28px) 12px;gap:clamp(12px,1.35vw,25px);
+  padding-inline:clamp(14px,2.75vw,42px) 12px;gap:clamp(12px,1.35vw,25px);
   background:linear-gradient(112deg,#ffffff06,#ffffff10 65%,#ffffff02),#11151de0;
   -webkit-backdrop-filter:blur(19px) saturate(.8);backdrop-filter:blur(19px) saturate(.8);
   border-radius:5px;box-shadow:inset 0 0 0 1px #ffffff18,0 4px 12px #111a231a
  }
- html[data-v="1"] header:not([data-on-panel]) .brand img{width:clamp(210px,17vw,310px);filter:none}
- header:not([data-on-panel]) .menu{margin:0;font-size:0;gap:0;min-width:40px;justify-content:center}
- header:not([data-on-panel]) .menu i{width:26px}
- header:not([data-on-panel]) :is(#links,#album){top:calc(100% + 7px);max-height:calc(100dvh - 106px)}
- header:not([data-on-panel]) #links{color:var(--fg);border-radius:5px}
- header:not([data-on-panel]) .flight-ticket{
+ html[data-v="1"] header .brand img{width:clamp(210px,21vw,360px);filter:none}
+ header .menu{margin:0;font-size:0;gap:0;min-width:40px;justify-content:center}
+ header .menu i{width:26px}
+ header :is(#links,#album){top:calc(100% + 7px);max-height:calc(100dvh - 106px)}
+ header #links{color:var(--fg);border-radius:5px}
+ header .flight-ticket{
   display:flex;align-items:center;gap:1.5em;padding:0 16px;min-height:38px;
   background:#f7f8f9;color:#15232f;font-size:15px;font-weight:600;line-height:1;
   border-radius:3px;transition:background .18s
  }
  .flight-ticket svg{width:1.12em;height:1.12em}
- header:not([data-on-panel]) .flight-links{
+ header .flight-links{
   display:flex;align-items:center;justify-content:center;flex:1;gap:clamp(23px,3vw,60px)
  }
  .flight-links a{
@@ -2893,16 +2830,16 @@ header .sticker-album ~ .menu{margin-left:clamp(16px,2.4vw,36px)}
 }
 @media(prefers-reduced-motion:no-preference) and (hover:hover){
  .flight-links a:hover{color:#ffcf74}
- header:not([data-on-panel]) .flight-ticket:hover{background:#ffbf48}
+ header .flight-ticket:hover{background:#ffbf48}
 }
 @media(max-width:1099px){
- header:not([data-on-panel]) .flight-links{display:none}
+ header .flight-links{display:none}
 }
 @media(max-width:620px){
- html[data-v="1"] header:not([data-on-panel]) .bar{padding:0 6px 0 12px;gap:6px;height:50px}
- html[data-v="1"] header:not([data-on-panel]) .brand img{width:min(52vw,232px)}
- header:not([data-on-panel]) .flight-ticket{display:none}
- header:not([data-on-panel]) .menu i{width:21px}
+ html[data-v="1"] header .bar{padding:0 6px 0 12px;gap:6px;height:50px}
+ html[data-v="1"] header .brand img{width:min(52vw,232px)}
+ header .flight-ticket{display:none}
+ header .menu i{width:21px}
 }
 
 /* Optional button studies use the original links and 60° cut. */
@@ -2954,7 +2891,7 @@ header .sticker-album ~ .menu{margin-left:clamp(16px,2.4vw,36px)}
 /* Composite each moving panel once on phones. The locked view uses the original SVG. */
 .phone-leaves{display:none}
 @media(prefers-reduced-motion:no-preference){
- .stage-pin[data-phone][data-closing]:not([data-sealed]) .phone-leaves{
+ .stage-pin[data-phone]:not([data-sealed]) .phone-leaves{
   display:block;position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden
  }
  .phone-leaves>div,.phone-leaves svg{position:absolute;inset:0;width:100%;height:100%}
@@ -2962,7 +2899,99 @@ header .sticker-album ~ .menu{margin-left:clamp(16px,2.4vw,36px)}
  .stage-pin[data-phone] .leaves>g[class^=iris-],
  .stage-pin[data-sealed] .leaves>g:is(.iris-0,.iris-1,.iris-2){display:none}
  .stage-pin[data-phone]:not([data-sealed]) .leaves{display:none}
- .stage-pin[data-closing] .billboard :is(.cast,.cast img,.explore svg){animation-play-state:paused}
+ .stage-pin[data-closing] .billboard :is(.cast,.cast img){animation-play-state:paused}
+}
+
+/* One screen of native scrolling, with the same travel for every layer. */
+@media(prefers-reduced-motion:no-preference) and (pointer:coarse),
+ (prefers-reduced-motion:no-preference) and (max-aspect-ratio:1/1),
+ (prefers-reduced-motion:no-preference) and (max-width:640px) and (min-height:490px){
+ html[data-v="1"] .poster-track{--travel:100svh}
+ html[data-v="1"] header .bar{
+  background:linear-gradient(112deg,#ffffff06,#ffffff10 65%,#ffffff02),#11151df2;
+  -webkit-backdrop-filter:none;backdrop-filter:none
+ }
+}
+@media(prefers-reduced-motion:no-preference){
+ .stage-pin[data-phone] .hero .gate-actions{opacity:var(--right-in,0)}
+ .stage-pin[data-phone] .billboard:before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:#dbe3ee;opacity:var(--veil,0)
+ }
+ html[data-v="1"] .stage-pin[data-phone] .hero :is(.admission h2,.launch,.gate-actions){--in:1}
+ .stage-pin[data-phone] :is(.admission h2,.launch){transform:translateY(var(--iris-y))}
+ .stage-pin[data-phone] .gate-actions .ticket{transform:translateX(calc(-1 * var(--iris-x)))}
+ .stage-pin[data-phone] .gate-actions .textlink{transform:translateX(var(--iris-x))}
+ .stage-pin[data-phone] .leaves .iris-flash{display:none}
+}
+@keyframes gate-track{
+ from{transform:translate3d(var(--from-x,0px),var(--from-y,0px),0)}
+ to{transform:translate3d(0,0,0)}
+}
+@supports (animation-timeline:scroll(root block)) and (animation-range:0px 100svh){
+ @media(prefers-reduced-motion:no-preference){
+  .stage-pin[data-phone] :is(.iris-0,.admission h2,.launch){--from-y:var(--open-y)}
+  .stage-pin[data-phone] :is(.iris-1,.gate-actions .ticket){--from-x:calc(-1 * var(--open-x))}
+  .stage-pin[data-phone] :is(.iris-2,.gate-actions .textlink){--from-x:var(--open-x)}
+  .stage-pin[data-phone] :is(.phone-leaves>div,.admission h2,.launch,.gate-actions a){
+   animation:gate-track auto linear both;
+   animation-timeline:scroll(root block);
+   animation-range:0px var(--travel)
+  }
+ }
+}
+
+@media(prefers-reduced-motion:no-preference) and (orientation:landscape) and (max-height:490px){
+ html[data-v="1"] body header{top:5px}
+ html[data-v="1"] header .bar{height:40px}
+ html[data-v="1"] header .flight-ticket{min-height:30px}
+ html[data-v="1"][data-gate="1"] .stage-pin .hero{--headline-size:min(6.35vw,9.3svh)}
+}
+
+/* Reading copy uses the variable family's normal width, upright Regular. */
+body,dialog{font-family:'Astra Forma',Arial,sans-serif;font-weight:400;letter-spacing:normal}
+h1,h2,h3,button,summary,header,.hero,.poster,.billboard,.c-portrait,.action,.textlink,.tabs,.time,.m-caption,.m-head{
+ font-family:'Astra Forma Round','Astra Forma',Arial,sans-serif
+}
+body :is(p,.lead,.steps p,.day small,.answers p,.m-description p,.story .hall,.partner li,.good p,dialog p,address){
+ font-family:'Astra Forma',Arial,sans-serif;font-weight:400;font-stretch:normal;
+ font-feature-settings:normal;letter-spacing:normal
+}
+.band h2,footer h2,dialog h2{text-transform:uppercase}
+.steps h3{line-height:1.15;font-weight:600}
+
+.sticker-toast:not([hidden]){
+ display:flex;align-items:center;gap:8px;position:absolute;inset:calc(100% + 4px) 0 auto auto;
+ padding:3px 12px 3px 8px;min-height:38px;max-width:100%;border-radius:6px;
+ color:white;background:#172633f2;box-shadow:inset 0 0 0 1px #ffffff20,0 3px 8px #1220331f;
+ font:400 14px/1.2 'Astra Forma',sans-serif;letter-spacing:normal
+}
+.sticker-toast img{width:30px;height:32px;object-fit:contain}
+.sticker-toast b{font-weight:600;color:#ffcb6e;white-space:nowrap;margin-left:4px}
+@media(prefers-reduced-motion:no-preference){
+ .sticker-toast:not([hidden]):not(:focus-visible){animation:toast-life 2.5s ease both}
+ @keyframes toast-life{
+  0%,100%{opacity:0;transform:translateY(-5px)}
+  7%,91%{opacity:1;transform:none}
+ }
+}
+@media(max-width:720px),(pointer:coarse) and (max-width:1024px){
+ .album-toggle{justify-content:center;min-width:44px}
+ .album-toggle span,.sticker .seal .autograph{display:none}
+ .sticker:after,#guests .page-sticker:after{
+  right:0;top:0;width:14px;height:14px;font-size:12px;box-shadow:0 0 0 1.5px #fff
+ }
+ .sticker[data-found]:after{font-size:10px}
+ .sticker[data-found] .seal{opacity:.68}
+ .page-sticker.sticker,#plan .page-sticker,#faq .page-sticker,#guests .page-sticker,#merch .page-sticker,
+ [data-v="1"][data-gate="1"] .hero .gate-sticker.s0{
+  width:clamp(46px,13vw,64px);aspect-ratio:1;min-height:44px
+ }
+ .sticker.page-sticker .figure,.sticker.page-sticker.s2 .figure,#guests .page-sticker .figure,
+ [data-v="1"][data-gate="1"] .hero .gate-sticker.s0 .figure{
+  width:94%;height:100%;object-fit:contain
+ }
+ #album{padding-inline:5px}
 }
 </style>
 
@@ -3036,10 +3065,6 @@ header .sticker-album ~ .menu{margin-left:clamp(16px,2.4vw,36px)}
    <div class="skyline"></div>
    <div class="cover-copy"></div>
   </div>
-  <a href="#program" class="explore">
-   Листайте вниз
-   <svg aria-hidden="true" width="24" height="22" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3l8 7 8-7" opacity=".58"/><path d="M4 10l8 7 8-7"/></svg>
-  </a>
  </section>
 <section class="hero wrap" aria-label="О мероприятии">
  <svg class="anniversary-mark" viewBox="0 0 310 80" fill="none" stroke="currentColor" aria-hidden="true">
@@ -3094,7 +3119,7 @@ header .sticker-album ~ .menu{margin-left:clamp(16px,2.4vw,36px)}
   <div aria-live="polite">
    <a class="highlight" href="#quest">
     <i class="feature-cast" data-role="ivonne" aria-hidden="true"></i>
-    <span><small>Музейный квест · 9 заданий</small><strong>Операция «Восток»</strong></span>
+    <span><small>Музейный квест · 8 станций</small><strong>Операция «Восток»</strong></span>
    </a>
    <a class="highlight" href="#plan" hidden>
     <i class="feature-cast" data-role="perlica" aria-hidden="true"></i>
@@ -3157,7 +3182,7 @@ header .sticker-album ~ .menu{margin-left:clamp(16px,2.4vw,36px)}
   <div class="skins" role="group" aria-label="Вид шлюза"><button type="button" data-skin="contour" aria-pressed="true">Контур</button><button type="button" data-skin="metal" aria-pressed="false">Механика</button><button type="button" data-skin="plan" aria-pressed="false">Схема</button></div>
   <div class="port-links" id="routes" inert>
     <a href="#quest"><small>01 / Квест</small><span>Операция <br>«Восток»</span><i>↘</i></a>
-    <a href="#halls"><small>02 / Девять точек</small><span>Карта <br>музея</span><i>↘</i></a>
+    <a href="#halls"><small>02 / Восемь точек</small><span>Карта <br>музея</span><i>↘</i></a>
     <a href="#plan"><small>03 / 23–24 января</small><span>Расписание <br>встреч</span><i>↘</i></a>
     <button class="lock-again" type="button">Закрыть шлюз <span>×</span></button>
   </div>
@@ -3171,14 +3196,14 @@ header .sticker-album ~ .menu{margin-left:clamp(16px,2.4vw,36px)}
 </div>
 <section class="light band" id="quest"><div class="wrap quest-grid">
  <div class="brief"><div class="section-art"><h2 class="poster"><small>Квест в телефоне</small>Операция <br>Восток</h2></div>
- <p class="lead">Собери ракету за девять заданий в залах музея. Играть можно 23 и 24 января с 11:00 до 17:00.</p>
+ <p class="lead">Собери ракету в залах музея 23 и 24 января с 11:00 до 17:00.</p>
  <ol class="steps">
- <li><button aria-pressed="false"><span>01</span>Открой квест</button><p>Сканируй QR-код на входе в музей и запускай мини-приложение «Операция Восток».</p></li>
- <li><button aria-pressed="false"><span>02</span>Найди экспонаты</button><p>Ищи их по карте и отвечай на вопросы операторов. Каждый верный ответ открывает деталь ракеты.</p></li>
- <li><button aria-pressed="false"><span>03</span>Запусти ракету</button><p>Запусти собранную ракету в ЦУП. За прохождение получишь промокод на игровые бонусы и возможность участвовать в розыгрыше.</p></li>
+ <li><h3><span>01</span>Старт в музее</h3><p>Отсканируй QR-код на входе, чтобы открыть квест на телефоне.</p></li>
+ <li><h3><span>02</span>Поиск экспонатов</h3><p>Найди экспонаты по карте и ответь на вопросы операторов. За каждый верный ответ получишь деталь ракеты.</p></li>
+ <li><h3><span>03</span>Запуск и призы</h3><p>Запусти ракету в ЦУП, чтобы получить промокод на игровые бонусы и поучаствовать в розыгрыше призов от realme.</p></li>
  </ol>
  <a class="textlink" href="#map">Посмотреть маршрут <svg aria-hidden="true" class="icon"><use href="#dalee"/></svg></a></div>
- <figure class="questpic" data-file="screen" data-shape="tr56"><img loading="lazy" src="media/28861026caf8380b6cd3.webp" alt="Стартовый экран квеста с Ивонной"><figcaption class="mono"><svg aria-hidden="true" class="icon"><use href="#raketa"/></svg> <span>Операция «Восток»</span></figcaption><a href="#map" class="quest-start">Открыть карту музея ↘</a></figure>
+ <figure class="questpic" data-shape="tr56"><img loading="lazy" src="media/fcfbb97a4536bf6c81ec.webp" alt="Музейный квест на экране телефона"></figure>
 </div></section>
 <section class="band" id="map"><div class="wrap mission" aria-label="Маршрут" role="region">
  <div class="m-head"><h2>Маршрут</h2><div class="m-switch" role="group" aria-label="Вид маршрута"><button>Станции</button><button>Гости</button><button>Мерч</button></div><a href="#halls" class="m-plan">План залов ↘</a></div>
@@ -3200,9 +3225,9 @@ header .sticker-album ~ .menu{margin-left:clamp(16px,2.4vw,36px)}
  </div>
 </div><div class="wrap mapgrid" id="halls">
  <div class="maphead"><div class="section-art"><h2 class="poster"><small>Маршрут по залам</small>Карта <br>музея</h2></div><p class="lead">Выбери точку, чтобы узнать, что искать в зале. Для точной навигации открой схему квеста.</p><p><a class="to-route" href="#map">К маршруту ↑</a></p></div>
- <div class="mapbox" data-shape="tr24"><div class="atlas"><img loading="lazy" src="media/8ee5b2be300e6b8e6703.webp" alt="Схема залов Музея космонавтики"><button class="pin" data-place="0" style="left:49.924%;top:77.667%" aria-label="1. Третий искусственный спутник Земли" aria-pressed="true">1</button><button class="pin" data-place="1" style="left:40.791%;top:77.667%" aria-label="2. Скафандр «Беркут»" aria-pressed="false">2</button><button class="pin" data-place="2" style="left:43.227%;top:66.889%" aria-label="3. Межпланетная ракета Циолковского" aria-pressed="false">3</button><button class="pin" data-place="3" style="left:43.531%;top:60.111%" aria-label="4. Стыковка «Союза-4» и «Союза-5»" aria-pressed="false">4</button><button class="pin" data-place="4" style="left:59.056%;top:59.444%" aria-label="5. Шлюзовой отсек станции «Мир»" aria-pressed="false">5</button><button class="pin" data-place="5" style="left:64.992%;top:50.889%" aria-label="6. Биопринтер «Орган.Авт»" aria-pressed="false">6</button><button class="pin" data-place="6" style="left:61.035%;top:40.556%" aria-label="7. Спускаемый аппарат «Марс-3»" aria-pressed="false">7</button><button class="pin" data-place="7" style="left:59.817%;top:20.222%" aria-label="8. Спускаемый аппарат «Союз ТМА-12М»" aria-pressed="false">8</button><button class="pin" data-place="8" style="left:85.388%;top:11.778%" aria-label="9. Комната realme" aria-pressed="false">9</button></div>
+ <div class="mapbox" data-shape="tr24"><div class="atlas"><img loading="lazy" src="media/8ee5b2be300e6b8e6703.webp" alt="Схема залов Музея космонавтики"><button class="pin" data-place="0" style="left:49.924%;top:77.667%" aria-label="1. Третий искусственный спутник Земли" aria-pressed="true">1</button><button class="pin" data-place="1" style="left:40.791%;top:77.667%" aria-label="2. Скафандр «Беркут»" aria-pressed="false">2</button><button class="pin" data-place="2" style="left:43.227%;top:66.889%" aria-label="3. Межпланетная ракета Циолковского" aria-pressed="false">3</button><button class="pin" data-place="3" style="left:43.531%;top:60.111%" aria-label="4. Стыковка «Союза-4» и «Союза-5»" aria-pressed="false">4</button><button class="pin" data-place="4" style="left:59.056%;top:59.444%" aria-label="5. Шлюзовой отсек станции «Мир»" aria-pressed="false">5</button><button class="pin" data-place="5" style="left:64.992%;top:50.889%" aria-label="6. Биопринтер «Орган.Авт»" aria-pressed="false">6</button><button class="pin" data-place="6" style="left:61.035%;top:40.556%" aria-label="7. Спускаемый аппарат «Марс-3»" aria-pressed="false">7</button><button class="pin" data-place="7" style="left:59.817%;top:20.222%" aria-label="8. Спускаемый аппарат «Союз ТМА-12М»" aria-pressed="false">8</button></div>
  <div class="zoom"><button class="key" aria-label="Уменьшить масштаб">−</button><button class="key" aria-label="Сбросить масштаб">100%</button><button class="key" aria-label="Увеличить масштаб">+</button></div></div>
- <div class="guide"><div class="stories" aria-live="polite"><article class="story"><img class="satellite" data-shape="tr16" src="media/67c78d7ed1f86957dc75.webp" alt="Спутник-3 в экспозиции музея" loading="lazy"><div class="station"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3LjM1OTQiIGhlaWdodD0iMjcuMzU5NCIgdmlld0JveD0iMCAwIDI3LjM1OTQgMjcuMzU5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMjA4OyYjMTYxOyYjMjA4OyYjMTkxOyYjMjA5OyYjMTMxOyYjMjA5OyYjMTMwOyYjMjA4OyYjMTg5OyYjMjA4OyYjMTg0OyYjMjA4OyYjMTg2Oy0zICYjMTk0OyYjMTgzOyAmIzIwODsmIzE3ODsmIzIwOTsmIzEzOTsmIzIwODsmIzE3NzsmIzIwOTsmIzEyODsmIzIwODsmIzE3NjsmIzIwODsmIzE4OTsiPgo8cGF0aCBpZD0iVmVjdG9yIiBkPSJNMTUuMzg5NSA3LjQwOTgyTDExLjgwMDkgMy44MjExOEMxMS41NDMzIDMuNTYzNjEgMTEuMTkzOSAzLjQxODkxIDEwLjgyOTYgMy40MTg5MUMxMC40NjU0IDMuNDE4OTEgMTAuMTE2IDMuNTYzNjEgOS44NTgzOCAzLjgyMTE4TDcuMjQxIDYuNDM4NTZDNi45ODM0MyA2LjY5NjE3IDYuODM4NzMgNy4wNDU1MyA2LjgzODczIDcuNDA5ODJDNi44Mzg3MyA3Ljc3NDEgNi45ODM0MyA4LjEyMzQ3IDcuMjQxIDguMzgxMDdMMTAuODI5NiAxMS45Njk3IiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJibGFjayIvPgo8cGF0aCBpZD0iVmVjdG9yXzIiIGQ9Ik0xOC44MDk2IDguNTQ5OEwyMS42NTk1IDUuNjk5ODciIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9ImJsYWNrIi8+CjxwYXRoIGlkPSJWZWN0b3JfMyIgZD0iTTE5Ljk0OTUgMTEuOTY5N0wyMy41MzgyIDE1LjU1ODRDMjMuNzk1OCAxNS44MTYgMjMuOTQwNCAxNi4xNjUzIDIzLjk0MDQgMTYuNTI5NkMyMy45NDA0IDE2Ljg5MzkgMjMuNzk1OCAxNy4yNDMzIDIzLjUzODIgMTcuNTAwOUwyMC45MjA4IDIwLjExODNDMjAuNjYzMiAyMC4zNzU4IDIwLjMxMzggMjAuNTIwNSAxOS45NDk1IDIwLjUyMDVDMTkuNTg1MyAyMC41MjA1IDE5LjIzNTkgMjAuMzc1OCAxOC45NzgzIDIwLjExODNMMTUuMzg5NiAxNi41Mjk2IiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJibGFjayIvPgo8cGF0aCBpZD0iVmVjdG9yXzQiIGQ9Ik0xMC4yNTk4IDIzLjkzOTVDMTAuMjU5OCAyMi4xMjU0IDkuNTM5MTQgMjAuMzg1NyA4LjI1NjQyIDE5LjEwM0M2Ljk3MzcgMTcuODIwMiA1LjIzMzk2IDE3LjA5OTYgMy40MTk5MiAxNy4wOTk2IiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJibGFjayIvPgo8cGF0aCBpZD0iVmVjdG9yXzUiIGQ9Ik0xMC42NjA5IDEyLjEzODRDMTAuNDAzNCAxMi4zOTYgMTAuMjU4NyAxMi43NDU0IDEwLjI1ODcgMTMuMTA5N0MxMC4yNTg3IDEzLjQ3NCAxMC40MDM0IDEzLjgyMzMgMTAuNjYwOSAxNC4wODA5TDEzLjI3ODMgMTYuNjk4M0MxMy41MzU5IDE2Ljk1NTkgMTMuODg1MyAxNy4xMDA2IDE0LjI0OTYgMTcuMTAwNkMxNC42MTM4IDE3LjEwMDYgMTQuOTYzMiAxNi45NTU5IDE1LjIyMDggMTYuNjk4M0wyMC4xMTgxIDExLjgwMUMyMC4zNzU3IDExLjU0MzQgMjAuNTIwNCAxMS4xOTQgMjAuNTIwNCAxMC44Mjk3QzIwLjUyMDQgMTAuNDY1NSAyMC4zNzU3IDEwLjExNjEgMjAuMTE4MSA5Ljg1ODQ4TDE3LjUwMDggNy4yNDExQzE3LjI0MzIgNi45ODM1MyAxNi44OTM4IDYuODM4ODMgMTYuNTI5NSA2LjgzODgzQzE2LjE2NTIgNi44Mzg4MyAxNS44MTU5IDYuOTgzNTMgMTUuNTU4MiA3LjI0MTFMMTAuNjYwOSAxMi4xMzg0WiIgc3Ryb2tlLXdpZHRoPSIyLjI3OTk1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iYmxhY2siLz4KPC9nPgo8L3N2Zz4K" alt=""><span class="mono">Точка 01 / 09</span></div><h3>Третий искусственный спутник Земли</h3><p class="hall">Зал «Утро космической эры»</p><p>Эту научную лабораторию готовили к запуску первой, а на орбиту она вышла третьей.</p></article><article class="story"><div class="station"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3LjM1OTQiIGhlaWdodD0iMjcuMzU5NCIgdmlld0JveD0iMCAwIDI3LjM1OTQgMjcuMzU5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMjA4OyYjMTQ1OyYjMjA4OyYjMTgxOyYjMjA5OyYjMTI4OyYjMjA4OyYjMTg2OyYjMjA5OyYjMTMxOyYjMjA5OyYjMTMwOyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0zLjQxOTkyIDcuOTc5ODJWNS42OTk4N0MzLjQxOTkyIDUuMDk1MTkgMy42NjAxMyA0LjUxNTI4IDQuMDg3NyA0LjA4NzdDNC41MTUyOCAzLjY2MDEzIDUuMDk1MTkgMy40MTk5MiA1LjY5OTg3IDMuNDE5OTJINy45Nzk4MiIgc3Ryb2tlLXdpZHRoPSIyLjI3OTk1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0id2hpdGUiLz4KPHBhdGggaWQ9IlZlY3Rvcl8yIiBkPSJNMTkuMzc5NiAzLjQxOTkySDIxLjY1OTVDMjIuMjY0MiAzLjQxOTkyIDIyLjg0NDEgMy42NjAxMyAyMy4yNzE3IDQuMDg3N0MyMy42OTkyIDQuNTE1MjggMjMuOTM5NSA1LjA5NTE5IDIzLjkzOTUgNS42OTk4N1Y3Ljk3OTgyIiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzMiIGQ9Ik0yMy45Mzk1IDE5LjM3OTZWMjEuNjU5NUMyMy45Mzk1IDIyLjI2NDIgMjMuNjk5MiAyMi44NDQxIDIzLjI3MTcgMjMuMjcxN0MyMi44NDQxIDIzLjY5OTIgMjIuMjY0MiAyMy45Mzk1IDIxLjY1OTUgMjMuOTM5NUgxOS4zNzk2IiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzQiIGQ9Ik03Ljk3OTgyIDIzLjkzOTVINS42OTk4N0M1LjA5NTE5IDIzLjkzOTUgNC41MTUyOCAyMy42OTkyIDQuMDg3NyAyMy4yNzE3QzMuNjYwMTMgMjIuODQ0MSAzLjQxOTkyIDIyLjI2NDIgMy40MTk5MiAyMS42NTk1VjE5LjM3OTYiIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjxwYXRoIGlkPSJWZWN0b3JfNSIgZD0iTTkuMTE5NzkgMTUuOTU5NkM5LjExOTc5IDE1Ljk1OTYgMTAuODI5OCAxOC4yMzk2IDEzLjY3OTcgMTguMjM5NkMxNi41Mjk2IDE4LjIzOTYgMTguMjM5NiAxNS45NTk2IDE4LjIzOTYgMTUuOTU5NiIgc3Ryb2tlLXdpZHRoPSIyLjI3OTk1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0id2hpdGUiLz4KPHBhdGggaWQ9IlZlY3Rvcl82IiBkPSJNMTAuMjU5OCAxMC4yNTk4SDEwLjI3MTIiIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjxwYXRoIGlkPSJWZWN0b3JfNyIgZD0iTTE3LjA5OTYgMTAuMjU5OEgxNy4xMTEiIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjwvZz4KPC9zdmc+Cg==" alt=""><span class="mono">Точка 02 / 09</span></div><h3>Скафандр «Беркут»</h3><p class="hall">Зал «Утро космической эры»</p><p>В «Беркуте» Алексей Леонов впервые вышел в открытый космос. В музее ты увидишь дубликат его скафандра.</p></article><article class="story"><div class="station"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3LjM1OTQiIGhlaWdodD0iMjcuMzU5NCIgdmlld0JveD0iMCAwIDI3LjM1OTQgMjcuMzU5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMjA4OyYjMTYwOyYjMjA4OyYjMTc2OyYjMjA4OyYjMTg2OyYjMjA4OyYjMTgxOyYjMjA5OyYjMTMwOyYjMjA4OyYjMTc2OyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xMy42Nzk3IDE3LjA5OTZWMjIuNzk5NUMxMy42Nzk3IDIyLjc5OTUgMTcuMTMzOCAyMi4xNzI1IDE4LjIzOTYgMjAuNTE5NUMxOS40NzA4IDE4LjY3MjggMTguMjM5NiAxNC44MTk3IDE4LjIzOTYgMTQuODE5NyIgc3Ryb2tlLXdpZHRoPSIyLjI3OTk1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0id2hpdGUiLz4KPHBhdGggaWQ9IlZlY3Rvcl8yIiBkPSJNNS4xMjk4OCAxOC44MDk2QzMuNDE5OTIgMjAuMjQ2IDIuODQ5OTMgMjQuNTA5NSAyLjg0OTkzIDI0LjUwOTVDMi44NDk5MyAyNC41MDk1IDcuMTEzNDQgMjMuOTM5NSA4LjU0OTggMjIuMjI5NUM5LjM1OTE5IDIxLjI3MTkgOS4zNDc3OSAxOS44MDE0IDguNDQ3MjEgMTguOTEyMkM4LjAwNDExIDE4LjQ4OTMgNy40MjA0MyAxOC4yNDQ5IDYuODA4MTggMTguMjI2QzYuMTk1OTQgMTguMjA3IDUuNTk4MjcgMTguNDE0OSA1LjEyOTg4IDE4LjgwOTZaIiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzMiIGQ9Ik0xMC4yNTk4IDEzLjY3OTdDMTAuODY2NCAxMi4xMDU5IDExLjYzMDIgMTAuNTk3MyAxMi41Mzk3IDkuMTc2OEMxMy44NjggNy4wNTMwMSAxNS43MTc1IDUuMzA0MzYgMTcuOTEyNCA0LjA5NzE3QzIwLjEwNzMgMi44ODk5OSAyMi41NzQ1IDIuMjY0NDIgMjUuMDc5NCAyLjI3OTk1QzI1LjA3OTQgNS4zODA2OCAyNC4xOTAyIDEwLjgyOTggMTguMjM5NiAxNC44MTk3QzE2Ljc5OTUgMTUuNzI5OSAxNS4yNzE5IDE2LjQ5MzYgMTMuNjc5NyAxNy4wOTk2TDEwLjI1OTggMTMuNjc5N1oiIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjxwYXRoIGlkPSJWZWN0b3JfNCIgZD0iTTEwLjI1OTggMTMuNjc5N0g0LjU1OTlDNC41NTk5IDEzLjY3OTcgNS4xODY4OCAxMC4yMjU2IDYuODM5ODQgOS4xMTk4MkM4LjY4NjYgNy44ODg2NSAxMi41Mzk3IDkuMTc2ODIgMTIuNTM5NyA5LjE3NjgyIiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8L2c+Cjwvc3ZnPgo=" alt=""><span class="mono">Точка 03 / 09</span></div><h3>Межпланетная ракета Циолковского</h3><p class="hall">Зал «Творцы космической эры»</p><p>Для этой ракеты Циолковский придумал вращающиеся кресла, а каюту представлял просторной, как гостиная.</p></article><article class="story"><div class="station"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3LjM1OTQiIGhlaWdodD0iMjcuMzU5NCIgdmlld0JveD0iMCAwIDI3LjM1OTQgMjcuMzU5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMjA4OyYjMTYxOyYjMjA5OyYjMTMwOyYjMjA5OyYjMTM5OyYjMjA4OyYjMTg2OyYjMjA4OyYjMTkwOyYjMjA4OyYjMTc4OyYjMjA4OyYjMTg2OyYjMjA4OyYjMTc2OyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xMC4yNTk4IDE5LjM3OTZINy45Nzk4MkM2LjQ2ODEyIDE5LjM3OTYgNS4wMTgzMyAxOC43NzkgMy45NDk0IDE3LjcxMDFDMi44ODA0NyAxNi42NDEyIDIuMjc5OTUgMTUuMTkxNCAyLjI3OTk1IDEzLjY3OTdDMi4yNzk5NSAxMi4xNjggMi44ODA0NyAxMC43MTgyIDMuOTQ5NCA5LjY0OTI3QzUuMDE4MzMgOC41ODAzNCA2LjQ2ODEyIDcuOTc5ODIgNy45Nzk4MiA3Ljk3OTgySDEwLjI1OTgiIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjxwYXRoIGlkPSJWZWN0b3JfMiIgZD0iTTE3LjA5OTYgNy45Nzk4MkgxOS4zNzk2QzIwLjg5MTMgNy45Nzk4MiAyMi4zNDEgOC41ODAzNCAyMy40MSA5LjY0OTI3QzI0LjQ3ODkgMTAuNzE4MiAyNS4wNzk0IDEyLjE2OCAyNS4wNzk0IDEzLjY3OTdDMjUuMDc5NCAxNS4xOTE0IDI0LjQ3ODkgMTYuNjQxMiAyMy40MSAxNy43MTAxQzIyLjM0MSAxOC43NzkgMjAuODkxMyAxOS4zNzk2IDE5LjM3OTYgMTkuMzc5NkgxNy4wOTk2IiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzMiIGQ9Ik05LjExOTc5IDEzLjY3OTdIMTguMjM5NiIgc3Ryb2tlLXdpZHRoPSIyLjI3OTk1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0id2hpdGUiLz4KPC9nPgo8L3N2Zz4K" alt=""><span class="mono">Точка 04 / 09</span></div><h3>Стыковка «Союза-4» и «Союза-5»</h3><p class="hall">Зал «Космический дом на орбите»</p><p>Подними взгляд. Над тобой макет двух кораблей, которые первыми состыковались на орбите с людьми на борту.</p></article><article class="story"><div class="station"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3LjM1OTQiIGhlaWdodD0iMjcuMzU5NCIgdmlld0JveD0iMCAwIDI3LjM1OTQgMjcuMzU5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMjA4OyYjMTU2OyYjMjA4OyYjMTg0OyYjMjA5OyYjMTI4OyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0yMy4xODc4IDcuMzkxNkMyNC40MTc2IDkuMjUwNSAyNS4wNzU1IDExLjQyOTIgMjUuMDgwMSAxMy42NThDMjUuMDg0NyAxNS44ODY5IDI0LjQzNTggMTguMDY4MyAyMy4yMTM3IDE5LjkzMjNDMjEuOTkxNSAyMS43OTYyIDIwLjI0OTggMjMuMjYxIDE4LjIwMzkgMjQuMTQ1NUMxNi4xNTggMjUuMDI5OSAxMy44OTc2IDI1LjI5NTIgMTEuNzAyNSAyNC45MDg0IiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzIiIGQ9Ik00LjE3MTUyIDE5Ljk2NzhDMi45NDE3IDE4LjEwODQgMi4yODQwNiAxNS45MjkyIDIuMjc5OTcgMTMuNjk5OUMyLjI3NTg4IDExLjQ3MDYgMi45MjU1MiA5LjI4OTA1IDQuMTQ4NSA3LjQyNTE2QzUuMzcxNDggNS41NjEyNyA3LjExNDEyIDQuMDk2ODcgOS4xNjA3OSAzLjIxMzE3QzExLjIwNzUgMi4zMjk0NiAxMy40NjgzIDIuMDY1MjUgMTUuNjYzNiAyLjQ1MzIyIiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzMiIGQ9Ik0xNy4wOTk2IDEzLjY3OTdDMTcuMDk5NiAxNS41Njg1IDE1LjU2ODUgMTcuMDk5NiAxMy42Nzk3IDE3LjA5OTZDMTEuNzkwOSAxNy4wOTk2IDEwLjI1OTggMTUuNTY4NSAxMC4yNTk4IDEzLjY3OTdDMTAuMjU5OCAxMS43OTA5IDExLjc5MDkgMTAuMjU5OCAxMy42Nzk3IDEwLjI1OThDMTUuNTY4NSAxMC4yNTk4IDE3LjA5OTYgMTEuNzkwOSAxNy4wOTk2IDEzLjY3OTdaIiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzQiIGQ9Ik0yMy45Mzk1IDUuNjk5ODdDMjMuOTM5NSA2Ljk1OTA1IDIyLjkxODcgNy45Nzk4MiAyMS42NTk1IDcuOTc5ODJDMjAuNDAwMyA3Ljk3OTgyIDE5LjM3OTYgNi45NTkwNSAxOS4zNzk2IDUuNjk5ODdDMTkuMzc5NiA0LjQ0MDY5IDIwLjQwMDMgMy40MTk5MiAyMS42NTk1IDMuNDE5OTJDMjIuOTE4NyAzLjQxOTkyIDIzLjkzOTUgNC40NDA2OSAyMy45Mzk1IDUuNjk5ODdaIiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzUiIGQ9Ik03Ljk3OTgyIDIxLjY1OTVDNy45Nzk4MiAyMi45MTg3IDYuOTU5MDUgMjMuOTM5NSA1LjY5OTg3IDIzLjkzOTVDNC40NDA2OSAyMy45Mzk1IDMuNDE5OTIgMjIuOTE4NyAzLjQxOTkyIDIxLjY1OTVDMy40MTk5MiAyMC40MDAzIDQuNDQwNjkgMTkuMzc5NiA1LjY5OTg3IDE5LjM3OTZDNi45NTkwNSAxOS4zNzk2IDcuOTc5ODIgMjAuNDAwMyA3Ljk3OTgyIDIxLjY1OTVaIiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8L2c+Cjwvc3ZnPgo=" alt=""><span class="mono">Точка 05 / 09</span></div><h3>Шлюзовой отсек станции «Мир»</h3><p class="hall">Зал «Космический дом на орбите»</p><p>В таком отсеке космонавты готовились к выходу в открытый космос. Загляни внутрь — там виден скафандр.</p></article><article class="story"><div class="station"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3LjM1OTQiIGhlaWdodD0iMjcuMzU5NCIgdmlld0JveD0iMCAwIDI3LjM1OTQgMjcuMzU5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMjA4OyYjMTQ1OyYjMjA4OyYjMTg0OyYjMjA4OyYjMTkwOyYjMjA4OyYjMTkxOyYjMjA5OyYjMTI4OyYjMjA4OyYjMTg0OyYjMjA4OyYjMTg5OyYjMjA5OyYjMTMwOyYjMjA4OyYjMTgxOyYjMjA5OyYjMTI4OyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik02LjgzOTg0IDIwLjUxOTVINC41NTk5QzMuOTU1MjIgMjAuNTE5NSAzLjM3NTMgMjAuMjc5MyAyLjk0NzczIDE5Ljg1MTdDMi41MjAxNiAxOS40MjQyIDIuMjc5OTUgMTguODQ0MyAyLjI3OTk1IDE4LjIzOTZWMTIuNTM5N0MyLjI3OTk1IDExLjkzNSAyLjUyMDE2IDExLjM1NTEgMi45NDc3MyAxMC45Mjc1QzMuMzc1MyAxMC41IDMuOTU1MjIgMTAuMjU5OCA0LjU1OTkgMTAuMjU5OEgyMi43OTk1QzIzLjQwNDIgMTAuMjU5OCAyMy45ODQxIDEwLjUgMjQuNDExNiAxMC45Mjc1QzI0LjgzOTIgMTEuMzU1MSAyNS4wNzk0IDExLjkzNSAyNS4wNzk0IDEyLjUzOTdWMTguMjM5NkMyNS4wNzk0IDE4Ljg0NDMgMjQuODM5MiAxOS40MjQyIDI0LjQxMTYgMTkuODUxN0MyMy45ODQxIDIwLjI3OTMgMjMuNDA0MiAyMC41MTk1IDIyLjc5OTUgMjAuNTE5NUgyMC41MTk1IiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzIiIGQ9Ik02LjgzOTg0IDEwLjI1OThWMy40MTk5MkM2LjgzOTg0IDMuMTE3NTggNi45NTk5NSAyLjgyNzYzIDcuMTczNzMgMi42MTM4NEM3LjM4NzUyIDIuNDAwMDUgNy42Nzc0OCAyLjI3OTk1IDcuOTc5ODIgMi4yNzk5NUgxOS4zNzk2QzE5LjY4MTkgMi4yNzk5NSAxOS45NzE5IDIuNDAwMDUgMjAuMTg1NiAyLjYxMzg0QzIwLjM5OTQgMi44Mjc2MyAyMC41MTk1IDMuMTE3NTggMjAuNTE5NSAzLjQxOTkyVjEwLjI1OTgiIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjxwYXRoIGlkPSJWZWN0b3JfMyIgZD0iTTcuOTc5ODIgMTUuOTU5NkgxOS4zNzk2QzIwLjAwOTEgMTUuOTU5NiAyMC41MTk1IDE2LjQ3IDIwLjUxOTUgMTcuMDk5NlYyMy45Mzk1QzIwLjUxOTUgMjQuNTY5IDIwLjAwOTEgMjUuMDc5NCAxOS4zNzk2IDI1LjA3OTRINy45Nzk4MkM3LjM1MDIzIDI1LjA3OTQgNi44Mzk4NCAyNC41NjkgNi44Mzk4NCAyMy45Mzk1VjE3LjA5OTZDNi44Mzk4NCAxNi40NyA3LjM1MDIzIDE1Ljk1OTYgNy45Nzk4MiAxNS45NTk2WiIgc3Ryb2tlLXdpZHRoPSIyLjI3OTk1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0id2hpdGUiLz4KPC9nPgo8L3N2Zz4K" alt=""><span class="mono">Точка 06 / 09</span></div><h3>Биопринтер «Орган.Авт»</h3><p class="hall">Стенд 3D-биопечати</p><p>Этот принтер создали, чтобы выращивать живые ткани и микроорганы в космическом полёте.</p></article><article class="story"><div class="station"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3LjM1OTQiIGhlaWdodD0iMjcuMzU5NCIgdmlld0JveD0iMCAwIDI3LjM1OTQgMjcuMzU5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMjA4OyYjMTU2OyYjMjA4OyYjMTc2OyYjMjA5OyYjMTI4OyYjMjA5OyYjMTI5Oy0zIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTI1LjA3OTQgMTMuNjc5N0MyNS4wNzk0IDE5Ljk3NTYgMTkuOTc1NiAyNS4wNzk0IDEzLjY3OTcgMjUuMDc5NEM3LjM4Mzc4IDI1LjA3OTQgMi4yNzk5NSAxOS45NzU2IDIuMjc5OTUgMTMuNjc5N0MyLjI3OTk1IDcuMzgzNzggNy4zODM3OCAyLjI3OTk1IDEzLjY3OTcgMi4yNzk5NUMxOS45NzU2IDIuMjc5OTUgMjUuMDc5NCA3LjM4Mzc4IDI1LjA3OTQgMTMuNjc5N1oiIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjxwYXRoIGlkPSJWZWN0b3JfMiIgZD0iTTEzLjY3OTQgMi4yNzk5NUMxMi4xNjc3IDMuNzkxNjUgMTEuMzE4NSA1Ljg0MTk1IDExLjMxODUgNy45Nzk4MkMxMS4zMTg1IDEwLjExNzcgMTIuMTY3NyAxMi4xNjggMTMuNjc5NCAxMy42Nzk3QzE1LjE5MTEgMTUuMTkxNCAxNy4yNDE0IDE2LjA0MDcgMTkuMzc5MyAxNi4wNDA3QzIxLjUxNzIgMTYuMDQwNyAyMy41Njc1IDE1LjE5MTQgMjUuMDc5MiAxMy42Nzk3IiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8L2c+Cjwvc3ZnPgo=" alt=""><span class="mono">Точка 07 / 09</span></div><h3>Спускаемый аппарат «Марс-3»</h3><p class="hall">Зал исследований Луны и планет</p><p>Этот аппарат первым совершил мягкую посадку на поверхность Марса.</p></article><article class="story"><div class="station"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3LjM1OTQiIGhlaWdodD0iMjcuMzU5NCIgdmlld0JveD0iMCAwIDI3LjM1OTQgMjcuMzU5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMjA4OyYjMTYxOyYjMjA4OyYjMTkwOyYjMjA5OyYjMTQyOyYjMjA4OyYjMTgzOyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0yMy45Mzk1IDUuNjk5ODdDMjMuOTM5NSA3LjU4ODY0IDE5LjM0NiA5LjExOTc5IDEzLjY3OTcgOS4xMTk3OUM4LjAxMzM4IDkuMTE5NzkgMy40MTk5MiA3LjU4ODY0IDMuNDE5OTIgNS42OTk4N0MzLjQxOTkyIDMuODExMSA4LjAxMzM4IDIuMjc5OTUgMTMuNjc5NyAyLjI3OTk1QzE5LjM0NiAyLjI3OTk1IDIzLjkzOTUgMy44MTExIDIzLjkzOTUgNS42OTk4N1oiIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjxwYXRoIGlkPSJWZWN0b3JfMiIgZD0iTTMuNDE5OTIgNS42OTk4N1YyMS42NTk1QzMuNDE5OTIgMjIuNTY2NSA0LjUwMDg2IDIzLjQzNjQgNi40MjQ5NCAyNC4wNzc4QzguMzQ5MDIgMjQuNzE5MSAxMC45NTg2IDI1LjA3OTQgMTMuNjc5NyAyNS4wNzk0QzE2LjQwMDcgMjUuMDc5NCAxOS4wMTA0IDI0LjcxOTEgMjAuOTM0NCAyNC4wNzc4QzIyLjg1ODUgMjMuNDM2NCAyMy45Mzk1IDIyLjU2NjUgMjMuOTM5NSAyMS42NTk1VjUuNjk5ODciIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjwvZz4KPC9zdmc+Cg==" alt=""><span class="mono">Точка 08 / 09</span></div><h3>Спускаемый аппарат «Союз ТМА-12М»</h3><p class="hall">Рядом с выставочным залом</p><p>Найди капсулу, в которой Скворцов, Артемьев и Свонсон вернулись на Землю в 2014 году.</p></article><article class="story"><div class="station"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3LjM1OTQiIGhlaWdodD0iMjcuMzU5NCIgdmlld0JveD0iMCAwIDI3LjM1OTQgMjcuMzU5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9InJlYWxtZSI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik03Ljk3OTgyIDIuMjc5OTVIMTkuMzc5NkMyMC42Mzg3IDIuMjc5OTUgMjEuNjU5NSAzLjMwMDcyIDIxLjY1OTUgNC41NTk5VjIyLjc5OTVDMjEuNjU5NSAyNC4wNTg3IDIwLjYzODcgMjUuMDc5NCAxOS4zNzk2IDI1LjA3OTRINy45Nzk4MkM2LjcyMDY0IDI1LjA3OTQgNS42OTk4NyAyNC4wNTg3IDUuNjk5ODcgMjIuNzk5NVY0LjU1OTlDNS42OTk4NyAzLjMwMDcyIDYuNzIwNjQgMi4yNzk5NSA3Ljk3OTgyIDIuMjc5OTVaIiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzIiIGQ9Ik0xMy42Nzk3IDIwLjUxOTVIMTMuNjkxMSIgc3Ryb2tlLXdpZHRoPSIyLjI3OTk1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0id2hpdGUiLz4KPC9nPgo8L3N2Zz4K" alt=""><span class="mono">Точка 09 / 09</span></div><h3>Комната realme</h3><p class="hall">Рядом с кафе</p><p>Зона технологического партнёра выставки. Программу этой площадки объявим позже.</p></article></div><div class="controls"><button type="button" class="key" data-move="-1" aria-label="Назад, карта музея"><svg aria-hidden="true" class="icon"><use href="#nazad"/></svg></button><button type="button" class="key" data-move="1" aria-label="Вперёд, карта музея"><svg aria-hidden="true" class="icon"><use href="#dalee"/></svg></button>
+ <div class="guide"><div class="stories" aria-live="polite"><article class="story"><img class="satellite" data-shape="tr16" src="media/67c78d7ed1f86957dc75.webp" alt="Спутник-3 в экспозиции музея" loading="lazy"><div class="station"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3LjM1OTQiIGhlaWdodD0iMjcuMzU5NCIgdmlld0JveD0iMCAwIDI3LjM1OTQgMjcuMzU5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMjA4OyYjMTYxOyYjMjA4OyYjMTkxOyYjMjA5OyYjMTMxOyYjMjA5OyYjMTMwOyYjMjA4OyYjMTg5OyYjMjA4OyYjMTg0OyYjMjA4OyYjMTg2Oy0zICYjMTk0OyYjMTgzOyAmIzIwODsmIzE3ODsmIzIwOTsmIzEzOTsmIzIwODsmIzE3NzsmIzIwOTsmIzEyODsmIzIwODsmIzE3NjsmIzIwODsmIzE4OTsiPgo8cGF0aCBpZD0iVmVjdG9yIiBkPSJNMTUuMzg5NSA3LjQwOTgyTDExLjgwMDkgMy44MjExOEMxMS41NDMzIDMuNTYzNjEgMTEuMTkzOSAzLjQxODkxIDEwLjgyOTYgMy40MTg5MUMxMC40NjU0IDMuNDE4OTEgMTAuMTE2IDMuNTYzNjEgOS44NTgzOCAzLjgyMTE4TDcuMjQxIDYuNDM4NTZDNi45ODM0MyA2LjY5NjE3IDYuODM4NzMgNy4wNDU1MyA2LjgzODczIDcuNDA5ODJDNi44Mzg3MyA3Ljc3NDEgNi45ODM0MyA4LjEyMzQ3IDcuMjQxIDguMzgxMDdMMTAuODI5NiAxMS45Njk3IiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJibGFjayIvPgo8cGF0aCBpZD0iVmVjdG9yXzIiIGQ9Ik0xOC44MDk2IDguNTQ5OEwyMS42NTk1IDUuNjk5ODciIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9ImJsYWNrIi8+CjxwYXRoIGlkPSJWZWN0b3JfMyIgZD0iTTE5Ljk0OTUgMTEuOTY5N0wyMy41MzgyIDE1LjU1ODRDMjMuNzk1OCAxNS44MTYgMjMuOTQwNCAxNi4xNjUzIDIzLjk0MDQgMTYuNTI5NkMyMy45NDA0IDE2Ljg5MzkgMjMuNzk1OCAxNy4yNDMzIDIzLjUzODIgMTcuNTAwOUwyMC45MjA4IDIwLjExODNDMjAuNjYzMiAyMC4zNzU4IDIwLjMxMzggMjAuNTIwNSAxOS45NDk1IDIwLjUyMDVDMTkuNTg1MyAyMC41MjA1IDE5LjIzNTkgMjAuMzc1OCAxOC45NzgzIDIwLjExODNMMTUuMzg5NiAxNi41Mjk2IiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJibGFjayIvPgo8cGF0aCBpZD0iVmVjdG9yXzQiIGQ9Ik0xMC4yNTk4IDIzLjkzOTVDMTAuMjU5OCAyMi4xMjU0IDkuNTM5MTQgMjAuMzg1NyA4LjI1NjQyIDE5LjEwM0M2Ljk3MzcgMTcuODIwMiA1LjIzMzk2IDE3LjA5OTYgMy40MTk5MiAxNy4wOTk2IiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJibGFjayIvPgo8cGF0aCBpZD0iVmVjdG9yXzUiIGQ9Ik0xMC42NjA5IDEyLjEzODRDMTAuNDAzNCAxMi4zOTYgMTAuMjU4NyAxMi43NDU0IDEwLjI1ODcgMTMuMTA5N0MxMC4yNTg3IDEzLjQ3NCAxMC40MDM0IDEzLjgyMzMgMTAuNjYwOSAxNC4wODA5TDEzLjI3ODMgMTYuNjk4M0MxMy41MzU5IDE2Ljk1NTkgMTMuODg1MyAxNy4xMDA2IDE0LjI0OTYgMTcuMTAwNkMxNC42MTM4IDE3LjEwMDYgMTQuOTYzMiAxNi45NTU5IDE1LjIyMDggMTYuNjk4M0wyMC4xMTgxIDExLjgwMUMyMC4zNzU3IDExLjU0MzQgMjAuNTIwNCAxMS4xOTQgMjAuNTIwNCAxMC44Mjk3QzIwLjUyMDQgMTAuNDY1NSAyMC4zNzU3IDEwLjExNjEgMjAuMTE4MSA5Ljg1ODQ4TDE3LjUwMDggNy4yNDExQzE3LjI0MzIgNi45ODM1MyAxNi44OTM4IDYuODM4ODMgMTYuNTI5NSA2LjgzODgzQzE2LjE2NTIgNi44Mzg4MyAxNS44MTU5IDYuOTgzNTMgMTUuNTU4MiA3LjI0MTFMMTAuNjYwOSAxMi4xMzg0WiIgc3Ryb2tlLXdpZHRoPSIyLjI3OTk1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iYmxhY2siLz4KPC9nPgo8L3N2Zz4K" alt=""><span class="mono">Точка 01 / 08</span></div><h3>Третий искусственный спутник Земли</h3><p class="hall">Зал «Утро космической эры»</p><p>Эту научную лабораторию готовили к запуску первой, а на орбиту она вышла третьей.</p></article><article class="story"><div class="station"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3LjM1OTQiIGhlaWdodD0iMjcuMzU5NCIgdmlld0JveD0iMCAwIDI3LjM1OTQgMjcuMzU5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMjA4OyYjMTQ1OyYjMjA4OyYjMTgxOyYjMjA5OyYjMTI4OyYjMjA4OyYjMTg2OyYjMjA5OyYjMTMxOyYjMjA5OyYjMTMwOyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0zLjQxOTkyIDcuOTc5ODJWNS42OTk4N0MzLjQxOTkyIDUuMDk1MTkgMy42NjAxMyA0LjUxNTI4IDQuMDg3NyA0LjA4NzdDNC41MTUyOCAzLjY2MDEzIDUuMDk1MTkgMy40MTk5MiA1LjY5OTg3IDMuNDE5OTJINy45Nzk4MiIgc3Ryb2tlLXdpZHRoPSIyLjI3OTk1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0id2hpdGUiLz4KPHBhdGggaWQ9IlZlY3Rvcl8yIiBkPSJNMTkuMzc5NiAzLjQxOTkySDIxLjY1OTVDMjIuMjY0MiAzLjQxOTkyIDIyLjg0NDEgMy42NjAxMyAyMy4yNzE3IDQuMDg3N0MyMy42OTkyIDQuNTE1MjggMjMuOTM5NSA1LjA5NTE5IDIzLjkzOTUgNS42OTk4N1Y3Ljk3OTgyIiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzMiIGQ9Ik0yMy45Mzk1IDE5LjM3OTZWMjEuNjU5NUMyMy45Mzk1IDIyLjI2NDIgMjMuNjk5MiAyMi44NDQxIDIzLjI3MTcgMjMuMjcxN0MyMi44NDQxIDIzLjY5OTIgMjIuMjY0MiAyMy45Mzk1IDIxLjY1OTUgMjMuOTM5NUgxOS4zNzk2IiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzQiIGQ9Ik03Ljk3OTgyIDIzLjkzOTVINS42OTk4N0M1LjA5NTE5IDIzLjkzOTUgNC41MTUyOCAyMy42OTkyIDQuMDg3NyAyMy4yNzE3QzMuNjYwMTMgMjIuODQ0MSAzLjQxOTkyIDIyLjI2NDIgMy40MTk5MiAyMS42NTk1VjE5LjM3OTYiIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjxwYXRoIGlkPSJWZWN0b3JfNSIgZD0iTTkuMTE5NzkgMTUuOTU5NkM5LjExOTc5IDE1Ljk1OTYgMTAuODI5OCAxOC4yMzk2IDEzLjY3OTcgMTguMjM5NkMxNi41Mjk2IDE4LjIzOTYgMTguMjM5NiAxNS45NTk2IDE4LjIzOTYgMTUuOTU5NiIgc3Ryb2tlLXdpZHRoPSIyLjI3OTk1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0id2hpdGUiLz4KPHBhdGggaWQ9IlZlY3Rvcl82IiBkPSJNMTAuMjU5OCAxMC4yNTk4SDEwLjI3MTIiIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjxwYXRoIGlkPSJWZWN0b3JfNyIgZD0iTTE3LjA5OTYgMTAuMjU5OEgxNy4xMTEiIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjwvZz4KPC9zdmc+Cg==" alt=""><span class="mono">Точка 02 / 08</span></div><h3>Скафандр «Беркут»</h3><p class="hall">Зал «Утро космической эры»</p><p>В «Беркуте» Алексей Леонов впервые вышел в открытый космос. В музее ты увидишь дубликат его скафандра.</p></article><article class="story"><div class="station"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3LjM1OTQiIGhlaWdodD0iMjcuMzU5NCIgdmlld0JveD0iMCAwIDI3LjM1OTQgMjcuMzU5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMjA4OyYjMTYwOyYjMjA4OyYjMTc2OyYjMjA4OyYjMTg2OyYjMjA4OyYjMTgxOyYjMjA5OyYjMTMwOyYjMjA4OyYjMTc2OyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xMy42Nzk3IDE3LjA5OTZWMjIuNzk5NUMxMy42Nzk3IDIyLjc5OTUgMTcuMTMzOCAyMi4xNzI1IDE4LjIzOTYgMjAuNTE5NUMxOS40NzA4IDE4LjY3MjggMTguMjM5NiAxNC44MTk3IDE4LjIzOTYgMTQuODE5NyIgc3Ryb2tlLXdpZHRoPSIyLjI3OTk1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0id2hpdGUiLz4KPHBhdGggaWQ9IlZlY3Rvcl8yIiBkPSJNNS4xMjk4OCAxOC44MDk2QzMuNDE5OTIgMjAuMjQ2IDIuODQ5OTMgMjQuNTA5NSAyLjg0OTkzIDI0LjUwOTVDMi44NDk5MyAyNC41MDk1IDcuMTEzNDQgMjMuOTM5NSA4LjU0OTggMjIuMjI5NUM5LjM1OTE5IDIxLjI3MTkgOS4zNDc3OSAxOS44MDE0IDguNDQ3MjEgMTguOTEyMkM4LjAwNDExIDE4LjQ4OTMgNy40MjA0MyAxOC4yNDQ5IDYuODA4MTggMTguMjI2QzYuMTk1OTQgMTguMjA3IDUuNTk4MjcgMTguNDE0OSA1LjEyOTg4IDE4LjgwOTZaIiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzMiIGQ9Ik0xMC4yNTk4IDEzLjY3OTdDMTAuODY2NCAxMi4xMDU5IDExLjYzMDIgMTAuNTk3MyAxMi41Mzk3IDkuMTc2OEMxMy44NjggNy4wNTMwMSAxNS43MTc1IDUuMzA0MzYgMTcuOTEyNCA0LjA5NzE3QzIwLjEwNzMgMi44ODk5OSAyMi41NzQ1IDIuMjY0NDIgMjUuMDc5NCAyLjI3OTk1QzI1LjA3OTQgNS4zODA2OCAyNC4xOTAyIDEwLjgyOTggMTguMjM5NiAxNC44MTk3QzE2Ljc5OTUgMTUuNzI5OSAxNS4yNzE5IDE2LjQ5MzYgMTMuNjc5NyAxNy4wOTk2TDEwLjI1OTggMTMuNjc5N1oiIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjxwYXRoIGlkPSJWZWN0b3JfNCIgZD0iTTEwLjI1OTggMTMuNjc5N0g0LjU1OTlDNC41NTk5IDEzLjY3OTcgNS4xODY4OCAxMC4yMjU2IDYuODM5ODQgOS4xMTk4MkM4LjY4NjYgNy44ODg2NSAxMi41Mzk3IDkuMTc2ODIgMTIuNTM5NyA5LjE3NjgyIiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8L2c+Cjwvc3ZnPgo=" alt=""><span class="mono">Точка 03 / 08</span></div><h3>Межпланетная ракета Циолковского</h3><p class="hall">Зал «Творцы космической эры»</p><p>Для этой ракеты Циолковский придумал вращающиеся кресла, а каюту представлял просторной, как гостиная.</p></article><article class="story"><div class="station"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3LjM1OTQiIGhlaWdodD0iMjcuMzU5NCIgdmlld0JveD0iMCAwIDI3LjM1OTQgMjcuMzU5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMjA4OyYjMTYxOyYjMjA5OyYjMTMwOyYjMjA5OyYjMTM5OyYjMjA4OyYjMTg2OyYjMjA4OyYjMTkwOyYjMjA4OyYjMTc4OyYjMjA4OyYjMTg2OyYjMjA4OyYjMTc2OyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xMC4yNTk4IDE5LjM3OTZINy45Nzk4MkM2LjQ2ODEyIDE5LjM3OTYgNS4wMTgzMyAxOC43NzkgMy45NDk0IDE3LjcxMDFDMi44ODA0NyAxNi42NDEyIDIuMjc5OTUgMTUuMTkxNCAyLjI3OTk1IDEzLjY3OTdDMi4yNzk5NSAxMi4xNjggMi44ODA0NyAxMC43MTgyIDMuOTQ5NCA5LjY0OTI3QzUuMDE4MzMgOC41ODAzNCA2LjQ2ODEyIDcuOTc5ODIgNy45Nzk4MiA3Ljk3OTgySDEwLjI1OTgiIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjxwYXRoIGlkPSJWZWN0b3JfMiIgZD0iTTE3LjA5OTYgNy45Nzk4MkgxOS4zNzk2QzIwLjg5MTMgNy45Nzk4MiAyMi4zNDEgOC41ODAzNCAyMy40MSA5LjY0OTI3QzI0LjQ3ODkgMTAuNzE4MiAyNS4wNzk0IDEyLjE2OCAyNS4wNzk0IDEzLjY3OTdDMjUuMDc5NCAxNS4xOTE0IDI0LjQ3ODkgMTYuNjQxMiAyMy40MSAxNy43MTAxQzIyLjM0MSAxOC43NzkgMjAuODkxMyAxOS4zNzk2IDE5LjM3OTYgMTkuMzc5NkgxNy4wOTk2IiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzMiIGQ9Ik05LjExOTc5IDEzLjY3OTdIMTguMjM5NiIgc3Ryb2tlLXdpZHRoPSIyLjI3OTk1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0id2hpdGUiLz4KPC9nPgo8L3N2Zz4K" alt=""><span class="mono">Точка 04 / 08</span></div><h3>Стыковка «Союза-4» и «Союза-5»</h3><p class="hall">Зал «Космический дом на орбите»</p><p>Подними взгляд. Над тобой макет двух кораблей, которые первыми состыковались на орбите с людьми на борту.</p></article><article class="story"><div class="station"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3LjM1OTQiIGhlaWdodD0iMjcuMzU5NCIgdmlld0JveD0iMCAwIDI3LjM1OTQgMjcuMzU5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMjA4OyYjMTU2OyYjMjA4OyYjMTg0OyYjMjA5OyYjMTI4OyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0yMy4xODc4IDcuMzkxNkMyNC40MTc2IDkuMjUwNSAyNS4wNzU1IDExLjQyOTIgMjUuMDgwMSAxMy42NThDMjUuMDg0NyAxNS44ODY5IDI0LjQzNTggMTguMDY4MyAyMy4yMTM3IDE5LjkzMjNDMjEuOTkxNSAyMS43OTYyIDIwLjI0OTggMjMuMjYxIDE4LjIwMzkgMjQuMTQ1NUMxNi4xNTggMjUuMDI5OSAxMy44OTc2IDI1LjI5NTIgMTEuNzAyNSAyNC45MDg0IiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzIiIGQ9Ik00LjE3MTUyIDE5Ljk2NzhDMi45NDE3IDE4LjEwODQgMi4yODQwNiAxNS45MjkyIDIuMjc5OTcgMTMuNjk5OUMyLjI3NTg4IDExLjQ3MDYgMi45MjU1MiA5LjI4OTA1IDQuMTQ4NSA3LjQyNTE2QzUuMzcxNDggNS41NjEyNyA3LjExNDEyIDQuMDk2ODcgOS4xNjA3OSAzLjIxMzE3QzExLjIwNzUgMi4zMjk0NiAxMy40NjgzIDIuMDY1MjUgMTUuNjYzNiAyLjQ1MzIyIiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzMiIGQ9Ik0xNy4wOTk2IDEzLjY3OTdDMTcuMDk5NiAxNS41Njg1IDE1LjU2ODUgMTcuMDk5NiAxMy42Nzk3IDE3LjA5OTZDMTEuNzkwOSAxNy4wOTk2IDEwLjI1OTggMTUuNTY4NSAxMC4yNTk4IDEzLjY3OTdDMTAuMjU5OCAxMS43OTA5IDExLjc5MDkgMTAuMjU5OCAxMy42Nzk3IDEwLjI1OThDMTUuNTY4NSAxMC4yNTk4IDE3LjA5OTYgMTEuNzkwOSAxNy4wOTk2IDEzLjY3OTdaIiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzQiIGQ9Ik0yMy45Mzk1IDUuNjk5ODdDMjMuOTM5NSA2Ljk1OTA1IDIyLjkxODcgNy45Nzk4MiAyMS42NTk1IDcuOTc5ODJDMjAuNDAwMyA3Ljk3OTgyIDE5LjM3OTYgNi45NTkwNSAxOS4zNzk2IDUuNjk5ODdDMTkuMzc5NiA0LjQ0MDY5IDIwLjQwMDMgMy40MTk5MiAyMS42NTk1IDMuNDE5OTJDMjIuOTE4NyAzLjQxOTkyIDIzLjkzOTUgNC40NDA2OSAyMy45Mzk1IDUuNjk5ODdaIiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzUiIGQ9Ik03Ljk3OTgyIDIxLjY1OTVDNy45Nzk4MiAyMi45MTg3IDYuOTU5MDUgMjMuOTM5NSA1LjY5OTg3IDIzLjkzOTVDNC40NDA2OSAyMy45Mzk1IDMuNDE5OTIgMjIuOTE4NyAzLjQxOTkyIDIxLjY1OTVDMy40MTk5MiAyMC40MDAzIDQuNDQwNjkgMTkuMzc5NiA1LjY5OTg3IDE5LjM3OTZDNi45NTkwNSAxOS4zNzk2IDcuOTc5ODIgMjAuNDAwMyA3Ljk3OTgyIDIxLjY1OTVaIiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8L2c+Cjwvc3ZnPgo=" alt=""><span class="mono">Точка 05 / 08</span></div><h3>Шлюзовой отсек станции «Мир»</h3><p class="hall">Зал «Космический дом на орбите»</p><p>В таком отсеке космонавты готовились к выходу в открытый космос. Загляни внутрь — там виден скафандр.</p></article><article class="story"><div class="station"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3LjM1OTQiIGhlaWdodD0iMjcuMzU5NCIgdmlld0JveD0iMCAwIDI3LjM1OTQgMjcuMzU5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMjA4OyYjMTQ1OyYjMjA4OyYjMTg0OyYjMjA4OyYjMTkwOyYjMjA4OyYjMTkxOyYjMjA5OyYjMTI4OyYjMjA4OyYjMTg0OyYjMjA4OyYjMTg5OyYjMjA5OyYjMTMwOyYjMjA4OyYjMTgxOyYjMjA5OyYjMTI4OyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik02LjgzOTg0IDIwLjUxOTVINC41NTk5QzMuOTU1MjIgMjAuNTE5NSAzLjM3NTMgMjAuMjc5MyAyLjk0NzczIDE5Ljg1MTdDMi41MjAxNiAxOS40MjQyIDIuMjc5OTUgMTguODQ0MyAyLjI3OTk1IDE4LjIzOTZWMTIuNTM5N0MyLjI3OTk1IDExLjkzNSAyLjUyMDE2IDExLjM1NTEgMi45NDc3MyAxMC45Mjc1QzMuMzc1MyAxMC41IDMuOTU1MjIgMTAuMjU5OCA0LjU1OTkgMTAuMjU5OEgyMi43OTk1QzIzLjQwNDIgMTAuMjU5OCAyMy45ODQxIDEwLjUgMjQuNDExNiAxMC45Mjc1QzI0LjgzOTIgMTEuMzU1MSAyNS4wNzk0IDExLjkzNSAyNS4wNzk0IDEyLjUzOTdWMTguMjM5NkMyNS4wNzk0IDE4Ljg0NDMgMjQuODM5MiAxOS40MjQyIDI0LjQxMTYgMTkuODUxN0MyMy45ODQxIDIwLjI3OTMgMjMuNDA0MiAyMC41MTk1IDIyLjc5OTUgMjAuNTE5NUgyMC41MTk1IiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzIiIGQ9Ik02LjgzOTg0IDEwLjI1OThWMy40MTk5MkM2LjgzOTg0IDMuMTE3NTggNi45NTk5NSAyLjgyNzYzIDcuMTczNzMgMi42MTM4NEM3LjM4NzUyIDIuNDAwMDUgNy42Nzc0OCAyLjI3OTk1IDcuOTc5ODIgMi4yNzk5NUgxOS4zNzk2QzE5LjY4MTkgMi4yNzk5NSAxOS45NzE5IDIuNDAwMDUgMjAuMTg1NiAyLjYxMzg0QzIwLjM5OTQgMi44Mjc2MyAyMC41MTk1IDMuMTE3NTggMjAuNTE5NSAzLjQxOTkyVjEwLjI1OTgiIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjxwYXRoIGlkPSJWZWN0b3JfMyIgZD0iTTcuOTc5ODIgMTUuOTU5NkgxOS4zNzk2QzIwLjAwOTEgMTUuOTU5NiAyMC41MTk1IDE2LjQ3IDIwLjUxOTUgMTcuMDk5NlYyMy45Mzk1QzIwLjUxOTUgMjQuNTY5IDIwLjAwOTEgMjUuMDc5NCAxOS4zNzk2IDI1LjA3OTRINy45Nzk4MkM3LjM1MDIzIDI1LjA3OTQgNi44Mzk4NCAyNC41NjkgNi44Mzk4NCAyMy45Mzk1VjE3LjA5OTZDNi44Mzk4NCAxNi40NyA3LjM1MDIzIDE1Ljk1OTYgNy45Nzk4MiAxNS45NTk2WiIgc3Ryb2tlLXdpZHRoPSIyLjI3OTk1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0id2hpdGUiLz4KPC9nPgo8L3N2Zz4K" alt=""><span class="mono">Точка 06 / 08</span></div><h3>Биопринтер «Орган.Авт»</h3><p class="hall">Стенд 3D-биопечати</p><p>Этот принтер создали, чтобы выращивать живые ткани и микроорганы в космическом полёте.</p></article><article class="story"><div class="station"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3LjM1OTQiIGhlaWdodD0iMjcuMzU5NCIgdmlld0JveD0iMCAwIDI3LjM1OTQgMjcuMzU5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMjA4OyYjMTU2OyYjMjA4OyYjMTc2OyYjMjA5OyYjMTI4OyYjMjA5OyYjMTI5Oy0zIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTI1LjA3OTQgMTMuNjc5N0MyNS4wNzk0IDE5Ljk3NTYgMTkuOTc1NiAyNS4wNzk0IDEzLjY3OTcgMjUuMDc5NEM3LjM4Mzc4IDI1LjA3OTQgMi4yNzk5NSAxOS45NzU2IDIuMjc5OTUgMTMuNjc5N0MyLjI3OTk1IDcuMzgzNzggNy4zODM3OCAyLjI3OTk1IDEzLjY3OTcgMi4yNzk5NUMxOS45NzU2IDIuMjc5OTUgMjUuMDc5NCA3LjM4Mzc4IDI1LjA3OTQgMTMuNjc5N1oiIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjxwYXRoIGlkPSJWZWN0b3JfMiIgZD0iTTEzLjY3OTQgMi4yNzk5NUMxMi4xNjc3IDMuNzkxNjUgMTEuMzE4NSA1Ljg0MTk1IDExLjMxODUgNy45Nzk4MkMxMS4zMTg1IDEwLjExNzcgMTIuMTY3NyAxMi4xNjggMTMuNjc5NCAxMy42Nzk3QzE1LjE5MTEgMTUuMTkxNCAxNy4yNDE0IDE2LjA0MDcgMTkuMzc5MyAxNi4wNDA3QzIxLjUxNzIgMTYuMDQwNyAyMy41Njc1IDE1LjE5MTQgMjUuMDc5MiAxMy42Nzk3IiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8L2c+Cjwvc3ZnPgo=" alt=""><span class="mono">Точка 07 / 08</span></div><h3>Спускаемый аппарат «Марс-3»</h3><p class="hall">Зал исследований Луны и планет</p><p>Этот аппарат первым совершил мягкую посадку на поверхность Марса.</p></article><article class="story"><div class="station"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3LjM1OTQiIGhlaWdodD0iMjcuMzU5NCIgdmlld0JveD0iMCAwIDI3LjM1OTQgMjcuMzU5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMjA4OyYjMTYxOyYjMjA4OyYjMTkwOyYjMjA5OyYjMTQyOyYjMjA4OyYjMTgzOyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0yMy45Mzk1IDUuNjk5ODdDMjMuOTM5NSA3LjU4ODY0IDE5LjM0NiA5LjExOTc5IDEzLjY3OTcgOS4xMTk3OUM4LjAxMzM4IDkuMTE5NzkgMy40MTk5MiA3LjU4ODY0IDMuNDE5OTIgNS42OTk4N0MzLjQxOTkyIDMuODExMSA4LjAxMzM4IDIuMjc5OTUgMTMuNjc5NyAyLjI3OTk1QzE5LjM0NiAyLjI3OTk1IDIzLjkzOTUgMy44MTExIDIzLjkzOTUgNS42OTk4N1oiIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjxwYXRoIGlkPSJWZWN0b3JfMiIgZD0iTTMuNDE5OTIgNS42OTk4N1YyMS42NTk1QzMuNDE5OTIgMjIuNTY2NSA0LjUwMDg2IDIzLjQzNjQgNi40MjQ5NCAyNC4wNzc4QzguMzQ5MDIgMjQuNzE5MSAxMC45NTg2IDI1LjA3OTQgMTMuNjc5NyAyNS4wNzk0QzE2LjQwMDcgMjUuMDc5NCAxOS4wMTA0IDI0LjcxOTEgMjAuOTM0NCAyNC4wNzc4QzIyLjg1ODUgMjMuNDM2NCAyMy45Mzk1IDIyLjU2NjUgMjMuOTM5NSAyMS42NTk1VjUuNjk5ODciIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjwvZz4KPC9zdmc+Cg==" alt=""><span class="mono">Точка 08 / 08</span></div><h3>Спускаемый аппарат «Союз ТМА-12М»</h3><p class="hall">Рядом с выставочным залом</p><p>Найди капсулу, в которой Скворцов, Артемьев и Свонсон вернулись на Землю в 2014 году.</p></article></div><div class="controls"><button type="button" class="key" data-move="-1" aria-label="Назад, карта музея"><svg aria-hidden="true" class="icon"><use href="#nazad"/></svg></button><button type="button" class="key" data-move="1" aria-label="Вперёд, карта музея"><svg aria-hidden="true" class="icon"><use href="#dalee"/></svg></button>
 </div></div>
 </div></section>
 <section class="light band" id="plan"><div class="wrap schedule">
@@ -3216,7 +3241,7 @@ header .sticker-album ~ .menu{margin-left:clamp(16px,2.4vw,36px)}
 <section class="light band" id="merch"><div class="wrap"><div class="heading"><h2>Мерч коллаборации</h2></div><div class="goods"><details class="good g0"><summary><span class="product"><img src="media/4db3ce95e25f9cf1546e.webp" loading="lazy" alt=""><img src="media/4f6e863ffa8a6cfc690e.webp" loading="lazy" alt=""><img src="media/6560c85f2764d5e9bdc4.webp" loading="lazy" alt=""><img src="media/472105ad0101b0d99388.webp" loading="lazy" alt=""></span><span class="product-label">Значки<small>Ø 58 мм</small></span><span class="expand-product"><svg aria-hidden="true" class="icon"><use href="#plyus"/></svg></span></summary><p>Значки можно получить на лекциях, экскурсиях, мастер-классах и в планетарии.</p></details><details class="good g1"><summary><span class="product"><img src="media/5ae870675604d83e2df8.webp" loading="lazy" alt=""><img src="media/00f75255939a2eac26f1.webp" loading="lazy" alt=""><img src="media/58ff21b66b7c7dcc0462.webp" loading="lazy" alt=""><img src="media/dc8f092fdd73139268e8.webp" loading="lazy" alt=""></span><span class="product-label">Акриловые брелоки<small>4 персонажа</small></span><span class="expand-product"><svg aria-hidden="true" class="icon"><use href="#plyus"/></svg></span></summary><p>В тематическом кафе с 23 января по 10 февраля при покупке комбо можно получить постер, брелок и стикерпак.</p></details><details class="good g2"><summary><span class="product"><img src="media/19393b72dab7e4eaa937.webp" loading="lazy" alt=""><img src="media/ddb816d544e34316dee5.webp" loading="lazy" alt=""><img src="media/373b999fb119c9a79b23.webp" loading="lazy" alt=""><img src="media/c48eae658cffdbf60bfb.webp" loading="lazy" alt=""></span><span class="product-label">Акриловые стенды<small>4 персонажа</small></span><span class="expand-product"><svg aria-hidden="true" class="icon"><use href="#plyus"/></svg></span></summary><p>Стенды можно получить на лекциях и встречах с космонавтами.</p></details><details class="good g3"><summary><span class="product"><img src="media/314feea661c2ef6d1c66.webp" loading="lazy" alt=""><img src="media/a51311caaeb8a9fe5168.webp" loading="lazy" alt=""></span><span class="product-label">Стикерпаки<small>120 × 145 мм</small></span><span class="expand-product"><svg aria-hidden="true" class="icon"><use href="#plyus"/></svg></span></summary><p>В тематическом кафе с 23 января по 10 февраля при покупке комбо можно получить постер, брелок и стикерпак.</p></details><details class="good g4"><summary><span class="product"><img src="media/3fd874255ce46abb0b3c.webp" loading="lazy" alt=""></span><span class="product-label">Коврик для мыши<small>700 × 400 мм</small></span><span class="expand-product"><svg aria-hidden="true" class="icon"><use href="#plyus"/></svg></span></summary><p>Ответь на вопрос спикера на лекции или встрече с космонавтом, чтобы получить шанс выиграть коврик.</p></details><details class="good g5"><summary><span class="product"><img src="media/e7abd5f7cbaacea6c305.webp" loading="lazy" alt=""></span><span class="product-label">Плакат<small>420 × 600 мм</small></span><span class="expand-product"><svg aria-hidden="true" class="icon"><use href="#plyus"/></svg></span></summary><p>В тематическом кафе с 23 января по 10 февраля при покупке комбо можно получить постер, брелок и стикерпак.</p></details><details class="good g6"><summary><span class="product"><img src="media/7efc3bd6de581820fe0c.webp" loading="lazy" alt=""></span><span class="product-label">Карточка с промокодом<small>Что даёт код?</small></span><span class="expand-product"><svg aria-hidden="true" class="icon"><use href="#plyus"/></svg></span></summary><p>За прохождение квеста выдаётся карточка с промокодом на внутриигровые награды.</p></details></div></div></section>
 <section class="band" id="partner"><div class="wrap partner"><div class="phone" data-shape="tl24"><img src="media/bcb6142d2cecf8549abd.webp" loading="lazy" alt="realme 17 Ultra"><img src="media/0fa8a4192548c91a4b1a.webp" loading="lazy" alt=""></div>
  <div><img class="logo" src="media/e5e22747ca6fa8f5a7b1.webp" alt="realme" loading="lazy"><h2>Технологический партнёр</h2><p class="lead">Пройди музейный квест, чтобы участвовать в розыгрыше призов от realme.</p><ul><li>realme 16 Pro+</li><li>realme P4 Power</li><li>realme Buds Clip</li></ul></div></div></section>
-<section class="light band" id="faq"><div class="wrap split"><div><h2 class="poster"><small>Перед визитом</small>Вопросы <br>и ответы</h2></div><div class="answers"><details><summary>Нужна ли регистрация?<span class="expand-product"><svg aria-hidden="true" class="icon"><use href="#plyus"/></svg></span></summary><p>Для мастер-классов, экскурсий и планетария запись откроется 13 января в 13:00 по Москве. Входной билет в музей приобретается отдельно.</p></details><details><summary>Как начать квест?<span class="expand-product"><svg aria-hidden="true" class="icon"><use href="#plyus"/></svg></span></summary><p>23 и 24 января с 11:00 до 17:00 отсканируй QR-код на входе в музей.</p></details><details><summary>Нужно ли играть в Arknights: Endfield?<span class="expand-product"><svg aria-hidden="true" class="icon"><use href="#plyus"/></svg></span></summary><p>Нет. Подсказки к вопросам Ивонны ищи на табличках рядом с экспонатами.</p></details><details><summary>Сколько времени занимает прохождение?<span class="expand-product"><svg aria-hidden="true" class="icon"><use href="#plyus"/></svg></span></summary><p>На маршруте девять заданий. Можно идти в своём темпе и возвращаться к заданиям на том же устройстве.</p></details><details><summary>Можно ли прийти с детьми?<span class="expand-product"><svg aria-hidden="true" class="icon"><use href="#plyus"/></svg></span></summary><p>Условия для детей уточни в справочной службе музея по телефону +7 499 750-23-00, добавочный 1016.</p></details></div></div>
+<section class="light band" id="faq"><div class="wrap split"><div><h2 class="poster"><small>Перед визитом</small>Вопросы <br>и ответы</h2></div><div class="answers"><details><summary>Нужна ли регистрация?<span class="expand-product"><svg aria-hidden="true" class="icon"><use href="#plyus"/></svg></span></summary><p>Для мастер-классов, экскурсий и планетария запись откроется 13 января в 13:00 по Москве. Входной билет в музей приобретается отдельно.</p></details><details><summary>Как начать квест?<span class="expand-product"><svg aria-hidden="true" class="icon"><use href="#plyus"/></svg></span></summary><p>23 и 24 января с 11:00 до 17:00 отсканируй QR-код на входе в музей.</p></details><details><summary>Нужно ли играть в Arknights: Endfield?<span class="expand-product"><svg aria-hidden="true" class="icon"><use href="#plyus"/></svg></span></summary><p>Нет. Подсказки к вопросам Ивонны ищи на табличках рядом с экспонатами.</p></details><details><summary>Сколько времени занимает прохождение?<span class="expand-product"><svg aria-hidden="true" class="icon"><use href="#plyus"/></svg></span></summary><p>Можно идти в своём темпе и возвращаться к заданиям на том же устройстве.</p></details><details><summary>Можно ли прийти с детьми?<span class="expand-product"><svg aria-hidden="true" class="icon"><use href="#plyus"/></svg></span></summary><p>Условия для детей уточни в справочной службе музея по телефону +7 499 750-23-00, добавочный 1016.</p></details></div></div>
 <div class="wrap game" data-shape="br24"><img src="media/29f59e4e494e4cb00200.webp" loading="lazy" alt=""><h3>Продолжи экспедицию<br> в Arknights: Endfield</h3><a href="https://endfield.gryphline.com/" target="_blank" rel="noopener" class="textlink">Скачать игру <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="icon" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></section>
 </main>
 <footer class="band" id="contacts"><div class="wrap"><div class="split"><div><h2>Музей космонавтики</h2><p class="lead">Москва, проспект Мира, 111<br>Метро «ВДНХ»</p><a class="action ticket" href="https://bilet.mos.ru/event/295419257/" target="_blank" rel="noopener"><span>Купить билет<em> в музей</em></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="icon" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></i></a></div>
@@ -3351,6 +3376,12 @@ const placeGateStickers=(() => {
  function stick(button,replay=false){
   stop(button);
   if(reduced.matches||!button.offsetWidth)return;
+  if(compact.matches){
+   button.querySelector('.figure').animate([
+    {scale:.88,rotate:'-6deg'},{scale:1.04,offset:.6},{scale:1,rotate:'0deg'}
+   ],{duration:270,easing:ease});
+   return;
+  }
   const animate=(selector,keys,offset,duration,easing=ease)=>{
    const el=button.querySelector(selector);
    // Keep the front visible throughout the peel, then hold the first entrance frame.
@@ -3382,6 +3413,7 @@ const placeGateStickers=(() => {
     {opacity:0,transform:'translateY(-45%) rotate(72deg) scale(.94)'}
   ],base+8,8,'ease-out');
  }
+ const compact=matchMedia('(max-width:720px), (pointer:coarse) and (max-width:1024px)');
  const names=stickers.map(button=>button.title);
  const key='endfield.stickers.2027';
  const album=document.querySelector('.sticker-album');
@@ -3409,12 +3441,39 @@ const placeGateStickers=(() => {
  restore();
  const score=panel.querySelector('.album-score');
  const close=panel.querySelector('.album-close');
+ // Keep feedback separate from the album. A second tap can open the full set.
+ const toast=document.createElement('button');
+ toast.type='button';
+ toast.className='sticker-toast';
+ toast.setAttribute('aria-controls','album');
+ toast.hidden=true;
+ album.append(toast);
+ let hideToast;
+ function dismissToast(){
+   clearTimeout(hideToast);
+   toast.hidden=true;
+ }
+ function notify(i){
+   dismissToast();
+   const label=document.createElement('span'),count=document.createElement('b');
+   label.textContent=collected.size===stickers.length?'Все стикеры собраны':names[i]+' в коллекции';
+   count.textContent=collected.size+' / '+stickers.length;
+   toast.replaceChildren(grid.children[i].querySelector('img').cloneNode(),label,count);
+   toast.setAttribute('aria-label',label.textContent+'. Открыть альбом');
+   toast.hidden=false;
+   hideToast=setTimeout(dismissToast,2500);
+ }
+ toast.onclick=()=>{openAlbum(true);close.focus({preventScroll:true})};
+ toast.onfocus=()=>clearTimeout(hideToast);
+ toast.onblur=dismissToast;
+ document.querySelector('.menu').addEventListener('click',dismissToast);
  let timer,transient;
  function dismissLater(){
    clearTimeout(timer);
    timer=setTimeout(()=>openAlbum(false),3000);
  }
  function openAlbum(show,temporary=false){
+   dismissToast();
    clearTimeout(timer);
    transient=show&&temporary;
    if(transient)dismissLater();
@@ -3496,7 +3555,13 @@ const placeGateStickers=(() => {
        try{localStorage.setItem(key,JSON.stringify([...collected]))}catch{}
        render();
      }
-     openAlbum(true,event.detail>0);
+     if(compact.matches&&fresh&&event.detail>0){
+       openAlbum(false);
+       notify(i);
+       stick(button,true);
+       return;
+     }
+     openAlbum(true,event.detail>0&&!compact.matches);
      const slot=grid.children[i];
      slot.setAttribute('data-current','');
      if(slot.offsetTop+slot.offsetHeight>panel.clientHeight)panel.scrollTop=panel.scrollHeight;
@@ -3549,7 +3614,7 @@ const placeGateStickers=(() => {
      const onGate=enabled&&document.documentElement.dataset.v==='1'&&!reduced.matches;
      gate.forEach((i,slot)=>{
        const button=badges[i];
-       const visible=onGate&&(slot===0||document.documentElement.dataset.gate==='1');
+       const visible=onGate&&(slot===0||(!compact.matches&&document.documentElement.dataset.gate==='1'));
        if(visible)entrance.unobserve(button);else entrance.observe(button);
        button.classList.toggle('gate-sticker',visible);
        button.classList.toggle('page-sticker',!visible);
@@ -3560,6 +3625,7 @@ const placeGateStickers=(() => {
      render();
    };
    place();
+   compact.addEventListener('change',()=>{dismissToast();place()});
    reduced.addEventListener('change',()=>{
      badges.forEach(stop);
      flights.forEach(anim=>anim.cancel());
@@ -3568,8 +3634,7 @@ const placeGateStickers=(() => {
  };
 })();
 </script>
-<script>const picturesInline={"scan": "media/fcfbb97a4536bf6c81ec.webp", "visit": "media/e7c31661a16fe0164f62.webp", "devices": "media/0473944b1ef9397eb6f4.webp", "screen": "media/28861026caf8380b6cd3.webp"};
-'use strict';
+<script>'use strict';
 const one=(s,root=document)=>root.querySelector(s);
 const all=(s,root=document)=>Array.from(root.querySelectorAll(s));
 const pad=n=>String(n).padStart(2,'0');
@@ -3770,19 +3835,6 @@ new IntersectionObserver(([entry])=>{
 document.addEventListener('visibilitychange',refreshTimer);
 tick();
 
-const steps=all('.steps button');
-const pictures=[['scan','Запуск мини-приложения на телефоне'],['visit','Посетители у экспонатов музея'],['devices','Призы от realme'],['screen','Стартовый экран квеста с Ивонной']];
-steps.forEach((button,i)=>button.onclick=()=>{
- const index=button.getAttribute('aria-pressed')==='true'?3:i;
- steps.forEach((b,j)=>b.setAttribute('aria-pressed',j===index));
- const [file,alt]=pictures[index];
- const img=one('.questpic img');
- one('.questpic').dataset.file=file;
- img.src=picturesInline[file];img.alt=alt;
- one('figcaption span').textContent=index===3?'Операция «Восток»':steps[i].lastChild.textContent;
- if(narrow.matches&&index!==3)one('.questpic').scrollIntoView({block:'nearest'});
-});
-
 const pins=all('.pin'),atlas=one('.atlas'),zoomButtons=all('.zoom button');
 // The building plan already contains the path. Highlight the selected stop.
 pins.forEach(pin=>{const tag=document.createElement('span');tag.textContent=pin.textContent;pin.replaceChildren(tag)});
@@ -3944,7 +3996,7 @@ all('[data-day]').forEach(b=>b.onclick=()=>{
 
 // Numbered dividers follow their sections in normal document flow.
 (()=>{
- const labels=['Квест','Карта музея','Расписание','Гости','Мерч','Партнёр','Вопросы','Контакты'];
+ const labels=['Квест','Маршрут','Расписание','Гости','Мерч','Партнёр','Вопросы','Контакты'];
  const intro=document.createElement('div');
  intro.className='screen-track';
  const start=document.createElement('div');
@@ -3962,6 +4014,12 @@ all('[data-day]').forEach(b=>b.onclick=()=>{
   gate.href='#'+band.id;
   gate.setAttribute('aria-label','Перейти в раздел «'+labels[i]+'»');
   gate.innerHTML='<span class="leaf left-leaf"><b>'+pad(i+1)+'</b></span><span class="bolt"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 6l7 7 7-7M5 12l7 7 7-7"/></svg></span><span class="leaf right-leaf"></span>';
+  // The first seam is only a divider, with no second scroll control.
+  if(i===0){
+   gate.removeAttribute('href');
+   gate.removeAttribute('aria-label');
+   gate.querySelector('.bolt').replaceWith(document.createElement('span'));
+  }
   panel.append(gate,...band.childNodes);
   band.classList.add('screen-track');
   band.append(panel);
@@ -4151,8 +4209,8 @@ new ResizeObserver(()=>{
 (()=>{
  const box=one('.mapbox'),flat=one('.atlas>img');
  const originals=pins.map(el=>[el.style.left,el.style.top]);
- const stations=[[-1,3,36],[6,4,17],[20,3,9],[16.8,4,-6.5],[-11.5,4,-32],[-15,2,-15],[-19.3,3,-35.2],[11,2,-51.8],[22,3,-61]];
- const colors=['#67bdff','#67bdff','#b299ff','#84de9c','#84de9c','#ffbe55','#f78e6a','#91dce6','#ffdb52'];
+ const stations=[[-1,3,36],[6,4,17],[20,3,9],[16.8,4,-6.5],[-11.5,4,-32],[-15,2,-15],[-19.3,3,-35.2],[11,2,-51.8]];
+ const colors=['#67bdff','#67bdff','#b299ff','#84de9c','#84de9c','#ffbe55','#f78e6a','#91dce6'];
  const canvas=document.createElement('canvas'),W=canvas.width=1440,H=canvas.height=1704;
  canvas.setAttribute('aria-label','Объёмный план Музея космонавтики, оба этажа');
  canvas.role='img';
@@ -4195,7 +4253,7 @@ new ResizeObserver(()=>{
   }
   ctx.putImageData(image,0,0);
  }
- const loc=stations.map(project),offsets=[[0,0],[0,0],[65,0],[40,-42],[105,56],[-48,35],[-99,-40],[0,0],[42,-65]];
+ const loc=stations.map(project),offsets=[[0,0],[0,0],[65,0],[40,-42],[105,56],[-48,35],[-99,-40],[0,0]];
  const dots=loc.map(([x,y],i)=>[x+offsets[i][0],y+offsets[i][1]]);
  const lines=document.createElementNS('http://www.w3.org/2000/svg','svg');
  lines.setAttribute('viewBox','0 0 '+W+' '+H);
@@ -4223,7 +4281,7 @@ new ResizeObserver(()=>{
  atlas.addEventListener('stationchange',()=>{
   label.hidden=canvas.hidden;
   label.style.setProperty('--pin',colors[place]);
-  label.innerHTML='<b><img alt="" src="'+one('.station img',all('.story')[place]).src+'"></b>'+['Спутник-3','Беркут','Ракета','Стыковка','Станция «Мир»','Биопринтер','Марс-3','Союз ТМА','realme'][place];
+  label.innerHTML='<b><img alt="" src="'+one('.station img',all('.story')[place]).src+'"></b>'+['Спутник-3','Беркут','Ракета','Стыковка','Станция «Мир»','Биопринтер','Марс-3','Союз ТМА'][place];
  });
  change(true);
  const nearMap=new IntersectionObserver(entries=>{
@@ -4243,19 +4301,15 @@ new ResizeObserver(()=>{
 <script>/* Schematic index. The adjacent floor plan is the geographic reference. */
 (()=>{
  const root=one('.mission'),grid=one('.m-grid'),track=one('.m-track'),tabs=all('.m-switch button');
- const stations=['Спутник-3','Беркут','Ракета','Стыковка','Станция «Мир»','Биопринтер','Марс-3','Союз ТМА','realme'];
+ const stations=['Спутник-3','Беркут','Ракета','Стыковка','Станция «Мир»','Биопринтер','Марс-3','Союз ТМА'];
  const groups=[
   all('.story').map((el,i)=>({label:stations[i],title:one('h3',el).textContent,meta:one('.hall',el).textContent,story:one('p:last-child',el).textContent})),
   guestCards.map(({guestData:g})=>({label:g.title.split(' ').at(-1),title:g.title,meta:g.day+'  /  '+g.time+' / '+g.topic,photo:g.src})),
   all('.good').map((el,i)=>({label:['Значки','Брелоки','Стенды','Стикерпаки','Коврик','Плакат','Промокод'][i],title:one('.product-label',el).firstChild.textContent,meta:one('p',el).textContent,photo:one('.product img',el).src}))
  ];
- const colors=['#73bdff','#73bdff','#b99afa','#90dbab','#90dbab','#f4be56','#ef967a','#bac7db','#ffdc5f'];
- const active=[place,0,0],storeKey='ef-visit-2027';
- let mode=0,visited=new Set();
- try{
-  const log=JSON.parse(localStorage.getItem(storeKey));
-  if(Array.isArray(log))visited=new Set(log.filter(n=>Number.isInteger(n)&&groups[0][n]));
- }catch{}
+ const colors=['#73bdff','#73bdff','#b99afa','#90dbab','#90dbab','#f4be56','#ef967a','#bac7db'];
+ const active=[place,0,0];
+ let mode=0;
  const tint=i=>mode===0?colors[i]:mode===1?(i<4?colors[0]:colors[2]):colors[5];
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const arrows=all('.m-arrows button',root);
@@ -4288,7 +4342,7 @@ new ResizeObserver(()=>{
   </g>`
  ];
  function scene(i){
-  const photo=i===0?one('.story .satellite'):i===8?one('#partner .phone img'):artSource.querySelector('[data-point="'+i+'"]');
+  const photo=i===0?one('.story .satellite'):artSource.querySelector('[data-point="'+i+'"]');
   if(photo){
    const image=new Image();
    image.loading='lazy';image.src=photo.src;image.alt='';
@@ -4384,7 +4438,6 @@ new ResizeObserver(()=>{
   const i=active[mode],items=groups[mode],d=items[i];
   for(const s of ['.m-node','.m-tile'])all(s,root).forEach((el,j)=>{
    el.setAttribute('aria-pressed',i===j);
-   el.classList.toggle('checked',!mode&&visited.has(j));
    el.classList.toggle('reached',!mode&&j<i);
    if(s==='.m-node'&&!mode){
     const offset=Math.max(-3,Math.min(3,j-i));
@@ -4406,11 +4459,12 @@ new ResizeObserver(()=>{
   story.textContent=d.story||'';
   one('.m-description h3').textContent=d.title;
   one('.m-description p').textContent=d.meta;
-  const btn=one('.m-action');
-  btn.textContent=mode===0?(visited.has(i)?'✓ Пройдено':'Отметить визит'):mode===1?'О выступлении ↘':'Смотреть мерч ↗';
-  if(mode===0)btn.setAttribute('aria-pressed',visited.has(i));
-  else btn.removeAttribute('aria-pressed');
-  one('.m-status').innerHTML=mode?`<strong>${pad(i+1)}</strong> / ${pad(items.length)}`:`<strong>${Math.round(100*visited.size/items.length)}%</strong><span>${visited.size} из ${items.length} станций</span>`;
+  const btn=one('.m-action'),status=one('.m-status');
+  btn.hidden=status.hidden=mode===0;
+  if(mode){
+   btn.textContent=mode===1?'О выступлении ↘':'Смотреть мерч ↗';
+   status.innerHTML='<strong>'+pad(i+1)+'</strong> / '+pad(items.length);
+  }
  }
  function choose(j){
   const n=groups[mode].length;
@@ -4440,21 +4494,16 @@ new ResizeObserver(()=>{
    if(button&&button.getAttribute('aria-expanded')!=='true')button.click();
    button?.focus({preventScroll:true});one('#guests').scrollIntoView();return;
   }
-  const adding=!visited.has(i);
-  if(adding)visited.add(i);else visited.delete(i);
-  try{localStorage.setItem(storeKey,JSON.stringify([...visited]))}catch{}
-  if(adding&&i+1<stations.length&&visited.size<stations.length)choose(i+1);
-  else update();
  };
  draw();
 })();
 </script>
-<script>// Adapted from Peraspera / illuminator / sborka.html. The first gesture
-// seats the three panels and reveals navigation and the event details.
+<script>// Adapted from Peraspera / illuminator / sborka.html. Scroll moves the
+// three panels while navigation stays fixed over the poster.
 (()=>{
  const root=document.documentElement;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const stage=one('.billboard'), pin=one('.stage-pin'), hero=one('.hero'), hint=one('.explore');
+ const stage=one('.billboard'), pin=one('.stage-pin'), hero=one('.hero');
  const scene=one('.hero .drawing').cloneNode(true);
  // Keep each character's hair, clothing and body on one coordinate plane.
  for(const role of ['ivonne','warfarin','border','perlica']){
@@ -4486,10 +4535,6 @@ new ResizeObserver(()=>{
   function slide(node,from,delay,duration=960){
    animations.push(node.animate([{transform:from},{transform:'none'}],{duration,delay,easing:ease,fill:'backwards'}));
   }
-  // Keep the tap target fixed while the cue appears.
-  animations.push(hint.animate([{opacity:0},{opacity:1}],{
-   delay:625,duration:450,easing:ease,fill:'backwards'
-  }));
   slide(one('.cover-copy'),'translateX(-140%)',155);
   slide(sky,'translateX(110%)',155);
   slide(scene,'translateX(110%)',155);
@@ -4651,17 +4696,24 @@ new ResizeObserver(()=>{
    </g>
    <path d="${sheet.surface}" fill="none" stroke="#0b0b0b" stroke-width="1.5"/>`;
   const phone=portrait&&layoutId==='1';
+  const direct=portrait||matchMedia('(pointer:coarse)').matches;
+  const dx=x+6,dy=Math.max(O[1],level*h)+6;
+  pin.style.setProperty('--open-x',dx+'px');
+  pin.style.setProperty('--open-y',-dy+'px');
   pin.toggleAttribute('data-phone',phone);
+  pin.toggleAttribute('data-direct',direct);
+  hero.style.clipPath=phone?stage.style.clipPath:'';
   phoneLeaves.style.clipPath=stage.style.clipPath;
   phoneLeaves.innerHTML=phone?panels.map((p,i)=>
    `<div class="iris-${i}"><svg><path d="${path(p)}Z" stroke="#9eacb3" stroke-width="2" fill="#e1e8e8"/><use href="#iris-surface" clip-path="url(#iris-cut-${i})"/></svg></div>`
   ).join(''):'';
   badge.style.width=r*1.16+'px';
   badge.style.top=y+'px';
-  return {x:x+6,y:Math.max(O[1],level*h)+6,lip:sheet.k};
+  return {x:dx,y:dy,lip:sheet.k,phone,direct};
  }
  const path=points=>'M'+points.map(pair=>pair.join(' ')).join('L');
  const clamp=x=>Math.min(1,Math.max(0,x));
+ const nativeRail=CSS.supports('animation-timeline:scroll(root block)')&&CSS.supports('animation-range:0px 100svh');
  let pending=false, previous=-1, layout, flight=0;
  function curve(t,start,end){
   const u=clamp((t-start)/(end-start));
@@ -4684,42 +4736,47 @@ new ResizeObserver(()=>{
    layout.spread=spread;
    gate.style.transform=spread ? 'scaleX('+(1+spread*layout.bleed)+')' : '';
   }
-  const onPanel=release<layout.lip;
-  if(!onPanel)highlightSection();
-  if(layout.onPanel!==onPanel){
-   layout.onPanel=onPanel;
-   header.toggleAttribute('data-on-panel',onPanel);
-  }
-  if(onPanel&&layout.release!==release)header.style.setProperty('--lip',layout.lip-release+'px');
-  layout.release=release;
+  if(release>0||highlighted!==-1)highlightSection();
   if(previous===t)return;
   const style=pin.style;
-  // The three plates stay in place as the actual programme background.
-  const shift=-travel(t,0,.54,layout.y)+'px';
-  style.setProperty('--iris-y',shift);
-  header.style.setProperty('--iris-y',shift);
-  style.setProperty('--iris-x',travel(t,.035,.59,layout.x)+'px');
-  style.setProperty('--mark',curve(t,.57,.67));
-  style.setProperty('--phase',1-curve(t,.55,.69));
-  style.setProperty('--ring',1-curve(t,.66,.85));
-  style.setProperty('--join',curve(t,.63,.94));
-  style.setProperty('--pulse',curve(t,.57,.62)*(1-curve(t,.86,.98)));
-  if(t<.54&&!header.inert){
-   toggleMenu(false);
+  const {phone,direct}=layout;
+  // Touch input has a single linear coordinate. The real scroll offset drives
+  // both directions, including changes of direction before the finger lifts.
+  if(!phone||!nativeRail){
+   const y=direct?(1-t)*layout.y:travel(t,0,.54,layout.y);
+   const x=direct?(1-t)*layout.x:travel(t,.035,.59,layout.x);
+   style.setProperty('--iris-y',-y+'px');
+   style.setProperty('--iris-x',x+'px');
   }
-  if(header.inert!==(t<.54))header.inert=t<.54;
-  style.setProperty('--left-in',curve(t,.61,.855));
-  style.setProperty('--right-in',curve(t,.65,.90));
-  style.setProperty('--timer-in',curve(t,.62,.9));
-  style.setProperty('--stamp',curve(t,.81,.97));
-  style.setProperty('--tag',curve(t,.89,1));
+  const sealed=direct?t===1:t>=.59;
+  if(phone){
+   // The title, timer and two actions ride the same planes as the glass.
+   style.setProperty('--right-in',curve(t,.4,.77));
+   style.setProperty('--veil',curve(t,.7,.98));
+   style.setProperty('--mark',curve(t,.91,1));
+   style.setProperty('--join',curve(t,.84,1));
+   style.setProperty('--left-in',curve(t,.88,1));
+   style.setProperty('--stamp',curve(t,.78,1));
+   style.setProperty('--tag',curve(t,.85,1));
+  }else{
+   const phase=direct?.57+.43*curve(t,.8,1):t;
+   style.setProperty('--mark',curve(phase,.57,.67));
+   style.setProperty('--phase',1-curve(phase,.55,.69));
+   style.setProperty('--ring',1-curve(phase,.66,.85));
+   style.setProperty('--join',curve(phase,.63,.94));
+   style.setProperty('--pulse',curve(phase,.57,.62)*(1-curve(phase,.86,.98)));
+   style.setProperty('--left-in',curve(phase,.61,.855));
+   style.setProperty('--right-in',curve(phase,.65,.90));
+   style.setProperty('--timer-in',curve(phase,.62,.9));
+   style.setProperty('--stamp',curve(phase,.81,.97));
+   style.setProperty('--tag',curve(phase,.89,1));
+  }
   if(t>=.91&&previous<.91)pin.setAttribute('data-icons','');
   if(t<.91&&previous>=.91)pin.removeAttribute('data-icons');
-  pin.toggleAttribute('data-sealed',t>=.59);
+  pin.toggleAttribute('data-sealed',sealed);
   pin.toggleAttribute('data-closing',t>0);
-  if(hero.inert!==(t<.79))hero.inert=t<.79;
-  if(hint.inert!==(t>=.1))hint.inert=t>=.1;
-  style.setProperty('--hint',1-curve(t,0,.1));
+  const inactive=t<(direct?.98:.79);
+  if(hero.inert!==inactive)hero.inert=inactive;
   previous=t;
  }
  function resize(){
@@ -4733,11 +4790,10 @@ new ResizeObserver(()=>{
    pin.removeAttribute('data-sealed');
    pin.removeAttribute('data-closing');
    stage.style.removeProperty('clip-path');
-   header.removeAttribute('data-on-panel');
-   header.style.removeProperty('--iris-y');
-   header.style.removeProperty('--lip');
-   header.inert=false;
-   hero.inert=hint.inert=false;
+   pin.removeAttribute('data-phone');
+   pin.removeAttribute('data-direct');
+   hero.style.removeProperty('clip-path');
+   hero.inert=false;
    return;
   }
   layout={...cutDoors(w,h),length,key};
@@ -4754,22 +4810,21 @@ new ResizeObserver(()=>{
  });
  const sizing=new ResizeObserver(resize);
  [pin,stage].forEach(el=>sizing.observe(el));
- // Only the cover has two stops. Never capture the rest of the document.
- let direction=0,settleTimer=0,swipeStart=null,lastY=scrollY,lastSign=1;
+ // Desktop wheel, keyboard and explicit navigation can still run a complete transition.
+ let direction=0,settleTimer=0,lastY=scrollY,lastSign=1;
  function interrupt(){
   clearTimeout(settleTimer);
   cancelAnimationFrame(flight);
   flight=direction=0;
  }
- function settle(sign,button=false){
+ function settle(sign){
   if(!layout||direction===sign)return;
   interrupt();
   const start=scrollY,then=performance.now();
   const goal=sign>0 ? layout.length : 0;
   const distance=Math.abs(start-goal);
   if(distance<1)return;
-  const phone=pin.hasAttribute('data-phone');
-  const duration=Math.max(phone?160:280,(phone?(button?1040:820):button?2320:sign>0?1880:1450)*distance/layout.length);
+  const duration=Math.max(180,(layout.direct?940:sign>0?1880:1450)*distance/layout.length);
   direction=sign;
   function step(now){
    const u=clamp((now-then)/duration);
@@ -4779,10 +4834,7 @@ new ResizeObserver(()=>{
    else{
     flight=direction=0;
     lastY=scrollY;
-    if(button){
-     try{history.pushState(null,'','#program')}catch{}
-     one('.ticket').focus({preventScroll:true});
-    }else if(sign<0&&location.hash==='#program'){
+    if(sign<0&&location.hash==='#program'){
      try{history.replaceState(null,'',location.pathname+location.search)}catch{}
     }
    }
@@ -4790,13 +4842,13 @@ new ResizeObserver(()=>{
   flight=requestAnimationFrame(step);
  }
  function inside(){
-  return layout&&scrollY>1&&scrollY<layout.length-1;
+  return layout&&!layout.direct&&scrollY>1&&scrollY<layout.length-1;
  }
  function finishPartial(){
   clearTimeout(settleTimer);
-  if(!flight&&inside()&&!swipeStart){
+  if(!flight&&inside()){
    settleTimer=setTimeout(()=>{
-    if(inside()&&!flight&&!swipeStart)settle(lastSign);
+    if(inside()&&!flight)settle(lastSign);
    },155);
   }
  }
@@ -4810,6 +4862,7 @@ new ResizeObserver(()=>{
     &&one('#mode-list').hidden&&one('#album').hidden&&!one('nav').classList.contains('open')&&!one('dialog[open]');
  }
  window.addEventListener('wheel',e=>{
+  if(layout?.direct){interrupt();return}
   if(e.ctrlKey||e.metaKey||e.defaultPrevented||!e.cancelable||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
   const sign=Math.sign(e.deltaY);
   if(!canEnter(sign)&&!flight)return;
@@ -4825,22 +4878,8 @@ new ResizeObserver(()=>{
    settle(sign);
   }else if(['Home','End','Tab','Escape'].includes(e.key))interrupt();
  });
- window.addEventListener('touchstart',e=>{
-  if(!layout||e.touches.length!==1||scrollY>layout.length+1){swipeStart=null;return}
-  interrupt();
-  swipeStart={y:e.touches[0].clientY,x:e.touches[0].clientX,top:scrollY};
- },{passive:true});
- window.addEventListener('touchend',e=>{
-  if(!swipeStart||!layout)return;
-  const {x,y,top}=swipeStart;
-  swipeStart=null;
-  const dy=y-e.changedTouches[0].clientY;
-  if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(x-e.changedTouches[0].clientX)&&
-     (dy>0?top<layout.length-1:top>1)&&!e.target.closest('#mode-list,nav,#album')){
-   settle(Math.sign(dy));
-  }else finishPartial();
- },{passive:true});
- window.addEventListener('touchcancel',()=>{swipeStart=null;finishPartial()});
+ // Native panning is authoritative. Never start a flight from touchend.
+ window.addEventListener('touchstart',interrupt,{passive:true});
  // Mobile browser chrome triggers a resize during scroll, even when the stage is unchanged.
  let lastWidth=innerWidth;
  window.addEventListener('resize',()=>{
@@ -4853,11 +4892,6 @@ new ResizeObserver(()=>{
   interrupt();
   if(name!=='hashchange')finishPartial();
  },{passive:true});
- hint.addEventListener('click',e=>{
-  if(!layout||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;
-  e.preventDefault();
-  settle(1,true);
- });
  reduced.addEventListener('change',()=>{interrupt();stop();resize()});
  new MutationObserver(()=>{interrupt();stop();resize()}).observe(root,{attributes:true,attributeFilter:['data-v']});
  one('.replay').addEventListener('click',()=>{
