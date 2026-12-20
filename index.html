@@ -2470,12 +2470,13 @@ header #links.open{display:block}
 .hero .art .highlight .feature-cast img{object-fit:fill}
 .highlight:after{background:linear-gradient(180deg,#07122215,transparent 37%,#07111af2 100%)}
 @media(max-aspect-ratio:7/10){
- .billboard .wide-print .drawing{width:min(238cqw,136cqh);top:103%}
+ .billboard .wide-print{--cast-width:min(238cqw,116cqh)}
+ .billboard .wide-print .drawing{width:var(--cast-width);top:103%}
  .wide-print .cast[data-role="ivonne"]{left:8.1%}
  .wide-print .cast[data-role="border"]{left:1.55%}
  .wide-print .cast[data-role="perlica"]{left:-3.65%}
  .wide-print .cast[data-role="warfarin"]{left:-11.8%}
- .billboard .cover-copy{bottom:calc(min(238cqw,136cqh)*.42 - 4.5cqh - min(13cqw,7cqh))}
+ .billboard .cover-copy{bottom:calc(var(--cast-width)*.42 - 4.5cqh - min(13cqw,7cqh))}
  .billboard .kv-brand{top:max(10%,var(--head),100cqh - 193cqw)}
 }
 @media(max-aspect-ratio:1/1),(max-width:640px) and (min-height:490px){
@@ -2953,12 +2954,38 @@ header .sticker-album ~ .menu{margin-left:clamp(16px,2.4vw,36px)}
 
 /* Reading copy uses the variable family's normal width, upright Regular. */
 body,dialog{font-family:'Astra Forma',Arial,sans-serif;font-weight:400;letter-spacing:normal}
-h1,h2,h3,button,summary,header,.hero,.poster,.billboard,.c-portrait,.action,.textlink,.tabs,.time,.m-caption,.m-head{
+h1,h2,h3,button,header,.hero,.poster,.billboard,.c-portrait,.action,.textlink,.tabs,.m-caption,.m-head{
  font-family:'Astra Forma Round','Astra Forma',Arial,sans-serif
 }
-body :is(p,.lead,.steps p,.day small,.answers p,.m-description p,.story .hall,.partner li,.good p,dialog p,address){
+body :is(p,.lead,.steps p,.day li>div,.day small,.answers summary,.m-description p,.story .hall,
+ .partner li,.product-label small,.c-portrait .reverse h4,.c-portrait .reverse .role,.c-portrait .stub span,address){
  font-family:'Astra Forma',Arial,sans-serif;font-weight:400;font-stretch:normal;
  font-feature-settings:normal;letter-spacing:normal
+}
+.billboard .cover-intro{
+ position:absolute;bottom:calc(100% + 1.65cqw);left:0;
+ color:var(--cream);font-size:clamp(12px,1.35cqw,26px);line-height:1.26;
+ text-shadow:0 1px 5px #112c4440
+}
+@media(max-aspect-ratio:11/10),(max-width:720px) and (orientation:portrait){
+ .billboard .cover-intro{font-size:clamp(13px,min(4.1cqw,2.4cqh),22px);bottom:calc(100% + 3cqh)}
+}
+@media(min-aspect-ratio:19/10),(min-aspect-ratio:9/10) and (max-aspect-ratio:11/10){
+ .billboard .kv-brand{opacity:.17}
+}
+.day .time,.c-portrait .stub b,.hours span,.slot-time{
+ font-family:'Astra Forma Axis Mono',monospace;font-weight:400;
+ font-variant-numeric:tabular-nums;letter-spacing:normal;white-space:nowrap
+}
+.day li{grid-template-columns:max-content minmax(0,1fr) 145px}
+.day .time{font-size:clamp(16px,1.28vw,19px);line-height:1.45}
+.hours span{font-size:.87em}
+@media(max-width:1100px){
+ .day li{grid-template-columns:max-content minmax(0,1fr) 132px}
+}
+@media(max-width:720px){
+ .day li{grid-template-columns:max-content minmax(0,1fr)}
+ .day .time{font-size:clamp(14px,3.8vw,16px)}
 }
 .band h2,footer h2,dialog h2{text-transform:uppercase}
 .steps h3{line-height:1.15;font-weight:600}
@@ -3083,7 +3110,7 @@ body :is(p,.lead,.steps p,.day small,.answers p,.m-description p,.story .hall,.p
   <div class="cover-brand brand"><img src="media/f3b6904e005942ee3a0d.webp" alt="Arknights: Endfield × Музей космонавтики"></div>
   <div class="wide-print">
    <div class="skyline"></div>
-   <div class="cover-copy"></div>
+   <div class="cover-copy"><p class="cover-intro">Квест в Музее космонавтики<br>к годовщине Arknights: Endfield</p></div>
   </div>
  </section>
 <section class="hero wrap" aria-label="О мероприятии">
@@ -4223,7 +4250,7 @@ new ResizeObserver(()=>{
  }));
 })();
 </script>
-<script>const loadMuseum=()=>fetch('media/709a5c33579198ffb321.json').then(r=>r.json());</script>
+<script>const loadMuseum=()=>fetch('media/18d0dc129d366b387adb.json').then(r=>r.json());</script>
 <script>/* Orthographic view of the guide GLB, with event markers in model coordinates.
    Station 2, 4, 5 and 7 use the actual exhibit centres. Other anchors are illustrative. */
 (()=>{
@@ -4324,7 +4351,7 @@ new ResizeObserver(()=>{
  const stations=['Спутник-3','Беркут','Ракета','Стыковка','Станция «Мир»','Биопринтер','Марс-3','Союз ТМА'];
  const groups=[
   all('.story').map((el,i)=>({label:stations[i],title:one('h3',el).textContent,meta:one('.hall',el).textContent,story:one('p:last-child',el).textContent})),
-  guestCards.map(({guestData:g})=>({label:g.title.split(' ').at(-1),title:g.title,meta:g.day+'  /  '+g.time+' / '+g.topic,photo:g.src})),
+  guestCards.map(({guestData:g})=>({label:g.title.split(' ').at(-1),title:g.title,day:g.day,time:g.time,meta:g.topic,photo:g.src})),
   all('.good').map((el,i)=>({label:['Значки','Брелоки','Стенды','Стикерпаки','Коврик','Плакат','Промокод'][i],title:one('.product-label',el).firstChild.textContent,meta:one('p',el).textContent,photo:one('.product img',el).src}))
  ];
  const colors=['#73bdff','#73bdff','#b99afa','#90dbab','#90dbab','#f4be56','#ef967a','#bac7db'];
@@ -4478,7 +4505,13 @@ new ResizeObserver(()=>{
   marker.textContent=mode?'':'Станция '+pad(i+1)+'  /  '+pad(items.length);
   story.textContent=d.story||'';
   one('.m-description h3').textContent=d.title;
-  one('.m-description p').textContent=d.meta;
+  const meta=one('.m-description p');
+  if(d.time){
+   const slot=document.createElement('span');
+   slot.className='slot-time';
+   slot.textContent=d.time;
+   meta.replaceChildren(d.day+' / ',slot,' / '+d.meta);
+  }else meta.textContent=d.meta;
   const btn=one('.m-action'),status=one('.m-status');
   btn.hidden=status.hidden=mode===0;
   if(mode){
