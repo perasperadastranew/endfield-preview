@@ -8,11 +8,11 @@
 <meta name="theme-color" content="#0b0b0b">
 <link rel="icon" href="media/29f59e4e494e4cb00200.webp">
 <style>@layer layout {
-@font-face{font-family:"Astra Forma Round";src:url(media/6d02c78b4794191c2526.ttf) format("truetype");font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:"Astra Forma Round";src:url(media/3a2473bc5f38ecf7c9cd.ttf) format("truetype");font-weight:600;font-style:normal;font-display:swap}
-@font-face{font-family:"Astra Forma Round";src:url(media/d1449eeef9827970ec40.ttf) format("truetype");font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:"Astra Forma";src:url(media/1dc35feb8b73b7baac84.ttf) format("truetype");font-weight:400 900;font-stretch:75% 125%;font-display:swap}
-@font-face{font-family:"Astra Forma Axis Mono";src:url(media/7099196cb9c9e45de668.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Astra Forma Round";src:url(media/4950d037b79cc9b7c312.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Astra Forma Round";src:url(media/43affb3696b42d26f450.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Astra Forma Round";src:url(media/f43f26129eb598640a5f.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Astra Forma";src:url(media/3052b46c2ba5e19fcbcf.woff2) format("woff2");font-weight:400 900;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:"Astra Forma Axis Mono";src:url(media/d85377f543327de68bd4.woff2) format("woff2");font-weight:400;font-display:swap}
 :root{--blue:#4f778d;--steel:#3c5f72;--sand:#e1d4bf;--cream:#fff8ed;--gold:#f4b02f;--black:#000;
  --ink:var(--steel);--graphite:color-mix(in srgb,var(--steel) 54%,var(--black));--paper:var(--cream);--white:color-mix(in srgb,var(--cream) 52%,var(--sand));--panel:var(--steel);--deep:color-mix(in srgb,var(--steel) 66%,var(--black));--hi:var(--blue);--accent:var(--gold);--trace:rgb(255 248 237/.11);
  --sky:radial-gradient(ellipse at 86% 12%,var(--blue),var(--steel) 55%,var(--deep) 116%);--stock:radial-gradient(ellipse at 18% 0%,var(--cream) 22%,var(--sand) 125%);--r:6px;--seam:6px;--side:clamp(16px,4.4vw,64px);--motion:.38s cubic-bezier(.2,.7,.2,1);--section:clamp(56px,6.67vw,96px);--head:76px;--shift:40px;--gutter:clamp(24px,3vw,40px);--mono:500 12px/1.35 'Astra Forma Round','Astra Forma','Astra Forma Axis Mono',Arial,sans-serif}
@@ -101,8 +101,8 @@ h1{font-size:clamp(56px,6.95vw,100px);line-height:.92;letter-spacing:-.035em;fon
 .story p{max-width:46ch;font-size:18px}
 .controls{width:max-content}
 .key:not(:disabled):hover,.tabs [aria-pressed=true],.tabs button:hover{background:var(--fg);color:var(--bg)}
-.schedule{grid-template-columns:32fr 68fr;gap:7%;align-items:start}
-.planhead{position:sticky;top:calc(var(--head) + 24px)}
+.schedule{grid-template-columns:minmax(0,1fr);gap:24px}
+.planhead{position:relative}
 .tabs{margin:32px 0}
 .tabs button{padding-inline:20px;font-size:18px}
 .notice{background:var(--panel);color:var(--cream);padding:24px;font-size:22px;line-height:1.2}
@@ -198,7 +198,7 @@ nav{gap:16px;font-size:14px}
 .guest h3{font-size:36px}
 .guest small,.topic{font-size:18px}
 .quest-grid,.mapgrid,.schedule,.split,.partner{column-gap:5%}
-.schedule{grid-template-columns:33fr 67fr}
+
 .day li{grid-template-columns:100px 1fr 132px;gap:12px}
 .good summary{padding:16px}
 .perf{width:60px}
@@ -232,8 +232,7 @@ h1{font-size:6.8vw}
 .quest-grid{grid-template-columns:55fr 45fr}
 .questpic{min-height:0}
 .mapgrid{grid-template-columns:40fr 60fr;column-gap:4%;row-gap:16px}
-.schedule{grid-template-columns:1fr;gap:24px}
-.planhead{position:static}
+
 .notice{display:grid;grid-template-columns:1fr auto;align-items:center;font-size:20px;gap:8px 16px}
 .notice p{margin:0}
 .notice .textlink{grid-column:2;grid-row:1/3}
@@ -723,7 +722,7 @@ header nav{margin-left:auto}
  .sticker:hover{transform:translateY(-3%) rotate(-3deg) scale(1.05)}
 }
 }
-:root{--feature-orbit:url(media/65abaefbb7d09b521087.webp)}
+:root{--feature-orbit:url(media/67c3874d5e51bff68d88.png)}
 
 .m-scene{--scene-edge:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIj4KIDxkZWZzPgogIDxsaW5lYXJHcmFkaWVudCBpZD0ieSIgeDI9IjAiIHkyPSIxIj4KICAgPHN0b3Agc3RvcC1jb2xvcj0id2hpdGUiIHN0b3Atb3BhY2l0eT0iMCIvPgogICA8c3RvcCBvZmZzZXQ9Ii4wOCIgc3RvcC1jb2xvcj0id2hpdGUiIHN0b3Atb3BhY2l0eT0iLjM4Ii8+CiAgIDxzdG9wIG9mZnNldD0iLjIyIiBzdG9wLWNvbG9yPSJ3aGl0ZSIvPgogICA8c3RvcCBvZmZzZXQ9Ii44IiBzdG9wLWNvbG9yPSJ3aGl0ZSIvPgogICA8c3RvcCBvZmZzZXQ9Ii45NSIgc3RvcC1jb2xvcj0id2hpdGUiIHN0b3Atb3BhY2l0eT0iLjU4Ii8+CiAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0id2hpdGUiIHN0b3Atb3BhY2l0eT0iMCIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJ4Ij4KICAgPHN0b3Agc3RvcC1jb2xvcj0id2hpdGUiIHN0b3Atb3BhY2l0eT0iMCIvPgogICA8c3RvcCBvZmZzZXQ9Ii4xMiIgc3RvcC1jb2xvcj0id2hpdGUiLz4KICAgPHN0b3Agb2Zmc2V0PSIuODgiIHN0b3AtY29sb3I9IndoaXRlIi8+CiAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0id2hpdGUiIHN0b3Atb3BhY2l0eT0iMCIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPG1hc2sgaWQ9ImZhZGUiPjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iMzAwIiBmaWxsPSJ1cmwoI3gpIi8+PC9tYXNrPgogPC9kZWZzPgogPGcgZmlsbD0idXJsKCN5KSIgbWFzaz0idXJsKCNmYWRlKSI+CiAgPHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjU5OCIgaGVpZ2h0PSIyOTgiIG9wYWNpdHk9Ii41MyIvPgogIDxwYXRoIGQ9Ik03IDY4SDQxVjM2SDgwVjUxSDkzVjIySDEyOFYzMkgxNzBWMThIMTg5VjEzSDIwNFYyM0gyMjhWNEgzNTBWMTJIMzY5VjIxSDQxNFYzMkg0NDlWMTlINDc0VjM4SDU0NFY0OEg1NTdWMjNINTc2VjQxSDU5M1YyNTVINTgwVjIzOEg1NjhWMjcwSDUzNlYyODJINDk1VjI3NEg0NjdWMjg4SDM5NlYyNzNIMzM1VjI4OUgyNDZWMjgwSDIxM1YyOTBIMTU4VjI3MEgxMzFWMjkxSDEwMlYyNzhIODhWMjU2SDYxVjI2OEgzOFYyNDlIN1oiLz4KICA8cGF0aCBvcGFjaXR5PSIuNiIgZD0iTTI0IDI0SDM2VjI0N0gyNFpNNTcgMThINzRWMjc5SDU3Wk04NCAzNUgxMTNWMjgzSDg0Wk0xMjEgMTRIMTI0VjI5NUgxMjFaTTE1MyA0NEgxNjVWMjc1SDE1M1pNMTk0IDI5SDIxNVYyOThIMTk0Wk0zODQgMzdIMzk3VjI5M0gzODRaTTQ3OSAyOUg0ODZWMjk0SDQ3OVpNNTE4IDE1SDU0NlYyOTBINTE4Wk01NTcgMzNINTgzVjI1N0g1NTdaIi8+CiA8L2c+Cjwvc3ZnPgo=)}
 
@@ -732,7 +731,7 @@ header nav{margin-left:auto}
  --kv-tiles:url(media/62a1322e83b9ca103a68.webp);
  --kv-icons:url(media/308ab5d8130c299a1278.webp);
  --kv-line:url(data:image/png;base64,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);
- --kv-lockup:url(media/b439ef11269a0b1e6438.webp)
+ --kv-lockup:url(media/3d528e69aa49d698a877.webp)
 }
 :root{--chevrons:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MiA2MCI+PHBhdGggZmlsbD0iIzRmNzc4ZCIgZD0iTTMwIDBINTBMMjAgMzBsMzAgMzBIMzBMMCAzMFoiLz48cGF0aCBmaWxsPSIjNGY3NzhkIiBkPSJNMCAwSDhMMCA4Wk0wIDUyTDggNjBIMFoiLz48L3N2Zz4K)}
 :root{--relief:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzIwIDc4MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmOGVkIiBzdHJva2Utb3BhY2l0eT0iLjA4NSI+CiA8ZGVmcz4KICA8cGF0aCBpZD0icmlkZ2UiIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIgc3Ryb2tlLXdpZHRoPSIuOCIgZD0iTS0yNjEgMjggQy0xMDEtNzItMTQxLTIyMy03LTE5OSBTMjgtMTEyIDE2NS0xMTkgUzM2MC0yMyAzMDMgNTUgUzIwNiA1NyAxMzEgMTY2IFMtNiAxNjQtMTAyIDEzMSBTLTM1MiAxNDYtMjYxIDI4WiIvPgogIDxnIGlkPSJoaWxsIj4KICAgPHVzZSBocmVmPSIjcmlkZ2UiIHRyYW5zZm9ybT0ic2NhbGUoLjE1KSIvPjx1c2UgaHJlZj0iI3JpZGdlIiB0cmFuc2Zvcm09InNjYWxlKC4yMikiLz4KICAgPHVzZSBocmVmPSIjcmlkZ2UiIHRyYW5zZm9ybT0ic2NhbGUoLjMwKSIvPjx1c2UgaHJlZj0iI3JpZGdlIiB0cmFuc2Zvcm09InNjYWxlKC4zOCkiLz4KICAgPHVzZSBocmVmPSIjcmlkZ2UiIHRyYW5zZm9ybT0ic2NhbGUoLjQ3KSIvPjx1c2UgaHJlZj0iI3JpZGdlIiB0cmFuc2Zvcm09InNjYWxlKC41NikiLz4KICAgPHVzZSBocmVmPSIjcmlkZ2UiIHRyYW5zZm9ybT0ic2NhbGUoLjY2KSIvPjx1c2UgaHJlZj0iI3JpZGdlIiB0cmFuc2Zvcm09InNjYWxlKC43NikiLz4KICAgPHVzZSBocmVmPSIjcmlkZ2UiIHRyYW5zZm9ybT0ic2NhbGUoLjg2KSIvPjx1c2UgaHJlZj0iI3JpZGdlIiB0cmFuc2Zvcm09InNjYWxlKC45NikiLz4KICAgPHVzZSBocmVmPSIjcmlkZ2UiIHRyYW5zZm9ybT0ic2NhbGUoMS4wNikiLz48dXNlIGhyZWY9IiNyaWRnZSIgdHJhbnNmb3JtPSJzY2FsZSgxLjE2KSIvPgogICA8dXNlIGhyZWY9IiNyaWRnZSIgdHJhbnNmb3JtPSJzY2FsZSgxLjI2KSIvPjx1c2UgaHJlZj0iI3JpZGdlIiB0cmFuc2Zvcm09InNjYWxlKDEuMzYpIi8+CiAgIDx1c2UgaHJlZj0iI3JpZGdlIiB0cmFuc2Zvcm09InNjYWxlKDEuNDYpIi8+PHVzZSBocmVmPSIjcmlkZ2UiIHRyYW5zZm9ybT0ic2NhbGUoMS41NikiLz4KICAgPHVzZSBocmVmPSIjcmlkZ2UiIHRyYW5zZm9ybT0ic2NhbGUoMS42NikiLz48dXNlIGhyZWY9IiNyaWRnZSIgdHJhbnNmb3JtPSJzY2FsZSgxLjc2KSIvPgogIDwvZz4KIDwvZGVmcz4KIDx1c2UgaHJlZj0iI2hpbGwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc4IDIxMCkgcm90YXRlKC0zNSkgc2NhbGUoMSAxLjY1KSIvPgogPHVzZSBocmVmPSIjaGlsbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTIwMCAxNzApIHJvdGF0ZSg0NSkgc2NhbGUoMS4yNSAxLjQyKSIvPgogPHVzZSBocmVmPSIjaGlsbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDg1IDgwMCkgcm90YXRlKDE4KSBzY2FsZSgxLjEgLjk2KSIvPgo8L3N2Zz4K)}
@@ -1658,18 +1657,25 @@ html[data-theme] .c-portrait .info-switch{--key-ink:var(--card-ink)}
  linear-gradient(#acdaff08 1px,transparent 1px) center/5% 6.579%,
  linear-gradient(90deg,#acdaff08 1px,transparent 1px) center/5% 6.579%,
  radial-gradient(ellipse,#25415855,transparent 73%);mask-image:radial-gradient(ellipse,#000 20%,transparent 73%)}
-.museum-plan img{width:100%;height:auto;display:block}
+.museum-plan picture,.museum-plan img{width:100%;height:auto;display:block}
+.museum-plan .plan-top{display:none}
 .museum-plan svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .museum-plan .callout{stroke:#ffbf43;stroke-width:2;fill:none;filter:drop-shadow(0 1px 2px #0a1018)}
 .museum-plan text{font:400 42px 'Astra Forma Axis Mono',monospace;text-anchor:middle;fill:#fff8ed;paint-order:stroke;stroke-width:5;stroke:#121822}
 @media(max-width:950px){
  #map .mapgrid{grid-template-columns:41fr 59fr}
- .museum-plan text{font-size:46px}
- .museum-plan .callout{stroke-width:3}
+ .museum-plan{max-width:436px;justify-self:center}
+ .museum-plan svg:not(.plan-top){display:none}
+ .museum-plan .plan-top{display:block}
+ .museum-plan img{aspect-ratio:640/940;filter:drop-shadow(0 10px 12px #02091388)}
+ .museum-plan .floor-names text{font:700 20px 'Astra Forma',sans-serif;letter-spacing:.015em;text-transform:uppercase;stroke:#e6edf2;stroke-width:3;fill:#102838}
+ .museum-plan .floor-names text:nth-child(2){stroke:#152837;fill:#fff8ed}
+ .museum-plan .floor-pins text{font-size:27px;stroke:none;fill:#fff}
+ .museum-plan .floor-pins{filter:drop-shadow(0 3px 4px #08172799)}
 }
 @media(max-width:720px){
  #map .mapgrid{gap:16px}
- .museum-plan{width:min(107%,540px);margin:-1% 0 -4%}
+ .museum-plan{width:min(100%,428px);margin:0 auto 6px}
 }
 .m-console{--key-ink:#161e27;--key-fill:#e9eaec;--key-mark:#333944;position:relative;isolation:isolate;overflow:hidden;border-radius:6px;color:#192330;background:radial-gradient(ellipse at 42% 60%,#f4f3f0,transparent 71%),linear-gradient(110deg,#dddde2,#d7d9de)}
 .m-console:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(#17223026 1px,transparent 1.4px) center/84px 84px,linear-gradient(#17223009 1px,transparent 1px) center/21px 21px,linear-gradient(90deg,#17223009 1px,transparent 1px) center/21px 21px}
@@ -2823,7 +2829,7 @@ header .sticker-album ~ .menu{margin-left:clamp(16px,2.4vw,36px)}
 }
 @media(prefers-reduced-motion:no-preference) and (hover:hover){
  .flight-links a:hover{color:#ffcf74}
- header .flight-ticket:hover{background:#ffbf48}
+ header .flight-ticket:hover{background:#e5f0f7}
 }
 @media(max-width:1099px){
  header .flight-links{display:none}
@@ -3096,7 +3102,7 @@ html[data-theme=auto] header .bar{
  background:linear-gradient(108deg,#193a4ef7,#132f40f5);
  box-shadow:inset 0 0 0 1px #fff8ed30,0 3px 12px #112c421f
 }
-html[data-theme=auto] .flight-ticket{background:var(--gold);color:#152f40}
+html[data-theme=auto] .flight-ticket{background:#fff;color:#152f40}
 html[data-theme=auto] .flight-links small{color:#c1d9e6}
 html[data-theme=auto] .flight-links [aria-current] small{color:var(--gold)}
 html[data-theme=auto] .stage-pin .hero .gate-actions a{--trim:var(--gold)}
@@ -3125,12 +3131,7 @@ html[data-theme=auto] footer.band:not(.light)>.surface{
  var(--feature-orbit) 65% 86%/80% auto no-repeat,
  linear-gradient(105deg,var(--blue),var(--steel) 76%,#385b6d)
 }
-@media(min-width:1000px){
- html[data-theme=auto] .planhead:after{
-  content:'';display:block;width:clamp(100px,10vw,148px);aspect-ratio:2.9;
-  background:var(--kv-icons) center/contain no-repeat;margin-top:64px
- }
-}
+
 @media(max-aspect-ratio:1/1){
  html[data-theme=auto] .billboard .kv-orbit{width:128%;right:1%;top:16%}
  html[data-theme=auto] .skyline:after{width:59%;top:20%;right:-11%;opacity:.14}
@@ -3198,10 +3199,10 @@ html[data-v="1"] .billboard .cover-copy{
   padding-inline:calc(var(--side) - 1vw) calc(var(--side) - 1.4vw)
  }
  html[data-v="1"] header .flight-ticket{
-  color:#112d3f;background:var(--gold);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+  color:#112d3f;background:#fff;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
   display:flex;gap:.8em;border-radius:0;white-space:nowrap;font-weight:600
  }
- html[data-v="1"] header .flight-ticket:hover{background:#ffcb60}
+
  header[data-poster] .flight-links{display:none}
  header[data-poster] .show-date{display:flex;position:absolute;left:50%;translate:-50% 0}
  html[data-v="1"] header .menu{margin:0}
@@ -3390,6 +3391,63 @@ html[data-theme=auto] #quest>.surface{
  html[data-v="1"] header .brand img{width:38vw}
  html[data-v="1"] header .bar{padding-inline:7px 4px}
 }
+
+/* Never paint the ticket through the opening shot, even before JS measures it. */
+@media(prefers-reduced-motion:no-preference){
+ html[data-v="1"] .stage-pin:not([data-closing]) .hero{opacity:0;pointer-events:none}
+ .stage-pin .billboard[data-entering] :is(.drawing,.cover-copy,.cast-labels){opacity:0;pointer-events:none}
+ .stage-pin .billboard[data-entering] .cast-labels button{pointer-events:none}
+ html[data-v="1"] header .bar{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+html[data-v="1"] header .flight-ticket{
+ background:#fff;color:#152f40;gap:.8em;letter-spacing:0;border-radius:0;
+ clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)
+}
+html[data-v="1"] header .flight-ticket svg{width:1em;height:1em;transition:transform .2s}
+html[data-v="1"] header .flight-ticket:is(:hover,:focus-visible){background:#e5f0f7}
+html[data-v="1"] header .flight-ticket:is(:hover,:focus-visible) svg{transform:translate(1px,-1px)}
+html[data-v="1"] header .menu{color:inherit}
+html[data-v="1"] header .menu i{width:22px}
+header .menu i:before,header .menu i:after{transition:transform .2s,width .2s}
+header .menu[aria-expanded=false] i:after{left:auto;width:76%}
+header .menu[aria-expanded=false]:hover i:after{width:100%}
+@media(min-width:761px){
+ html[data-v="1"] header .flight-ticket svg{display:block}
+ html[data-v="1"] header .flight-ticket span:first-child{padding-right:.8em;border-right:1px solid #18374838}
+}
+@media(min-width:390px) and (max-width:760px) and (orientation:portrait){
+ html[data-v="1"] header .flight-ticket svg{display:block}
+ html[data-v="1"] header .flight-ticket{gap:.42em}
+}
+
+/* Single chronological list. Dates, filters and admission apply to the whole list. */
+#plan .schedule{grid-template-columns:minmax(0,1fr);gap:clamp(20px,2vw,32px)}
+#plan .planhead{position:relative;top:auto}
+#plan .tabs{margin:0}
+#plan .planhead h2{margin-bottom:clamp(22px,2.4vw,36px)}
+#plan .page-sticker{position:absolute;top:-14px;right:1%;width:clamp(112px,12vw,175px);margin:0}
+#plan .notice{margin-top:22px}
+#plan .day>p{max-width:none;line-height:1.45}
+#plan .day .time{font-weight:400}
+@media(min-width:721px){
+ #plan .notice{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;
+  align-items:center;padding:18px 24px;font-size:clamp(18px,1.5vw,22px)
+ }
+ #plan .notice p{margin:0;opacity:.9}
+ #plan .notice .textlink{grid-column:2;grid-row:1/3}
+ #plan .day li{grid-template-columns:minmax(145px,16%) 1fr auto;column-gap:24px}
+ #plan .day .time{white-space:nowrap;font-size:clamp(16px,1.32vw,20px)}
+}
+@media(max-width:720px){
+ #plan .page-sticker{width:clamp(44px,13vw,56px);top:-9px;right:2px;aspect-ratio:1}
+ #plan .planhead h2{font-size:clamp(29px,8.35vw,44px);margin-bottom:26px}
+ #plan .notice{margin-top:18px}
+ #plan .day li{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+ #plan .day li[hidden]{display:none}
+ #plan .day .time{font-size:16px;white-space:nowrap;color:var(--muted)}
+ #plan .day small{margin-top:4px}
+}
 </style>
 
 
@@ -3470,7 +3528,7 @@ html[data-theme=auto] #quest>.surface{
     <button type="button" data-badge="1"><img class="figure" src="media/1b76e418859965e5f184.webp" alt="Перлика"></button>
     <button type="button" data-badge="3"><img class="figure" src="media/d9c2958a97d41d9a3430.webp" alt="Варфарин"></button>
    </div>
-   <div class="poster-foot"><img src="media/451ba2377ef618cd2296.webp" alt="Arknights: Endfield × Музей космонавтики"></div>
+   <div class="poster-foot"><img src="media/8f57ab0c62516302f5b3.webp" alt="Arknights: Endfield × Музей космонавтики"></div>
    <div class="poster-date"></div>
   </div>
  </section>
@@ -3500,9 +3558,9 @@ html[data-theme=auto] #quest>.surface{
    <circle cx="273" cy="35" r="3"/>
   </g>
  </svg>
- <div class="pass" data-shape="pass"><img class="orbit" src="media/807eb53dce131252a7a2.webp" alt="">
+ <div class="pass" data-shape="pass"><img class="orbit" loading="lazy" src="media/11b2cbfb0b2401d9d525.png" alt="">
   <div class="stamp"><span class="mono tag">Первая годовщина<span class="game-name"> Arknights: Endfield</span></span></div>
-  <h1><span>Arknights: <br>Endfield</span><img loading="lazy" src="media/9ef24dbbed321ca5c768.webp" class="signature" alt="От первых в космосе к новым мирам"><span class="kv"><img class="kv-rocket" alt="" src="media/263d652cc6fc9a3f660d.webp"><span class="kv-caption"><img src="media/f894b08abfa2f1cedfd3.webp" alt="От первых в космосе"></span><img class="kv-heading" src="media/c11c23139de09eab3de3.webp" alt="К новым мирам"></span></h1>
+  <h1><span>Arknights: <br>Endfield</span><img loading="lazy" src="media/9ef24dbbed321ca5c768.webp" class="signature" alt="От первых в космосе к новым мирам"><span class="kv"><img class="kv-rocket" alt="" src="media/263d652cc6fc9a3f660d.webp"><span class="kv-caption"><img src="media/f894b08abfa2f1cedfd3.webp" alt="От первых в космосе"></span><img class="kv-heading" src="media/111c500be31bf2cf542b.webp" alt="К новым мирам"></span></h1>
   <a class="visit" href="#contacts" aria-label="23–24 января 2027, Музей космонавтики, Москва. Как добраться">
     <div class="when"><strong>23–24</strong> <span>января <b>2027</b></span></div>
     <span class="address">Музей космонавтики<span>Москва</span></span>
@@ -3540,8 +3598,8 @@ html[data-theme=auto] #quest>.surface{
    <button type="button" class="key" aria-label="Следующий анонс"><svg class="icon" aria-hidden="true"><use href="#dalee"/></svg></button>
   </div>
  </div>
- <img class="kv-brand" src="media/42732dc4c6bbf63d9dae.webp" alt=""><img class="kv-orbit" src="media/65abaefbb7d09b521087.webp" alt="">
- <div class="drawing" role="img" aria-label="Ивонна, Пограничник, Перлика и Варфарин"><img loading="lazy" src="media/44be5c4784a4ddd5346d.webp" alt="" style="left:0%;top:0%;width:100%;height:100%">
+ <img class="kv-brand" loading="lazy" src="media/849e965ce5b573652181.webp" alt=""><img class="kv-orbit" src="media/67c3874d5e51bff68d88.png" alt="">
+ <div class="drawing" role="img" aria-label="Ивонна, Пограничник, Перлика и Варфарин"><img fetchpriority="high" srcset="media/49202d8f770edc27e69f.webp 1120w, media/c2e5c10f7572d343f6db.webp 1920w" sizes="100vw" src="media/c2e5c10f7572d343f6db.webp" alt="" style="left:0%;top:0%;width:100%;height:100%">
 <img data-cast="ivonne" data-part="tail" src="media/9ee9c682e7a621002ed7.webp" alt="" style="left:31.12431%;top:34.59136%;width:12.12458%;height:38.21951%">
 <img data-cast="ivonne" data-part="tail" src="media/6032ef8e7a989f5cecf1.webp" alt="" style="left:9.12431%;top:38.44321%;width:7.87438%;height:28.29284%">
 <img data-cast="ivonne" src="media/8301a650a02b83ab606c.webp" alt="" style="left:11.12431%;top:41.33333%;width:6.62438%;height:27.92247%">
@@ -3576,7 +3634,7 @@ html[data-theme=auto] #quest>.surface{
 <img data-cast="perlica" data-part="fringe" src="media/d46dcc07049711c2e237.webp" alt="" style="left:49.58194%;top:31.18395%;width:6.87500%;height:20.96259%">
 <img data-cast="perlica" data-part="head" data-face src="media/8b58418436763524b88d.webp" alt="" style="left:49.54097%;top:16.07284%;width:15.79104%;height:32.59062%">
 <img data-cast="perlica" data-part="fringe" src="media/0692ef2a8a7d33375852.webp" alt="" style="left:53.62431%;top:30.07284%;width:8.79125%;height:17.03506%">
-<img loading="lazy" src="media/66d461f6f5b682954028.webp" alt="" style="left:0%;top:58.00000%;width:100%;height:41.99852%">
+<img fetchpriority="high" src="media/8b9e4cba3899ce87e416.webp" alt="" style="left:0%;top:58.00000%;width:100%;height:41.99852%">
 </div><img class="original-art" loading="lazy" src="media/932e5c7bdaad263b78c6.webp" alt="Ивонна, Пограничник, Перлика и Варфарин в Музее космонавтики"></div>
  <a class="launch" data-shape="br24" href="#plan">
   <div><span class="launchtext">До открытия записи</span><small class="deadline">13 января в 13:00 МСК</small></div>
@@ -3608,17 +3666,17 @@ html[data-theme=auto] #quest>.surface{
  <ol class="steps">
  <li>
   <h3><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15M7 7H10V10H7ZM14 7H17V10H14ZM7 14H10V17H7ZM14 13V16H17V18"/></svg>01</span>Открой квест</h3>
-  <img loading="lazy" src="media/fcfbb97a4536bf6c81ec.webp" alt="Посетитель с телефоном у ракеты в зале музея">
+  <img loading="lazy" data-src="media/fcfbb97a4536bf6c81ec.webp" alt="Посетитель с телефоном у ракеты в зале музея">
   <p>Отсканируй QR-код на входе в музей. Квест откроется на телефоне.</p>
  </li>
  <li>
   <h3><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2L22 7 12 12 2 7ZM2 12L12 17 22 12M2 17L12 22 22 17"/></svg>02</span>Собери ракету</h3>
-  <img loading="lazy" src="media/e7c31661a16fe0164f62.webp" alt="Посетители изучают экспонаты у витрины">
+  <img loading="lazy" data-src="media/e7c31661a16fe0164f62.webp" alt="Посетители изучают экспонаты у витрины">
   <p>Найди экспонаты по карте. За каждый верный ответ на вопрос оператора ты получишь деталь ракеты.</p>
  </li>
  <li class="prize-step">
   <h3><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 13Q11 2 21 3Q22 13 11 18ZM9 8L4 9 2 13H6M16 15L15 20 11 22V18M7 17L3 21M15 8a1 1 0 1 0 .1 0"/></svg>03</span>Дай старт</h3>
-  <img loading="lazy" src="media/0473944b1ef9397eb6f4.webp" alt="Белый и оранжевый смартфоны realme">
+  <img loading="lazy" data-src="media/0473944b1ef9397eb6f4.webp" alt="Белый и оранжевый смартфоны realme">
   <p>Запусти ракету в ЦУП. Получи промокод на игровые бонусы и участвуй в розыгрыше призов от технологичного партнёра <a href="#partner">realme</a>.</p>
  </li>
  </ol>
@@ -3643,9 +3701,31 @@ html[data-theme=auto] #quest>.surface{
   </div>
  </div>
 </div><div class="wrap mapgrid" id="halls">
- <div class="maphead"><div class="section-art"><h2 class="poster"><small>8 точек квеста</small>Карта <br>музея</h2></div><p class="lead">В карточках указано, в каком зале искать каждый экспонат.</p></div>
+ <div class="maphead"><div class="section-art"><h2 class="poster"><small>8 точек квеста</small>Карта <br>музея</h2></div><p class="lead">Номера на схеме соответствуют карточкам экспонатов.</p></div>
  <figure class="museum-plan">
-  <img loading="lazy" decoding="async" draggable="false" width="2000" height="1520" src="media/8fcf4860ed8740596c75.webp" alt="План музея. От входа слева вверху точки 01–04 идут вдоль левой стороны, 05–08 расположены справа. Позиции ориентировочные.">
+  <picture>
+   <source media="(max-width:950px)" width="960" height="1410" data-srcset="media/e1c7d703f61ec2a6f78e.webp">
+   <img loading="lazy" decoding="async" draggable="false" width="2000" height="1520" data-src="media/8fcf4860ed8740596c75.webp" alt="План музея. Восемь точек квеста в залах музея. Позиции ориентировочные.">
+  </picture>
+  <svg class="plan-top" viewBox="0 0 640 940" aria-hidden="true" focusable="false">
+   <defs>
+    <g id="plan-stop">
+     <path fill="#0b1924" stroke="#ffbf43" stroke-width="3" d="M-25 -14L-17 -22H25V14L17 22H-25Z"/>
+     <path fill="#f4b02f" d="M-6 21L0 28L6 21L0 14Z"/>
+    </g>
+   </defs>
+   <g class="floor-names"><text x="477" y="61">Кафе</text><text x="320" y="449">Кинозал</text><text x="108" y="470">Класс</text><text x="320" y="846">Вестибюль</text></g>
+   <g class="floor-pins">
+   <g transform="translate(312 705)"><use href="#plan-stop"/><text y="8">01</text></g>
+   <g transform="translate(369 573)"><use href="#plan-stop"/><text y="8">02</text></g>
+   <g transform="translate(480 522)"><use href="#plan-stop"/><text y="8">03</text></g>
+   <g transform="translate(451 414)"><use href="#plan-stop"/><text y="8">04</text></g>
+   <g transform="translate(235 241)"><use href="#plan-stop"/><text y="8">05</text></g>
+   <g transform="translate(205 362)"><use href="#plan-stop"/><text y="8">06</text></g>
+   <g transform="translate(177 222)"><use href="#plan-stop"/><text y="8">07</text></g>
+   <g transform="translate(399 113)"><use href="#plan-stop"/><text y="8">08</text></g>
+   </g>
+  </svg>
   <svg viewBox="0 0 1000 760" aria-hidden="true" focusable="false">
    <defs>
     <g id="museum-mark"><path fill="#101620" stroke="#ffbf43" stroke-width="2" d="M0 -13 13 0 0 13 -13 0Z"/><path fill="#ffbf43" d="M0 -7 7 0 0 7 -7 0Z"/></g>
@@ -4189,6 +4269,7 @@ const matrix=n=>{
 };
 const timer=one('.timer');
 const start=Date.parse('2027-01-13T13:00:00+03:00'),end=Date.parse('2027-01-24T19:00:00+03:00');
+const motionOff=matchMedia('(prefers-reduced-motion: reduce)');
 const timeUnits=[
  {one:'день',few:'дня',many:'дней'},
  {one:'час',few:'часа',many:'часов'},
@@ -4227,7 +4308,7 @@ function setTimeValue(group,value,unit){
  const host=group.parentElement;
  host.nextElementSibling.textContent=unit;
  host.querySelector('svg')?.remove();
- host.insertAdjacentHTML('afterbegin',matrix(value));
+ if(document.documentElement.dataset.v!=='1'||motionOff.matches)host.insertAdjacentHTML('afterbegin',matrix(value));
 }
 let lastState;
 function tick(){
@@ -4262,11 +4343,20 @@ function tick(){
 // Sync immediately when the countdown returns to view, including after a background tab.
 let timerInterval;
 let timerInView=false;
+const timeStage=one('.stage-pin');
+function resetClock(){
+ groups.forEach(group=>delete group.dataset.n);
+ refreshTimer();
+}
+motionOff.addEventListener('change',resetClock);
+new MutationObserver(resetClock).observe(document.documentElement,{attributes:true,attributeFilter:['data-v']});
+new MutationObserver(refreshTimer).observe(timeStage,{attributes:true,attributeFilter:['data-closing']});
 function refreshTimer(){
  clearInterval(timerInterval);
  if(document.hidden)return;
  tick();
- if(timerInView||lastState==='current')timerInterval=setInterval(tick,1000);
+ const visible=timerInView&&(timeStage.hasAttribute('data-closing')||document.documentElement.dataset.v!=='1'||motionOff.matches);
+ if((visible&&lastState==='soon')||lastState==='current')timerInterval=setInterval(tick,1000);
  else if(lastState==='soon')timerInterval=setTimeout(refreshTimer,Math.max(1,Math.min(2147483647,start-Date.now())));
 }
 new IntersectionObserver(([entry])=>{
@@ -4276,6 +4366,23 @@ new IntersectionObserver(([entry])=>{
 document.addEventListener('visibilitychange',refreshTimer);
 tick();
 
+// Request the correct projection before the map enters view. The offline
+// bundle already contains the images, so there is nothing to fetch there.
+const waiting=all('#quest .steps, .museum-plan').filter(block=>one('img[data-src]',block));
+if(waiting.length){
+ const reveal=img=>{
+  const source=img.closest('picture')?.querySelector('source[data-srcset]');
+  if(source)source.srcset=source.dataset.srcset;
+  img.src=img.dataset.src;
+ };
+ const nearby=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){
+   all('img[data-src]',entry.target).forEach(reveal);
+   nearby.unobserve(entry.target);
+  }
+ },{rootMargin:'70% 0px'});
+ waiting.forEach(block=>nearby.observe(block));
+}
 const exhibits=all('#halls .story');
 let place=0;
 function selectPlace(i){
@@ -5025,30 +5132,43 @@ function posterEyes(scene){
  one('.poster-date').append(one('header .show-date').cloneNode(true));
  one('.wide-print').append(scene);
  const ease='cubic-bezier(.16,.84,.24,1)';
- let animations=[];
+ const copy=one('.cover-copy'),labels=one('.cast-labels');
+ let intro=null;
  function stop(){
-  animations.forEach(a=>a.cancel());
-  animations=[];
+  if(!intro)return;
+  clearTimeout(intro.timeout);
+  for(const a of intro.moves)a.cancel();
+  intro=null;
+  stage.removeAttribute('data-entering');
  }
  function build(){
   stop();
-  if(reduced.matches||root.dataset.v!=='1'||!stage.animate||scrollY>1)return;
-  function slide(node,from,delay,duration=960){
-   animations.push(node.animate([{transform:from},{transform:'none'}],{duration,delay,easing:ease,fill:'backwards'}));
-  }
-  slide(one('.cover-copy'),'translateX(-140%)',155);
-  slide(sky,'translateX(110%)',155);
-  slide(scene,'translateX(110%)',155);
-  slide(one('.kv-caption',title),'translateX(-25%)',290,760);
-  slide(one('.kv-rocket',title),'translate(-38%,55%) scale(.12)',380,680);
-  slide(one('.kv-orbit',sky),'rotate(-12deg) scale(.8)',270,970);
-  all('.cast-labels button').forEach((label,i)=>{
-   animations.push(label.animate([
-    {opacity:0,transform:'translateY(-28%) rotate(-12deg) scale(1.35)'},
-    {opacity:1,transform:'scale(.95)',offset:.65},{opacity:1,transform:'none'}
-   ],{duration:330,delay:820+i*85,easing:'ease-out',fill:'backwards'}));
+  if(reduced.matches||root.dataset.v!=='1'||!stage.animate||scrollY>1||document.hidden)return;
+  const run=intro={moves:[]};
+  stage.setAttribute('data-entering','');
+  // Keep the sky fixed. Bring in the cast together, once the face and body
+  // layers are decoded. Never hold a gesture for a slow or failed request.
+  const layers=all('img',scene).concat(front,back);
+  if(copy.clientWidth>1)layers.push(...all('img',copy));
+  const ready=layers.map(img=>img.decode().catch(()=>{}));
+  const timeout=new Promise(resolve=>{run.timeout=setTimeout(resolve,1500)});
+  Promise.race([Promise.all(ready),timeout]).then(()=>{
+   if(intro!==run)return;
+   if(scrollY>1||document.hidden){stop();return}
+   clearTimeout(run.timeout);
+   function reveal(el,from,delay,duration){
+    const motion=el.animate([{opacity:0,transform:from},{opacity:1,transform:'none'}],
+     {delay,duration,easing:ease,fill:'backwards'});
+    run.moves.push(motion);
+   }
+   reveal(scene,'translate3d(0,5%,0)',0,630);
+   if(copy.clientWidth>1)reveal(copy,'translate3d(0,-8%,0)',0,480);
+   all('button',labels).forEach((el,i)=>reveal(el,'translateY(-12%) rotate(-5deg) scale(1.12)',310+i*55,275));
+   stage.removeAttribute('data-entering');
+   Promise.allSettled(run.moves.map(a=>a.finished)).then(()=>{if(intro===run)intro=null});
   });
  }
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
  // The programme uses the same controls on every cover.
  const anchor=one('#program');
  const options=new URLSearchParams(location.search);
@@ -5237,6 +5357,7 @@ function posterEyes(scene){
   pending=false;
   if(!layout)return;
   const t=clamp(scrollY/layout.length);
+  if(t>0&&intro)stop();
   // Once the stage scrolls away the same links form the sticky site bar.
   const release=Math.max(0,scrollY-layout.length);
   // Fade the last line of the ticket before it passes behind the menu.
