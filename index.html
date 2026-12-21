@@ -3308,8 +3308,8 @@ html[data-v="1"] .wide-print .cast{left:0}
 html[data-v="1"] .billboard .cover-copy{
  position:absolute;width:1px;height:1px;left:0;bottom:0;clip-path:inset(50%);overflow:hidden
 }
-.show-date{font:900 clamp(22px,2.1vw,38px)/1 'Astra Forma',sans-serif;
- font-variation-settings:'wdth' 75;letter-spacing:.015em;align-items:center;gap:.55em;
+.show-date{font:700 clamp(20px,2vw,36px)/1 'Astra Forma Round','Astra Forma',sans-serif;
+ letter-spacing:-.02em;align-items:center;gap:.45em;
  font-variant-numeric:tabular-nums;white-space:nowrap}
 .show-date i{height:.1em;width:1em;background:var(--gold)}
 @media(prefers-reduced-motion:no-preference){
@@ -3319,7 +3319,7 @@ html[data-v="1"] .billboard .cover-copy{
  }
  html[data-v="1"] header .flight-ticket{
   color:#112d3f;background:var(--gold);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
-  display:flex;gap:.8em;border-radius:0;white-space:nowrap;font-family:'Astra Forma',sans-serif;font-weight:700
+  display:flex;gap:.8em;border-radius:0;white-space:nowrap;font-weight:600
  }
  html[data-v="1"] header .flight-ticket:hover{background:#ffcb60}
  header[data-poster] .flight-links{display:none}
@@ -3409,13 +3409,7 @@ html[data-v="1"] .billboard .cover-copy{
  .poster-date:after{transform:rotate(180deg)}
 }
 
-/* Section type uses the narrow, heavy end of the same variable family. */
-html[data-theme=auto] .band h2{
- font-family:'Astra Forma',sans-serif;font-variation-settings:'wdth' 75;
- font-weight:900;letter-spacing:-.014em;line-height:.98;
- transform:skewX(-9deg);transform-origin:left bottom
-}
-html[data-theme=auto] .band h2 small{transform:skewX(9deg);font-variation-settings:normal}
+/* Keep the original Round headlines and regular text across the campaign. */
 html[data-theme=auto] #map>.surface,
 html[data-theme=auto] #map>.surface:before{background:#121822;--upper:var(--steel)}
 html[data-theme=auto] #plan>.surface{--upper:#121822}
@@ -3451,8 +3445,8 @@ html[data-theme=auto] #quest>.surface{
 }
 #quest .steps .prize-step img{object-fit:contain}
 #quest .steps h3{
- display:block;font:850 clamp(22px,2.52vw,38px)/1 'Astra Forma',sans-serif;
- font-variation-settings:'wdth' 78;letter-spacing:-.02em;text-transform:uppercase
+ display:block;font:700 clamp(18px,2.05vw,31px)/1.07 'Astra Forma Round','Astra Forma',sans-serif;
+ letter-spacing:-.025em;text-transform:uppercase
 }
 #quest .steps h3 span{
  position:absolute;top:calc(var(--cut) + 2px);background:none;display:block;
@@ -3478,7 +3472,7 @@ html[data-theme=auto] #quest>.surface{
  #quest .questpic{grid-area:3/1/4/2;width:clamp(130px,39vw,188px);margin-top:24px}
  #quest .steps li{padding:18px}
  #quest .steps img{width:26%;margin:0 0 10px 10px}
- #quest .steps h3{font-size:clamp(18px,5.5vw,25px)}
+ #quest .steps h3{font-size:clamp(16px,4.7vw,25px)}
  #quest .steps p{margin:8px 0 4px;line-height:1.35}
 }
 @media(max-width:760px) and (orientation:landscape) and (prefers-reduced-motion:no-preference){
