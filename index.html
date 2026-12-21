@@ -2979,10 +2979,9 @@ header .sticker-album ~ .menu{margin-left:clamp(16px,2.4vw,36px)}
 @media(prefers-reduced-motion:no-preference) and (pointer:coarse),
  (prefers-reduced-motion:no-preference) and (max-aspect-ratio:1/1),
  (prefers-reduced-motion:no-preference) and (max-width:640px) and (min-height:490px){
- /* Keep the completed gate readable through the tail of a swipe.
-    The page still pans freely in both directions, without scroll snapping. */
- html[data-v="1"] .poster-track{--travel:100svh;--hold:44svh}
- html[data-v="1"] .poster-track:after{height:calc(var(--travel) + var(--hold))}
+ html[data-v="1"] .poster-track{--travel:100svh}
+ /* One vertical gesture per screen. Leave pinch zoom and horizontal pans native. */
+ .stage-pin[data-step]{touch-action:pan-x pinch-zoom}
  html[data-v="1"] body header:not(:focus-within):not(:has(.open)){
   transform:translateY(var(--gate-lift,0px))
  }
@@ -5115,8 +5114,15 @@ function posterEyes(scene){
   if(!layout)return;
   const t=clamp(scrollY/layout.length);
   // Once the stage scrolls away the same links form the sticky site bar.
-  const release=Math.max(0,scrollY-layout.length-layout.hold);
-  if(layout.hold){
+  const release=Math.max(0,scrollY-layout.length);
+  if(layout.direct){
+   pin.toggleAttribute('data-step',release<=1);
+   // Clear the last line of the ticket before the sticky menu returns.
+   const fade=curve(release,layout.height*.62,layout.height*.80);
+   if(fade!==layout.fade){
+    layout.fade=fade;
+    hero.style.opacity=fade?String(1-fade):'';
+   }
    // The bar leaves with the title before the next section takes over.
    const lift=Math.min(86,release)*(1-curve(release,layout.height*.66,layout.height*.84));
    if(lift!==layout.lift){
@@ -5131,12 +5137,13 @@ function posterEyes(scene){
    gate.style.transform=spread ? 'scaleX('+(1+spread*layout.bleed)+')' : '';
   }
   if(release>0||highlighted!==-1)highlightSection();
+  const inactive=t<(layout.direct?.98:.79)||layout.fade===1;
+  if(hero.inert!==inactive)hero.inert=inactive;
   if(previous===t)return;
   const style=pin.style;
   const {phone,direct}=layout;
   const progress=phone?clamp(t/phoneClose):t;
-  // Touch input has a single linear coordinate. The real scroll offset drives
-  // both directions, including changes of direction before the finger lifts.
+  // Both the native timeline and the fallback use the same scroll coordinate.
   if(!phone||!nativeRail){
    const y=direct?(1-progress)*layout.y:travel(t,0,.54,layout.y);
    const x=direct?(1-progress)*layout.x:travel(t,.035,.59,layout.x);
@@ -5171,8 +5178,6 @@ function posterEyes(scene){
   pin.toggleAttribute('data-sealed',sealed);
   pin.toggleAttribute('data-closing',t>0);
   if(previous<0||(previous===0)!==(t===0))blink(t===0);
-  const inactive=t<(direct?.98:.79);
-  if(hero.inert!==inactive)hero.inert=inactive;
   previous=t;
  }
  function resize(){
@@ -5189,16 +5194,20 @@ function posterEyes(scene){
    stage.style.removeProperty('clip-path');
    pin.removeAttribute('data-phone');
    pin.removeAttribute('data-direct');
+   pin.removeAttribute('data-step');
    hero.style.removeProperty('clip-path');
+   hero.style.removeProperty('opacity');
    hero.inert=false;
    return;
   }
-  const hold=Math.max(0,anchor.parentElement.offsetHeight-h-length);
+  const wasAtGate=layout?.direct&&Math.abs(scrollY-layout.length)<=1;
+  hero.style.removeProperty('opacity');
   pin.style.setProperty('--close-at',phoneClose);
-  layout={...cutDoors(w,h),length,key,hold,height:h};
+  layout={...cutDoors(w,h),length,key,height:h};
   header.style.removeProperty('--gate-lift');
   layout.exit=h*.18;
   layout.bleed=(2*layout.lip+3)/(w-2*layout.lip);
+  if(wasAtGate&&layout.direct)window.scrollTo({top:length,behavior:'instant'});
   dock();
  }
  function schedule(){
@@ -5210,10 +5219,12 @@ function posterEyes(scene){
  });
  const sizing=new ResizeObserver(resize);
  [pin,stage].forEach(el=>sizing.observe(el));
- // Desktop wheel, keyboard and explicit navigation can still run a complete transition.
+ // Wheel, keyboard and touch share one transition between the two screens.
  let direction=0,settleTimer=0,lastY=scrollY,lastSign=1;
+ let returnStart=null;
  function interrupt(){
   clearTimeout(settleTimer);
+  returnStart=null;
   cancelAnimationFrame(flight);
   flight=direction=0;
  }
@@ -5228,7 +5239,8 @@ function posterEyes(scene){
   direction=sign;
   function step(now){
    const u=clamp((now-then)/duration);
-   window.scrollTo({top:start+(goal-start)*u,behavior:'instant'});
+   const fraction=layout.direct?u*u*(3-2*u):u;
+   window.scrollTo({top:start+(goal-start)*fraction,behavior:'instant'});
    dock();
    if(u<1)flight=requestAnimationFrame(step);
    else{
@@ -5246,7 +5258,16 @@ function posterEyes(scene){
  }
  function finishPartial(){
   clearTimeout(settleTimer);
-  if(!flight&&inside()){
+  if(!flight&&returnStart!==null){
+   // A native swipe back from the quest can stop across the seam. Wait for
+   // momentum to end before aligning it, and never adjust a link navigation.
+   settleTimer=setTimeout(()=>{
+    const start=returnStart;
+    returnStart=null;
+    if(layout?.direct&&start-scrollY>15&&scrollY>1&&scrollY<layout.length+layout.height*.74)
+     settle(1);
+   },120);
+  }else if(!flight&&inside()){
    settleTimer=setTimeout(()=>{
     if(inside()&&!flight)settle(lastSign);
    },155);
@@ -5262,7 +5283,6 @@ function posterEyes(scene){
     &&one('#mode-list').hidden&&one('#album').hidden&&!one('nav').classList.contains('open')&&!one('dialog[open]');
  }
  window.addEventListener('wheel',e=>{
-  if(layout?.direct){interrupt();return}
   if(e.ctrlKey||e.metaKey||e.defaultPrevented||!e.cancelable||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
   const sign=Math.sign(e.deltaY);
   if(!canEnter(sign)&&!flight)return;
@@ -5278,8 +5298,42 @@ function posterEyes(scene){
    settle(sign);
   }else if(['Home','End','Tab','Escape'].includes(e.key))interrupt();
  });
- // Native panning is authoritative. Never start a flight from touchend.
- window.addEventListener('touchstart',interrupt,{passive:true});
+ // Capture only a gesture that began on a complete intro screen. Its momentum
+ // must not carry over to the next screen or activate the link under the finger.
+ let swipe=null,touchY=null;
+ window.addEventListener('touchstart',e=>{
+  clearTimeout(settleTimer);
+  returnStart=null;
+  touchY=layout?.direct&&scrollY>layout.length+1&&e.touches.length===1?scrollY:null;
+ },{passive:true});
+ window.addEventListener('touchend',()=>{
+  if(touchY!==null&&touchY>scrollY&&!(window.visualViewport?.scale>1)){
+   returnStart=touchY;
+   finishPartial();
+  }
+  touchY=null;
+ },{passive:true});
+ pin.addEventListener('touchstart',e=>{
+  swipe=null;
+  if(!layout?.direct||!pin.hasAttribute('data-step')||flight||
+     e.touches.length!==1||window.visualViewport?.scale>1)return;
+  const {clientX:x,clientY:y}=e.touches[0];
+  swipe={x,y,gate:scrollY>=layout.length-1};
+ },{passive:true});
+ pin.addEventListener('touchmove',e=>{
+  if(!swipe||e.touches.length!==1||!layout?.direct)return;
+  const dx=swipe.x-e.touches[0].clientX,dy=swipe.y-e.touches[0].clientY;
+  if(Math.abs(dy)<=Math.abs(dx))return;
+  if(e.cancelable)e.preventDefault();
+  if(Math.abs(dy)<20)return;
+  const {gate}=swipe;
+  swipe=null;
+  const sign=Math.sign(dy);
+  if(gate&&sign>0){
+   one('#quest').scrollIntoView({block:'start',behavior:'smooth'});
+  }else if(canEnter(sign))settle(sign);
+ },{passive:false});
+ for(const name of ['touchend','touchcancel'])pin.addEventListener(name,()=>{swipe=null},{passive:true});
  // Mobile browser chrome triggers a resize during scroll, even when the stage is unchanged.
  let lastWidth=innerWidth;
  window.addEventListener('resize',()=>{
@@ -5288,7 +5342,8 @@ function posterEyes(scene){
   interrupt();
   finishPartial();
  },{passive:true});
- for(const name of ['pointerdown','hashchange'])window.addEventListener(name,()=>{
+ for(const name of ['pointerdown','hashchange'])window.addEventListener(name,e=>{
+  if(e.pointerType==='touch'&&pin.contains(e.target))return;
   interrupt();
   if(name!=='hashchange')finishPartial();
  },{passive:true});
