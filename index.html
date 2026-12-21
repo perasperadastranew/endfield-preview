@@ -3302,71 +3302,70 @@ html[data-theme=auto] #quest>.surface{
 #quest .brief{padding:0;display:grid;grid-template-columns:1.55fr 1fr;gap:0 6%;align-items:end}
 #quest .section-art{align-items:center}
 #quest .lead{max-width:31ch;margin:0 0 .25em;color:inherit;text-wrap:balance}
+/* Each step reads as one exhibit, with the number and symbol attached to the photo. */
 #quest .steps{
- --space:clamp(22px,3vw,54px);
- --route:var(--gold);
+ --space:clamp(16px,1.8vw,32px);
+ --photo-ratio:1.72;
+ --inset:clamp(18px,1.8vw,32px);
  grid-column:1/-1;
  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space);
- margin:clamp(36px,4.6vw,72px) 0 32px
+ margin:clamp(30px,3.35vw,62px) 0 clamp(22px,2vw,36px)
 }
-html[data-theme=light] #quest .steps{--route:var(--steel)}
-#quest .steps li{position:relative;padding:0;border:0;min-width:0}
+#quest .steps li{
+ position:relative;display:flex;flex-direction:column;min-width:0;
+ background:var(--cream);color:#182f3c;padding:0 0 calc(var(--inset) + 4px);border:0;
+ clip-path:polygon(0 0,100% 0,100% calc(100% - 23px),calc(100% - 23px) 100%,0 100%)
+}
 #quest .steps h3{
- display:flex;align-items:center;gap:.55em;
- font:600 clamp(21px,2.1vw,32px)/1.12 'Astra Forma Round','Astra Forma',sans-serif;
- letter-spacing:-.02em;color:inherit
+ display:block;width:auto;margin:var(--inset) var(--inset) 10px;
+ font:700 clamp(18px,2vw,32px)/1.1 'Astra Forma Round','Astra Forma',sans-serif;
+ text-transform:uppercase;letter-spacing:.008em;word-spacing:.05em;color:inherit
 }
 #quest .steps h3 span{
- color:var(--route);background:none;width:auto;aspect-ratio:auto;clip-path:none;
- font:400 .82em/1 'Astra Forma Axis Mono',monospace;letter-spacing:0
+ position:absolute;top:0;left:0;z-index:1;display:flex;align-items:center;gap:.45em;
+ background:var(--gold);color:#152f40;width:auto;aspect-ratio:auto;
+ padding:.45em 1.05em .45em .68em;clip-path:polygon(0 0,100% 0,calc(100% - .6em) 100%,0 100%);
+ font:400 clamp(18px,1.48vw,25px)/1 'Astra Forma Axis Mono',monospace;letter-spacing:0
 }
+#quest .steps h3 svg{width:1.04em;height:1.04em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
 #quest .steps img{
- display:block;width:100%;aspect-ratio:1.9;object-fit:cover;
- margin:clamp(14px,1.35vw,22px) 0;
- border-radius:3px
+ order:-1;display:block;width:100%;aspect-ratio:var(--photo-ratio);object-fit:cover;margin:0;border-radius:0;
+ clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),82% calc(100% - 12px),calc(82% - 12px) 100%,0 100%)
+}
+#quest .steps li:after{
+ content:'';position:absolute;top:0;right:0;width:18%;aspect-ratio:calc(.18 * var(--photo-ratio));
+ background:repeating-linear-gradient(-60deg,var(--steel) 0 4px,transparent 4px 7px) center bottom / 32px 7px no-repeat;
+ pointer-events:none
 }
 #quest .steps .prize-step img{
- object-fit:contain;padding:2%;
+ object-fit:contain;padding:4% 2% 5%;
  background:radial-gradient(ellipse at 63% 86%,#cd7537 1%,#844327 35%,#331f1b 86%)
 }
-#quest .steps p{max-width:42ch;margin:0;color:inherit;font-size:clamp(16px,1.25vw,19px);line-height:1.45;text-wrap:pretty}
-#quest .steps a{font-weight:550;text-decoration:underline;text-underline-offset:.16em}
+#quest .steps p{max-width:45ch;margin:0 var(--inset);color:var(--steel);font-size:clamp(16px,1.2vw,19px);line-height:1.4;text-wrap:pretty}
+#quest .steps a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:.16em}
 #quest .brief>.textlink{grid-column:1/-1;justify-self:start}
-#quest .steps li:before,#quest .steps li:not(:last-child):after{
- content:'';position:absolute;pointer-events:none
-}
-#quest .steps li:before{width:9px;height:9px;background:var(--route);rotate:45deg;left:2px;top:0}
-#quest .steps li:not(:last-child):after{
- background:currentColor;opacity:.5;top:4px;left:19px;
- width:calc(100% + var(--space) - 25px);height:1px
-}
 @media(min-width:851px){
- #quest .steps li{padding-top:30px}
  #quest .section-art .poster br{display:none}
  #quest .section-art .poster{font-size:clamp(32px,3.55vw,56px);width:auto}
  #quest .section-art .page-sticker{width:21%;margin:0 0 0 auto;align-self:center}
 }
 @media(max-width:850px){
  #quest .brief{display:block}
- #quest .steps{display:block;margin:32px 0 22px}
  #quest .lead{max-width:36ch;margin-top:16px;text-wrap:pretty}
- #quest .steps li{padding-left:clamp(25px,5vw,36px)}
- #quest .steps li:not(:last-child){padding-bottom:32px}
- #quest .steps li:before{top:9px}
- #quest .steps li:not(:last-child):after{top:26px;left:6px;bottom:-1px;width:1px;height:auto}
- #quest .steps h3{font-size:clamp(21px,5.9vw,28px)}
+}
+@media(max-width:767px){
+ #quest .steps{--inset:clamp(18px,5vw,25px);grid-template-columns:1fr;margin:26px 0 22px}
+ #quest .steps h3{font-size:clamp(22px,5.9vw,28px)}
  #quest .steps p{max-width:55ch}
- #quest .steps img{aspect-ratio:2.08}
- #quest .brief>.textlink{margin-left:clamp(25px,5vw,36px)}
 }
 @media(prefers-reduced-motion:no-preference){
  @supports (animation-timeline:view()){
-  #quest .steps li:before{
-   animation:reach-stop linear both;animation-timeline:view();animation-range:entry 0% entry 75%
+  #quest .steps h3 span{
+   animation:reach-stop linear both;animation-timeline:view();animation-range:entry 0% entry 90%
   }
  }
 }
-@keyframes reach-stop{from{opacity:.3;scale:.7}to{opacity:1;scale:1}}
+@keyframes reach-stop{from{opacity:.55;translate:-25% 0}to{opacity:1;translate:0 0}}
 @media(max-width:760px) and (orientation:landscape) and (prefers-reduced-motion:no-preference){
  header[data-poster] .show-date{display:flex;font-size:clamp(14px,2.9vw,20px)}
  html[data-v="1"] header .brand img{width:28vw}
@@ -3608,19 +3607,19 @@ html[data-theme=light] #quest .steps{--route:var(--steel)}
  <p class="lead">Собери ракету в залах музея 23 и 24 января с 11:00 до 17:00.</p>
  <ol class="steps">
  <li>
-  <h3><span>01</span>Открой квест</h3>
+  <h3><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15M7 7H10V10H7ZM14 7H17V10H14ZM7 14H10V17H7ZM14 13V16H17V18"/></svg>01</span>Открой квест</h3>
   <img loading="lazy" src="media/fcfbb97a4536bf6c81ec.webp" alt="Посетитель с телефоном у ракеты в зале музея">
   <p>Отсканируй QR-код на входе в музей. Квест откроется на телефоне.</p>
  </li>
  <li>
-  <h3><span>02</span>Собери ракету</h3>
+  <h3><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2L22 7 12 12 2 7ZM2 12L12 17 22 12M2 17L12 22 22 17"/></svg>02</span>Собери ракету</h3>
   <img loading="lazy" src="media/e7c31661a16fe0164f62.webp" alt="Посетители изучают экспонаты у витрины">
-  <p>Ищи экспонаты по карте и отвечай на вопросы операторов. Каждый верный ответ открывает деталь ракеты.</p>
+  <p>Найди экспонаты по карте. За каждый верный ответ на вопрос оператора ты получишь деталь ракеты.</p>
  </li>
  <li class="prize-step">
-  <h3><span>03</span>Дай старт</h3>
+  <h3><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 13Q11 2 21 3Q22 13 11 18ZM9 8L4 9 2 13H6M16 15L15 20 11 22V18M7 17L3 21M15 8a1 1 0 1 0 .1 0"/></svg>03</span>Дай старт</h3>
   <img loading="lazy" src="media/0473944b1ef9397eb6f4.webp" alt="Белый и оранжевый смартфоны realme">
-  <p>Запусти ракету в ЦУП, чтобы получить промокод на игровые бонусы и участвовать в розыгрыше призов от технологичного партнёра <a href="#partner">realme</a>.</p>
+  <p>Запусти ракету в ЦУП. Получи промокод на игровые бонусы и участвуй в розыгрыше призов от технологичного партнёра <a href="#partner">realme</a>.</p>
  </li>
  </ol>
  <a class="textlink" href="#map">Открыть карту <svg aria-hidden="true" class="icon"><use href="#dalee"/></svg></a></div>
