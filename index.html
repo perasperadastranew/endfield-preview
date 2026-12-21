@@ -2979,8 +2979,9 @@ header .sticker-album ~ .menu{margin-left:clamp(16px,2.4vw,36px)}
 @media(prefers-reduced-motion:no-preference) and (pointer:coarse),
  (prefers-reduced-motion:no-preference) and (max-aspect-ratio:1/1),
  (prefers-reduced-motion:no-preference) and (max-width:640px) and (min-height:490px){
- /* Let touch inertia pass the seam freely. Only the stage pauses briefly. */
- html[data-v="1"] .poster-track{--travel:100svh;--hold:6svh}
+ /* Keep the completed gate readable through the tail of a swipe.
+    The page still pans freely in both directions, without scroll snapping. */
+ html[data-v="1"] .poster-track{--travel:100svh;--hold:44svh}
  html[data-v="1"] .poster-track:after{height:calc(var(--travel) + var(--hold))}
  html[data-v="1"] body header:not(:focus-within):not(:has(.open)){
   transform:translateY(var(--gate-lift,0px))
