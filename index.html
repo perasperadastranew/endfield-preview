@@ -90,17 +90,9 @@ h1{font-size:clamp(56px,6.95vw,100px);line-height:.92;letter-spacing:-.035em;fon
 .textlink{width:fit-content;gap:16px;border-bottom:1px solid var(--muted);font-size:18px}
 .textlink .icon{width:18px;height:18px}
 .mapgrid{grid-template-columns:44fr 56fr;grid-template-rows:auto 1fr;row-gap:32px}
-.mapbox{position:relative;grid-area:1/2/3/3;height:clamp(540px,48vw,690px);overflow:hidden;background:var(--panel);display:grid;place-items:center}
-.atlas{position:relative;height:95%;aspect-ratio:657/900;transition:transform var(--motion),transform-origin var(--motion)}
-.atlas img{position:absolute;width:100%;height:100%}
-.pin{font:20px/1 'Astra Forma Round','Astra Forma';position:absolute;transform:translate(-50%,-50%) scale(var(--inv,1));width:36px;height:36px;background:var(--graphite);border:1px solid var(--cream);border-radius:var(--r);display:grid;place-items:center}
-.pin[aria-pressed=true],.pin:hover{background:var(--accent);color:var(--graphite);z-index:2;border-color:var(--ink)}
-.zoom,.controls,.tabs{display:flex;gap:4px}
-.zoom{position:absolute;bottom:16px;right:16px}
+.controls,.tabs{display:flex;gap:4px}
 .key,.tabs button{height:48px;min-width:48px;display:grid;place-items:center;padding:0 12px;background:var(--tile);color:var(--fg)}
 .key:disabled{opacity:.65;cursor:default}
-.zoom .key{background:var(--graphite);font:var(--mono)}
-.zoom .key:not(:nth-child(2)){font:24px 'Astra Forma Round','Astra Forma'}
 .guide{display:flex;flex-direction:column;justify-content:space-between;gap:24px}
 .story{padding-block:24px;border-top:1px solid var(--line)}
 .station{gap:12px;color:var(--muted);margin-bottom:32px}
@@ -240,7 +232,6 @@ h1{font-size:6.8vw}
 .quest-grid{grid-template-columns:55fr 45fr}
 .questpic{min-height:0}
 .mapgrid{grid-template-columns:40fr 60fr;column-gap:4%;row-gap:16px}
-.mapbox{height:580px}
 .schedule{grid-template-columns:1fr;gap:24px}
 .planhead{position:static}
 .notice{display:grid;grid-template-columns:1fr auto;align-items:center;font-size:20px;gap:8px 16px}
@@ -295,11 +286,6 @@ h2{font-size:clamp(30px,8.5vw,44px)}
 .steps p{margin-left:36px}
 .quest-grid .questpic{display:none}
 
-.mapbox{height:clamp(400px,120vw,550px)}
-.atlas{height:95%}
-.pin{width:30px;height:30px;font-size:17px}
-.zoom{right:8px;bottom:8px}
-.zoom .key{height:40px;min-width:40px}
 .guide{gap:0}
 .story{padding:0 0 24px;border:0}
 .station{margin-bottom:16px}
@@ -423,8 +409,6 @@ footer.band{padding-bottom:20px}
  [data-v="1"] .perf{width:36px}
  [data-v="1"] .pass{gap:16px}
  [data-v="1"] h1{margin-top:-10px}
- .mapbox{height:100%;min-height:570px}
- .atlas{height:auto;width:90%;max-width:510px}
 }
 @media(min-width:721px) and (max-width:920px){
  [data-v="1"] .tag{max-width:210px;padding:8px;line-height:1.35}
@@ -432,8 +416,6 @@ footer.band{padding-bottom:20px}
  [data-v="1"] .pass{padding:16px;gap:14px}
  [data-v="1"] h1{margin:-25px 0 -12px;width:96%}
  .poster{width:65%}
- .mapbox{height:auto}
- .atlas{height:auto;width:93%}
 }
 @media(max-width:720px){
  [data-v="1"] .art{aspect-ratio:1.88}
@@ -471,11 +453,10 @@ h3{letter-spacing:-.035em}
 .date span{font-weight:900;font-size:clamp(36px,4.1vw,60px);letter-spacing:-.045em}
 .date{font-weight:500;font-size:clamp(17px,1.7vw,24px)}
 .time{font-size:clamp(16px,1.48vw,21px);line-height:1.35;letter-spacing:-.045em;font-weight:700;font-variant-numeric:tabular-nums}
-.steps h3 span,.pin{font-size:18px;font-weight:700}
+.steps h3 span{font-size:18px;font-weight:700}
 .hours span{font-weight:700;letter-spacing:-.04em}
 .launch{background:linear-gradient(112deg,var(--steel),var(--deep))}
 .notice{background:var(--sky)}
-.mapbox{background:radial-gradient(ellipse at 50% 45%,var(--blue),var(--steel) 84%)}
 .action{color:var(--black)}
 [data-v="2"] .tag{background:var(--sand)}
 h1,.date,.time{font-variant-numeric:tabular-nums}
@@ -517,7 +498,7 @@ h1,.date,.time{font-variant-numeric:tabular-nums}
 header,header nav{background-color:var(--bg)}
 .light .brand img,.light .bottom img,.light .partner .logo{filter:brightness(.26) sepia(.35) hue-rotate(155deg) saturate(1.7)}
 .light .font-info,.game{color:var(--steel)}
-.hero,.guide,.mapbox,.notice{--fg:var(--cream);--muted:rgb(255 248 237/.88);--bg:var(--graphite);--tile:var(--steel);color:var(--cream)}
+.hero,.guide,.notice{--fg:var(--cream);--muted:rgb(255 248 237/.88);--bg:var(--graphite);--tile:var(--steel);color:var(--cream)}
 .poster .tone-day,.light .poster .tone-space{display:none}
 .light .poster .tone-day,.poster .tone-space{display:block}
 header nav{margin-left:auto}
@@ -535,17 +516,6 @@ header nav{margin-left:auto}
 .steps h3 span{width:36px;flex:none;aspect-ratio:.866;display:grid;place-items:center;background:var(--tile);clip-path:var(--hex);font-size:15px;font-weight:700;color:var(--fg)}
 .steps h3{gap:16px}
 .steps p{margin-left:52px}
-.mapbox:before,.mapbox:after{content:'';position:absolute;inset:0;pointer-events:none}
-.mapbox:before{background:radial-gradient(var(--cream) .8px,transparent 1.15px) center/8px 8px;opacity:.38;mask-image:linear-gradient(130deg,#000,transparent 33%),linear-gradient(-54deg,#000,transparent 31%)}
-.mapbox:after{inset:12% 9%;border:1px solid var(--cream);opacity:.28;clip-path:polygon(0 0,20% 0,20% 100%,0 100%,0 0,78% 0,100% 0,100% 84%,78% 84%);border-radius:50%;transform:rotate(-26deg)}
-.mapbox .pin,.mapbox .pin:hover,.mapbox .pin[aria-pressed=true]{height:46px;width:40px;background:none;border:0;color:var(--cream);filter:drop-shadow(0 2px 3px rgb(0 0 0/.36));isolation:isolate}
-.pin:before,.pin span,.pin span:before{content:'';position:absolute;inset:0;clip-path:var(--hex);background:var(--cream);z-index:-1}
-.pin span{inset:2px;display:grid;place-items:center;background:var(--graphite);z-index:0}
-.pin span:before{background:var(--gold);transform:translateY(101%);transition:transform .24s}
-.pin[aria-pressed=true] span:before,.pin:hover span:before{transform:none}
-.pin[aria-pressed=true] span,.pin:hover span{color:var(--graphite)}
-.pin[aria-pressed=true]:after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--gold);clip-path:polygon(0 0,100% 0,100% 30%,0 70%);pointer-events:none;transform:rotate(-18deg)}
-.pin:focus-visible{outline:2px solid var(--gold)}
 .guide .station img{width:44px;padding:10px 8px;aspect-ratio:.866;object-fit:contain;clip-path:var(--hex);background-color:var(--cream);filter:none}
 .goods .good .icon{clip-path:var(--hex);height:auto;aspect-ratio:.866}
 @media(min-width:921px) and (max-width:1180px){header nav{gap:14px;font-size:14px}.theme{margin-left:12px}}
@@ -555,8 +525,6 @@ header nav{margin-left:auto}
  .steps h3{gap:12px}.steps p{margin-left:42px}
  .sun{width:36px;height:40px}.sun svg{width:26px}
  .theme{margin-left:5px}button.key.menu{margin-left:4px}
- .mapbox .pin,.mapbox .pin:hover,.mapbox .pin[aria-pressed=true]{width:clamp(24px,7vw,32px);height:clamp(28px,8vw,37px);font-size:15px}
- .pin[aria-pressed=true]:after{inset:-4px}
  #merch .heading{gap:6px}
  #merch h2{flex:1;min-width:0;font-size:clamp(20px,6.45vw,36px)}
 }
@@ -940,7 +908,7 @@ header nav{margin-left:auto}
  .good.g3 .product img{width:46%}
  .guide .story p{font-size:15px}
 }
-[data-finish="flat"] :is(.good .product,.guide,.notice,.mapbox,.pass,.launch){background:var(--steel)}
+[data-finish="flat"] :is(.good .product,.guide,.notice,.pass,.launch){background:var(--steel)}
 [data-finish="flat"] .good{background:var(--sand)}
 /* Станция. Портрет, его рамка и точки привязаны к одной системе координат. */
 :root{--hex:polygon(40.0% 5.0%,
@@ -1295,7 +1263,7 @@ nav,.quick{font-weight:500}
 input,select{font-family:inherit}
 
 /* Fine keyline with four short corner marks. No extra DOM on controls. */
-body,dialog,.hero,.notice,.mapbox,.port-links,.settings,.c-draft,.c-capsule,.c-access,.good{
+body,dialog,.hero,.notice,.port-links,.settings,.c-draft,.c-capsule,.c-access,.good{
  --key-ink:var(--cream);--key-mark:var(--gold);--key-fill:var(--graphite);
 }
 .light,.guide,.game,[data-v="2"] .pass,.c-gate,.c-optic,.c-film{
@@ -1340,13 +1308,13 @@ body,dialog,.hero,.notice,.mapbox,.port-links,.settings,.c-draft,.c-capsule,.c-a
  --arm:6px;--stroke:1px;--corner:color-mix(in srgb,var(--key-ink) 68%,transparent);
  --edge:color-mix(in srgb,var(--key-ink) 21%,transparent);--button-radius:3px;
 }
-.key:is(.menu,.close),.zoom .key,.expand-product{--face:var(--key-fill)}
+.key:is(.menu,.close),.expand-product{--face:var(--key-fill)}
 .key:disabled{opacity:.42}
 .key:disabled:before{opacity:0}
 .info-switch{--face:transparent}
 .c-draft .info-switch{--face:var(--graphite)}
 .info-switch[aria-expanded=true]{--face:var(--key-fill);--corner:var(--key-mark)}
-.controls,.zoom{gap:7px}
+.controls{gap:7px}
 .action,.textlink,.open-label,.lock-again{
  --stroke:2px;--arm:10px;--edge:color-mix(in srgb,var(--key-mark) 33%,transparent);
  font-size:clamp(14px,1.05vw,16px);text-transform:uppercase;letter-spacing:.055em;
@@ -1381,7 +1349,7 @@ body,dialog,.hero,.notice,.mapbox,.port-links,.settings,.c-draft,.c-capsule,.c-a
 :is(.action,.textlink,.key,.info-switch,.skins button,.tabs button,.filters button,.panel button):not(:disabled):active{--face:color-mix(in srgb,var(--key-fill) 76%,var(--key-mark));--label:var(--key-ink)}
 
 /* Leave the paper and the section seams behind the content. */
-.perf,.pass .orbit,.airlock .leaf:after,.guide .controls:after,.mapbox:after,.good .product:before,.good .product:after{display:none}
+.perf,.pass .orbit,.airlock .leaf:after,.guide .controls:after,.good .product:before,.good .product:after{display:none}
 .stamp .tag{background:none;padding:0;clip-path:none;color:var(--muted)}
 .hero .launch{background:linear-gradient(115deg,var(--steel),var(--deep))}
 .hero .launch:hover{background:var(--steel)}
@@ -1392,13 +1360,12 @@ body,dialog,.hero,.notice,.mapbox,.port-links,.settings,.c-draft,.c-capsule,.c-a
 .airlock .bolt,.airlock.docked .bolt{color:var(--fg);background:var(--tile)}
 .airlock:hover .bolt{background:var(--gold);color:var(--graphite)}
 .airlock .bolt svg{width:18px;height:18px}
-.port-links a,.port,.print,.guide,.mapbox,.questpic,.phone,.art,.pass,.launch,.game,.notice{border-radius:var(--r)}
+.port-links a,.port,.print,.guide,.questpic,.phone,.art,.pass,.launch,.game,.notice{border-radius:var(--r)}
 .port[data-skin=contour]{--cut:inset(0 round var(--r))}
 @media(min-width:721px){.port .door-id{font-size:13px}}
 .port[data-skin=contour] .door-id{color:var(--steel)}
 .port[data-skin=contour] .door-id b{border:0;font-weight:600;padding-bottom:0}
 .port .core{filter:none}
-.mapbox:before{opacity:.14}
 #map .guide{overflow:hidden}
 .goods .good{border-radius:9px;box-shadow:inset 0 1px 2px #fff8ed44,0 2px 6px #0001;background:var(--sky)}
 .goods .good .product-label{border-radius:5px;box-shadow:none;border-top:1px solid var(--surface-edge);background:var(--deep)}
@@ -1417,7 +1384,7 @@ body,dialog,.hero,.notice,.mapbox,.port-links,.settings,.c-draft,.c-capsule,.c-a
  .open-label svg{width:15px}
  .textlink,.game .textlink,.bottom .textlink{font-size:12px;padding:10px 12px;gap:7px;min-height:40px}
  .tabs button{padding-inline:10px;font-size:16px}
- .controls,.zoom,.switch,.choose,.directions,.skins{gap:5px}
+ .controls,.switch,.choose,.directions,.skins{gap:5px}
  .expand-product{right:10px;bottom:10px;width:28px;height:28px}
  .goods .good .expand-product .icon{height:15px;width:15px}
  .airlock{--bolt:34px}
@@ -1516,7 +1483,6 @@ html[data-theme] .hero .launch:hover{background:var(--slate)}
 html[data-theme] .hero .pass{background:linear-gradient(133deg,#434a50,#24292e)}
 html[data-v="2"][data-theme] .hero .pass{background:var(--paper)}
 html[data-v="3"][data-theme] .hero .pass{background:transparent}
-html[data-theme] .mapbox{background:radial-gradient(ellipse at 50% 35%,#555e65,#30353a)}
 html[data-theme] .goods .good{background:linear-gradient(125deg,#545d65,var(--slate) 53%,var(--metal-gray))}
 html[data-theme] .goods .good .product-label{background:#242729}
 #top .screen-track{position:relative;display:flow-root;isolation:isolate;padding:0;background:transparent}
@@ -1681,93 +1647,29 @@ html[data-theme] .c-portrait .info-switch{--key-ink:var(--card-ink)}
 .m-switch{gap:6px}
 .m-switch button,.m-action{font-weight:520;border-radius:4px;padding:12px 19px;font-size:16px;box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 27%,transparent)}
 .m-switch button:is(:hover,[aria-pressed=true]){color:#151718;background:var(--gold);box-shadow:none}
-/* The museum guide uses a dark stage with a different tint for each hall. */
-html[data-theme] #map .mapbox{
- --pad:clamp(12px,1.3vw,20px);--rim:#a4b9d23d;--glass:#0b111cdb;
- isolation:isolate;grid-template-columns:100%;grid-template-rows:100%;
- background:radial-gradient(ellipse at 52% 43%,#233547 0%,#111b29 58%,#0b111c 95%);
- box-shadow:inset 0 0 0 1px var(--rim);min-width:0;
-}
-#map .mapbox:before{
- inset:0;opacity:.65;transform:none;
- background:repeating-linear-gradient(14deg,#9ec6e321 0 1px,transparent 1px 42px),
-  repeating-linear-gradient(118deg,#9ec6e318 0 1px,transparent 1px 35px);
- mask-image:radial-gradient(ellipse,#000 38%,transparent 84%)
-}
-#map .mapbox:after{
- content:'';display:block;position:absolute;inset:var(--pad) auto auto calc(var(--pad) + 10px);
- width:clamp(44px,6vw,86px);height:8px;top:calc(var(--pad) + 14px);border:0;
- clip-path:none;opacity:.45;border-radius:0;transform:none;
- background:repeating-linear-gradient(112deg,#bbcede 0 2px,transparent 2px 6px)
-}
-#map .mapbox:not(.volume) .geo-lines{filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 1px #000)}
-#map .atlas{transform-origin:50% 50%;user-select:none;-webkit-user-select:none}
-#map .atlas.magnified{touch-action:none;cursor:grab}
-#map .atlas.panning{transition:none;cursor:grabbing}
-#map .atlas>img{pointer-events:none}
-#map .mapbox:not(.volume) .atlas{height:80%;width:auto;max-width:96%}
-#map .volume .atlas{width:min(96%,44vw,545px);height:auto;max-width:100%}
-@media(min-width:721px) and (max-width:920px){#map .volume .atlas{width:96%}}
-.atlas canvas,.geo-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.atlas canvas:first-child{filter:drop-shadow(0 6px 0 #202e44) drop-shadow(0 12px 0 #142035) drop-shadow(0 20px 14px #000b)}
-.geo-lines{filter:drop-shadow(0 1px 2px #071422)}
-.geo-view,.geo-label,.mapbox .zoom{
- position:absolute;z-index:3;display:flex;align-items:center;
- background:var(--glass);border:1px solid var(--rim);border-radius:5px;
- color:#f4f7fb;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)
-}
-.geo-view{top:var(--pad);right:var(--pad);padding:3px;gap:3px}
-.geo-view button{border-radius:3px;padding:0 15px;min-height:34px;font:500 14px 'Astra Forma',sans-serif;letter-spacing:normal;color:#d4dfeb}
-.geo-view button[aria-pressed=true]{color:#111720;background:#e6edf4}
-.geo-view button:disabled{opacity:.5}
-#map .mapbox .pin{
- --pin-fill:#111b29;font:400 18px/1 'Astra Forma Axis Mono',monospace;
- color:#f3f6f9;filter:drop-shadow(0 2px 4px #05121eda);height:42px;width:37px
-}
-#map .pin:before,#map .pin span:before{background:var(--pin)}
-#map .pin span{background:var(--pin-fill)}
-#map .pin[aria-pressed=true]{filter:drop-shadow(0 0 9px color-mix(in srgb,var(--pin),transparent 40%));z-index:2}
-#map .pin[aria-pressed=true] span,#map .pin:hover span{color:#090e18}
-#map .pin[aria-pressed=true]:before{background:#101a28;inset:-2px}
-#map .pin[aria-pressed=true] span{inset:1px}
-#map .pin[aria-pressed=true]:after{
- inset:-5px;background:#fff;border:0;clip-path:var(--hex);
- transform:none;opacity:.7;z-index:-2
-}
-#map .pin:focus-visible{outline:2px solid #fff;outline-offset:3px}
-#map .station img{background:var(--hall)}
-.geo-label,.mapbox .zoom{bottom:var(--pad);height:44px}
-.geo-label{left:var(--pad);font:500 16px 'Astra Forma',sans-serif;letter-spacing:normal;gap:10px;padding:4px 13px 4px 4px;pointer-events:none}
-.geo-label b{font:400 16px 'Astra Forma Axis Mono',monospace;padding:0 8px;height:100%;display:grid;place-items:center;background:var(--hall);color:#0d1620;border-radius:2px}
-.mapbox .zoom{right:var(--pad);gap:0}
-#map .zoom .key{
- height:100%;min-width:42px;padding:0 9px;color:#eff4fa;
- background:transparent;border-radius:3px;box-shadow:none;font:400 21px 'Astra Forma',sans-serif
-}
-#map .zoom .key:before{display:none}
-#map .zoom .key:nth-child(2){font:400 14px 'Astra Forma Axis Mono',monospace}
-#map .zoom .key:enabled:hover,.geo-view button[aria-pressed=false]:hover{background:#ffffff1a}
-@media(min-width:921px){#map .mapgrid{grid-template-columns:40fr 60fr;column-gap:5%}}
-@media(max-width:920px){
- html[data-theme] #map .mapbox{--pad:10px}
- .geo-label,.mapbox .zoom{height:40px}
- .geo-label{font-size:14px;gap:7px;padding-right:8px}
- .geo-label b{font-size:14px;padding:0 6px}
- #map .zoom .key{min-width:38px;padding:0 6px}
- .geo-view button{font-size:13px;min-height:32px;padding:0 12px}
+/* One fixed projection, with labels in the site's own typeface. */
+#map .mapgrid{grid-template-columns:37fr 63fr;column-gap:3%}
+#halls .stories{display:grid}
+#halls .story{grid-area:1/1;min-width:0}
+#halls .story[aria-hidden="true"]{visibility:hidden}
+.museum-plan{grid-area:1/2/3/3;width:100%;margin:0;align-self:center;position:relative;isolation:isolate;user-select:none;pointer-events:none}
+.museum-plan:before{content:'';position:absolute;inset:0;z-index:-1;background:
+ radial-gradient(#ccedff55 1px,transparent 1.5px) center/10% 13.158%,
+ linear-gradient(#acdaff10 1px,transparent 1px) center/5% 6.579%,
+ linear-gradient(90deg,#acdaff10 1px,transparent 1px) center/5% 6.579%,
+ radial-gradient(ellipse,#25415855,transparent 73%);mask-image:radial-gradient(ellipse,#000 20%,transparent 73%)}
+.museum-plan img{width:100%;height:auto;display:block}
+.museum-plan svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.museum-plan .callout{stroke:#ffbf43;stroke-width:2;fill:none;filter:drop-shadow(0 1px 2px #0a1018)}
+.museum-plan text{font:400 42px 'Astra Forma Axis Mono',monospace;text-anchor:middle;fill:#fff8ed;paint-order:stroke;stroke-width:5;stroke:#121822}
+@media(max-width:950px){
+ #map .mapgrid{grid-template-columns:41fr 59fr}
+ .museum-plan text{font-size:46px}
+ .museum-plan .callout{stroke-width:3}
 }
 @media(max-width:720px){
- #map .mapbox{height:clamp(380px,118vw,580px)}
- #map .volume .atlas{width:min(90%,444px)}
- #map .mapbox .pin{width:clamp(26px,7.3vw,34px);height:clamp(30px,8.5vw,39px);font-size:15px}
- #map .pin:before{inset:-1px}
- #map .pin[aria-pressed=true]:after{inset:-3px}
-}
-@media(max-width:370px){
- html[data-theme] #map .mapbox{--pad:8px}
- .geo-label{font-size:12px;padding-right:6px;gap:5px}
- #map .zoom .key{min-width:34px;padding:0 4px}
- #map .zoom .key:nth-child(2){font-size:12px}
+ #map .mapgrid{gap:16px}
+ .museum-plan{width:min(107%,540px);margin:-1% 0 -4%}
 }
 .m-console{--key-ink:#161e27;--key-fill:#e9eaec;--key-mark:#333944;position:relative;isolation:isolate;overflow:hidden;border-radius:6px;color:#192330;background:radial-gradient(ellipse at 42% 60%,#f4f3f0,transparent 71%),linear-gradient(110deg,#dddde2,#d7d9de)}
 .m-console:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(#17223026 1px,transparent 1.4px) center/84px 84px,linear-gradient(#17223009 1px,transparent 1px) center/21px 21px,linear-gradient(90deg,#17223009 1px,transparent 1px) center/21px 21px}
@@ -2107,8 +2009,6 @@ html:is([data-v="4"],[data-v="5"])[data-theme] .hero .pass{background:none;z-ind
  .feature-controls .mono{font-size:11px}
 }
 </style>
-
-
 
 <style>.billboard,.admission{display:none}
 .poster-track,.stage-pin{display:contents}
@@ -3744,9 +3644,26 @@ html[data-theme=light] #quest .steps{--route:var(--steel)}
   </div>
  </div>
 </div><div class="wrap mapgrid" id="halls">
- <div class="maphead"><div class="section-art"><h2 class="poster"><small>8 точек квеста</small>Карта <br>музея</h2></div><p class="lead">Нажми на номер, чтобы узнать об экспонате. Путь между залами показан на схеме квеста.</p></div>
- <div class="mapbox" data-shape="tr24"><div class="atlas"><img loading="lazy" src="media/8ee5b2be300e6b8e6703.webp" alt="Схема залов Музея космонавтики"><button class="pin" data-place="0" style="left:49.924%;top:77.667%" aria-label="1. Третий искусственный спутник Земли" aria-pressed="true">1</button><button class="pin" data-place="1" style="left:40.791%;top:77.667%" aria-label="2. Скафандр «Беркут»" aria-pressed="false">2</button><button class="pin" data-place="2" style="left:43.227%;top:66.889%" aria-label="3. Межпланетная ракета Циолковского" aria-pressed="false">3</button><button class="pin" data-place="3" style="left:43.531%;top:60.111%" aria-label="4. Стыковка «Союза-4» и «Союза-5»" aria-pressed="false">4</button><button class="pin" data-place="4" style="left:59.056%;top:59.444%" aria-label="5. Шлюзовой отсек станции «Мир»" aria-pressed="false">5</button><button class="pin" data-place="5" style="left:64.992%;top:50.889%" aria-label="6. Биопринтер «Орган.Авт»" aria-pressed="false">6</button><button class="pin" data-place="6" style="left:61.035%;top:40.556%" aria-label="7. Спускаемый аппарат «Марс-3»" aria-pressed="false">7</button><button class="pin" data-place="7" style="left:59.817%;top:20.222%" aria-label="8. Спускаемый аппарат «Союз ТМА-12М»" aria-pressed="false">8</button></div>
- <div class="zoom"><button class="key" aria-label="Уменьшить масштаб">−</button><button class="key" aria-label="Сбросить масштаб">100%</button><button class="key" aria-label="Увеличить масштаб">+</button></div></div>
+ <div class="maphead"><div class="section-art"><h2 class="poster"><small>8 точек квеста</small>Карта <br>музея</h2></div><p class="lead">В карточках указано, в каком зале искать каждый экспонат.</p></div>
+ <figure class="museum-plan">
+  <img loading="lazy" decoding="async" draggable="false" width="2000" height="1520" src="media/8fcf4860ed8740596c75.webp" alt="План музея. От входа слева вверху точки 01–04 идут вдоль левой стороны, 05–08 расположены справа. Позиции ориентировочные.">
+  <svg viewBox="0 0 1000 760" aria-hidden="true" focusable="false">
+   <defs>
+    <g id="museum-mark"><path fill="#101620" stroke="#ffbf43" stroke-width="2" d="M0 -13 13 0 0 13 -13 0Z"/><path fill="#ffbf43" d="M0 -7 7 0 0 7 -7 0Z"/></g>
+   </defs>
+   <g class="callout">
+    <path d="M322 229V136L390 68H452 M375 292H220L169 343H103 M336 354L224 466H158 M429 382V487L346 570H280 M713 385V257L799 171H864 M649 342L568 261V165H509 M772 381L861 292H927 M683 507L784 608H850"/>
+   </g>
+   <use href="#museum-mark" x="322" y="229"/><use href="#museum-mark" x="375" y="292"/>
+   <use href="#museum-mark" x="336" y="354"/><use href="#museum-mark" x="429" y="382"/>
+   <use href="#museum-mark" x="713" y="385"/><use href="#museum-mark" x="649" y="342"/>
+   <use href="#museum-mark" x="772" y="381"/><use href="#museum-mark" x="683" y="507"/>
+   <text x="424" y="56">01</text><text x="132" y="331">02</text>
+   <text x="187" y="454">03</text><text x="309" y="558">04</text>
+   <text x="835" y="159">05</text><text x="538" y="153">06</text>
+   <text x="898" y="280">07</text><text x="821" y="596">08</text>
+  </svg>
+ </figure>
  <div class="guide"><div class="stories" aria-live="polite"><article class="story"><img class="satellite" data-shape="tr16" src="media/67c78d7ed1f86957dc75.webp" alt="Спутник-3 в экспозиции музея" loading="lazy"><div class="station"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3LjM1OTQiIGhlaWdodD0iMjcuMzU5NCIgdmlld0JveD0iMCAwIDI3LjM1OTQgMjcuMzU5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMjA4OyYjMTYxOyYjMjA4OyYjMTkxOyYjMjA5OyYjMTMxOyYjMjA5OyYjMTMwOyYjMjA4OyYjMTg5OyYjMjA4OyYjMTg0OyYjMjA4OyYjMTg2Oy0zICYjMTk0OyYjMTgzOyAmIzIwODsmIzE3ODsmIzIwOTsmIzEzOTsmIzIwODsmIzE3NzsmIzIwOTsmIzEyODsmIzIwODsmIzE3NjsmIzIwODsmIzE4OTsiPgo8cGF0aCBpZD0iVmVjdG9yIiBkPSJNMTUuMzg5NSA3LjQwOTgyTDExLjgwMDkgMy44MjExOEMxMS41NDMzIDMuNTYzNjEgMTEuMTkzOSAzLjQxODkxIDEwLjgyOTYgMy40MTg5MUMxMC40NjU0IDMuNDE4OTEgMTAuMTE2IDMuNTYzNjEgOS44NTgzOCAzLjgyMTE4TDcuMjQxIDYuNDM4NTZDNi45ODM0MyA2LjY5NjE3IDYuODM4NzMgNy4wNDU1MyA2LjgzODczIDcuNDA5ODJDNi44Mzg3MyA3Ljc3NDEgNi45ODM0MyA4LjEyMzQ3IDcuMjQxIDguMzgxMDdMMTAuODI5NiAxMS45Njk3IiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJibGFjayIvPgo8cGF0aCBpZD0iVmVjdG9yXzIiIGQ9Ik0xOC44MDk2IDguNTQ5OEwyMS42NTk1IDUuNjk5ODciIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9ImJsYWNrIi8+CjxwYXRoIGlkPSJWZWN0b3JfMyIgZD0iTTE5Ljk0OTUgMTEuOTY5N0wyMy41MzgyIDE1LjU1ODRDMjMuNzk1OCAxNS44MTYgMjMuOTQwNCAxNi4xNjUzIDIzLjk0MDQgMTYuNTI5NkMyMy45NDA0IDE2Ljg5MzkgMjMuNzk1OCAxNy4yNDMzIDIzLjUzODIgMTcuNTAwOUwyMC45MjA4IDIwLjExODNDMjAuNjYzMiAyMC4zNzU4IDIwLjMxMzggMjAuNTIwNSAxOS45NDk1IDIwLjUyMDVDMTkuNTg1MyAyMC41MjA1IDE5LjIzNTkgMjAuMzc1OCAxOC45NzgzIDIwLjExODNMMTUuMzg5NiAxNi41Mjk2IiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJibGFjayIvPgo8cGF0aCBpZD0iVmVjdG9yXzQiIGQ9Ik0xMC4yNTk4IDIzLjkzOTVDMTAuMjU5OCAyMi4xMjU0IDkuNTM5MTQgMjAuMzg1NyA4LjI1NjQyIDE5LjEwM0M2Ljk3MzcgMTcuODIwMiA1LjIzMzk2IDE3LjA5OTYgMy40MTk5MiAxNy4wOTk2IiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJibGFjayIvPgo8cGF0aCBpZD0iVmVjdG9yXzUiIGQ9Ik0xMC42NjA5IDEyLjEzODRDMTAuNDAzNCAxMi4zOTYgMTAuMjU4NyAxMi43NDU0IDEwLjI1ODcgMTMuMTA5N0MxMC4yNTg3IDEzLjQ3NCAxMC40MDM0IDEzLjgyMzMgMTAuNjYwOSAxNC4wODA5TDEzLjI3ODMgMTYuNjk4M0MxMy41MzU5IDE2Ljk1NTkgMTMuODg1MyAxNy4xMDA2IDE0LjI0OTYgMTcuMTAwNkMxNC42MTM4IDE3LjEwMDYgMTQuOTYzMiAxNi45NTU5IDE1LjIyMDggMTYuNjk4M0wyMC4xMTgxIDExLjgwMUMyMC4zNzU3IDExLjU0MzQgMjAuNTIwNCAxMS4xOTQgMjAuNTIwNCAxMC44Mjk3QzIwLjUyMDQgMTAuNDY1NSAyMC4zNzU3IDEwLjExNjEgMjAuMTE4MSA5Ljg1ODQ4TDE3LjUwMDggNy4yNDExQzE3LjI0MzIgNi45ODM1MyAxNi44OTM4IDYuODM4ODMgMTYuNTI5NSA2LjgzODgzQzE2LjE2NTIgNi44Mzg4MyAxNS44MTU5IDYuOTgzNTMgMTUuNTU4MiA3LjI0MTFMMTAuNjYwOSAxMi4xMzg0WiIgc3Ryb2tlLXdpZHRoPSIyLjI3OTk1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iYmxhY2siLz4KPC9nPgo8L3N2Zz4K" alt=""><span class="mono">Точка 01 / 08</span></div><h3>Третий искусственный спутник Земли</h3><p class="hall">Зал «Утро космической эры»</p><p>Эту научную лабораторию готовили к запуску первой, а на орбиту она вышла третьей.</p></article><article class="story"><div class="station"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3LjM1OTQiIGhlaWdodD0iMjcuMzU5NCIgdmlld0JveD0iMCAwIDI3LjM1OTQgMjcuMzU5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMjA4OyYjMTQ1OyYjMjA4OyYjMTgxOyYjMjA5OyYjMTI4OyYjMjA4OyYjMTg2OyYjMjA5OyYjMTMxOyYjMjA5OyYjMTMwOyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0zLjQxOTkyIDcuOTc5ODJWNS42OTk4N0MzLjQxOTkyIDUuMDk1MTkgMy42NjAxMyA0LjUxNTI4IDQuMDg3NyA0LjA4NzdDNC41MTUyOCAzLjY2MDEzIDUuMDk1MTkgMy40MTk5MiA1LjY5OTg3IDMuNDE5OTJINy45Nzk4MiIgc3Ryb2tlLXdpZHRoPSIyLjI3OTk1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0id2hpdGUiLz4KPHBhdGggaWQ9IlZlY3Rvcl8yIiBkPSJNMTkuMzc5NiAzLjQxOTkySDIxLjY1OTVDMjIuMjY0MiAzLjQxOTkyIDIyLjg0NDEgMy42NjAxMyAyMy4yNzE3IDQuMDg3N0MyMy42OTkyIDQuNTE1MjggMjMuOTM5NSA1LjA5NTE5IDIzLjkzOTUgNS42OTk4N1Y3Ljk3OTgyIiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzMiIGQ9Ik0yMy45Mzk1IDE5LjM3OTZWMjEuNjU5NUMyMy45Mzk1IDIyLjI2NDIgMjMuNjk5MiAyMi44NDQxIDIzLjI3MTcgMjMuMjcxN0MyMi44NDQxIDIzLjY5OTIgMjIuMjY0MiAyMy45Mzk1IDIxLjY1OTUgMjMuOTM5NUgxOS4zNzk2IiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzQiIGQ9Ik03Ljk3OTgyIDIzLjkzOTVINS42OTk4N0M1LjA5NTE5IDIzLjkzOTUgNC41MTUyOCAyMy42OTkyIDQuMDg3NyAyMy4yNzE3QzMuNjYwMTMgMjIuODQ0MSAzLjQxOTkyIDIyLjI2NDIgMy40MTk5MiAyMS42NTk1VjE5LjM3OTYiIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjxwYXRoIGlkPSJWZWN0b3JfNSIgZD0iTTkuMTE5NzkgMTUuOTU5NkM5LjExOTc5IDE1Ljk1OTYgMTAuODI5OCAxOC4yMzk2IDEzLjY3OTcgMTguMjM5NkMxNi41Mjk2IDE4LjIzOTYgMTguMjM5NiAxNS45NTk2IDE4LjIzOTYgMTUuOTU5NiIgc3Ryb2tlLXdpZHRoPSIyLjI3OTk1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0id2hpdGUiLz4KPHBhdGggaWQ9IlZlY3Rvcl82IiBkPSJNMTAuMjU5OCAxMC4yNTk4SDEwLjI3MTIiIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjxwYXRoIGlkPSJWZWN0b3JfNyIgZD0iTTE3LjA5OTYgMTAuMjU5OEgxNy4xMTEiIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjwvZz4KPC9zdmc+Cg==" alt=""><span class="mono">Точка 02 / 08</span></div><h3>Скафандр «Беркут»</h3><p class="hall">Зал «Утро космической эры»</p><p>В «Беркуте» Алексей Леонов впервые вышел в открытый космос. В музее ты увидишь дубликат его скафандра.</p></article><article class="story"><div class="station"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3LjM1OTQiIGhlaWdodD0iMjcuMzU5NCIgdmlld0JveD0iMCAwIDI3LjM1OTQgMjcuMzU5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMjA4OyYjMTYwOyYjMjA4OyYjMTc2OyYjMjA4OyYjMTg2OyYjMjA4OyYjMTgxOyYjMjA5OyYjMTMwOyYjMjA4OyYjMTc2OyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xMy42Nzk3IDE3LjA5OTZWMjIuNzk5NUMxMy42Nzk3IDIyLjc5OTUgMTcuMTMzOCAyMi4xNzI1IDE4LjIzOTYgMjAuNTE5NUMxOS40NzA4IDE4LjY3MjggMTguMjM5NiAxNC44MTk3IDE4LjIzOTYgMTQuODE5NyIgc3Ryb2tlLXdpZHRoPSIyLjI3OTk1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0id2hpdGUiLz4KPHBhdGggaWQ9IlZlY3Rvcl8yIiBkPSJNNS4xMjk4OCAxOC44MDk2QzMuNDE5OTIgMjAuMjQ2IDIuODQ5OTMgMjQuNTA5NSAyLjg0OTkzIDI0LjUwOTVDMi44NDk5MyAyNC41MDk1IDcuMTEzNDQgMjMuOTM5NSA4LjU0OTggMjIuMjI5NUM5LjM1OTE5IDIxLjI3MTkgOS4zNDc3OSAxOS44MDE0IDguNDQ3MjEgMTguOTEyMkM4LjAwNDExIDE4LjQ4OTMgNy40MjA0MyAxOC4yNDQ5IDYuODA4MTggMTguMjI2QzYuMTk1OTQgMTguMjA3IDUuNTk4MjcgMTguNDE0OSA1LjEyOTg4IDE4LjgwOTZaIiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzMiIGQ9Ik0xMC4yNTk4IDEzLjY3OTdDMTAuODY2NCAxMi4xMDU5IDExLjYzMDIgMTAuNTk3MyAxMi41Mzk3IDkuMTc2OEMxMy44NjggNy4wNTMwMSAxNS43MTc1IDUuMzA0MzYgMTcuOTEyNCA0LjA5NzE3QzIwLjEwNzMgMi44ODk5OSAyMi41NzQ1IDIuMjY0NDIgMjUuMDc5NCAyLjI3OTk1QzI1LjA3OTQgNS4zODA2OCAyNC4xOTAyIDEwLjgyOTggMTguMjM5NiAxNC44MTk3QzE2Ljc5OTUgMTUuNzI5OSAxNS4yNzE5IDE2LjQ5MzYgMTMuNjc5NyAxNy4wOTk2TDEwLjI1OTggMTMuNjc5N1oiIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjxwYXRoIGlkPSJWZWN0b3JfNCIgZD0iTTEwLjI1OTggMTMuNjc5N0g0LjU1OTlDNC41NTk5IDEzLjY3OTcgNS4xODY4OCAxMC4yMjU2IDYuODM5ODQgOS4xMTk4MkM4LjY4NjYgNy44ODg2NSAxMi41Mzk3IDkuMTc2ODIgMTIuNTM5NyA5LjE3NjgyIiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8L2c+Cjwvc3ZnPgo=" alt=""><span class="mono">Точка 03 / 08</span></div><h3>Межпланетная ракета Циолковского</h3><p class="hall">Зал «Творцы космической эры»</p><p>Для этой ракеты Циолковский придумал вращающиеся кресла, а каюту представлял просторной, как гостиная.</p></article><article class="story"><div class="station"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3LjM1OTQiIGhlaWdodD0iMjcuMzU5NCIgdmlld0JveD0iMCAwIDI3LjM1OTQgMjcuMzU5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMjA4OyYjMTYxOyYjMjA5OyYjMTMwOyYjMjA5OyYjMTM5OyYjMjA4OyYjMTg2OyYjMjA4OyYjMTkwOyYjMjA4OyYjMTc4OyYjMjA4OyYjMTg2OyYjMjA4OyYjMTc2OyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xMC4yNTk4IDE5LjM3OTZINy45Nzk4MkM2LjQ2ODEyIDE5LjM3OTYgNS4wMTgzMyAxOC43NzkgMy45NDk0IDE3LjcxMDFDMi44ODA0NyAxNi42NDEyIDIuMjc5OTUgMTUuMTkxNCAyLjI3OTk1IDEzLjY3OTdDMi4yNzk5NSAxMi4xNjggMi44ODA0NyAxMC43MTgyIDMuOTQ5NCA5LjY0OTI3QzUuMDE4MzMgOC41ODAzNCA2LjQ2ODEyIDcuOTc5ODIgNy45Nzk4MiA3Ljk3OTgySDEwLjI1OTgiIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjxwYXRoIGlkPSJWZWN0b3JfMiIgZD0iTTE3LjA5OTYgNy45Nzk4MkgxOS4zNzk2QzIwLjg5MTMgNy45Nzk4MiAyMi4zNDEgOC41ODAzNCAyMy40MSA5LjY0OTI3QzI0LjQ3ODkgMTAuNzE4MiAyNS4wNzk0IDEyLjE2OCAyNS4wNzk0IDEzLjY3OTdDMjUuMDc5NCAxNS4xOTE0IDI0LjQ3ODkgMTYuNjQxMiAyMy40MSAxNy43MTAxQzIyLjM0MSAxOC43NzkgMjAuODkxMyAxOS4zNzk2IDE5LjM3OTYgMTkuMzc5NkgxNy4wOTk2IiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzMiIGQ9Ik05LjExOTc5IDEzLjY3OTdIMTguMjM5NiIgc3Ryb2tlLXdpZHRoPSIyLjI3OTk1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0id2hpdGUiLz4KPC9nPgo8L3N2Zz4K" alt=""><span class="mono">Точка 04 / 08</span></div><h3>Стыковка «Союза-4» и «Союза-5»</h3><p class="hall">Зал «Космический дом на орбите»</p><p>Подними взгляд. Над тобой макет двух кораблей, которые первыми состыковались на орбите с людьми на борту.</p></article><article class="story"><div class="station"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3LjM1OTQiIGhlaWdodD0iMjcuMzU5NCIgdmlld0JveD0iMCAwIDI3LjM1OTQgMjcuMzU5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMjA4OyYjMTU2OyYjMjA4OyYjMTg0OyYjMjA5OyYjMTI4OyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0yMy4xODc4IDcuMzkxNkMyNC40MTc2IDkuMjUwNSAyNS4wNzU1IDExLjQyOTIgMjUuMDgwMSAxMy42NThDMjUuMDg0NyAxNS44ODY5IDI0LjQzNTggMTguMDY4MyAyMy4yMTM3IDE5LjkzMjNDMjEuOTkxNSAyMS43OTYyIDIwLjI0OTggMjMuMjYxIDE4LjIwMzkgMjQuMTQ1NUMxNi4xNTggMjUuMDI5OSAxMy44OTc2IDI1LjI5NTIgMTEuNzAyNSAyNC45MDg0IiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzIiIGQ9Ik00LjE3MTUyIDE5Ljk2NzhDMi45NDE3IDE4LjEwODQgMi4yODQwNiAxNS45MjkyIDIuMjc5OTcgMTMuNjk5OUMyLjI3NTg4IDExLjQ3MDYgMi45MjU1MiA5LjI4OTA1IDQuMTQ4NSA3LjQyNTE2QzUuMzcxNDggNS41NjEyNyA3LjExNDEyIDQuMDk2ODcgOS4xNjA3OSAzLjIxMzE3QzExLjIwNzUgMi4zMjk0NiAxMy40NjgzIDIuMDY1MjUgMTUuNjYzNiAyLjQ1MzIyIiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzMiIGQ9Ik0xNy4wOTk2IDEzLjY3OTdDMTcuMDk5NiAxNS41Njg1IDE1LjU2ODUgMTcuMDk5NiAxMy42Nzk3IDE3LjA5OTZDMTEuNzkwOSAxNy4wOTk2IDEwLjI1OTggMTUuNTY4NSAxMC4yNTk4IDEzLjY3OTdDMTAuMjU5OCAxMS43OTA5IDExLjc5MDkgMTAuMjU5OCAxMy42Nzk3IDEwLjI1OThDMTUuNTY4NSAxMC4yNTk4IDE3LjA5OTYgMTEuNzkwOSAxNy4wOTk2IDEzLjY3OTdaIiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzQiIGQ9Ik0yMy45Mzk1IDUuNjk5ODdDMjMuOTM5NSA2Ljk1OTA1IDIyLjkxODcgNy45Nzk4MiAyMS42NTk1IDcuOTc5ODJDMjAuNDAwMyA3Ljk3OTgyIDE5LjM3OTYgNi45NTkwNSAxOS4zNzk2IDUuNjk5ODdDMTkuMzc5NiA0LjQ0MDY5IDIwLjQwMDMgMy40MTk5MiAyMS42NTk1IDMuNDE5OTJDMjIuOTE4NyAzLjQxOTkyIDIzLjkzOTUgNC40NDA2OSAyMy45Mzk1IDUuNjk5ODdaIiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzUiIGQ9Ik03Ljk3OTgyIDIxLjY1OTVDNy45Nzk4MiAyMi45MTg3IDYuOTU5MDUgMjMuOTM5NSA1LjY5OTg3IDIzLjkzOTVDNC40NDA2OSAyMy45Mzk1IDMuNDE5OTIgMjIuOTE4NyAzLjQxOTkyIDIxLjY1OTVDMy40MTk5MiAyMC40MDAzIDQuNDQwNjkgMTkuMzc5NiA1LjY5OTg3IDE5LjM3OTZDNi45NTkwNSAxOS4zNzk2IDcuOTc5ODIgMjAuNDAwMyA3Ljk3OTgyIDIxLjY1OTVaIiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8L2c+Cjwvc3ZnPgo=" alt=""><span class="mono">Точка 05 / 08</span></div><h3>Шлюзовой отсек станции «Мир»</h3><p class="hall">Зал «Космический дом на орбите»</p><p>В таком отсеке космонавты готовились к выходу в открытый космос. Загляни внутрь — там виден скафандр.</p></article><article class="story"><div class="station"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3LjM1OTQiIGhlaWdodD0iMjcuMzU5NCIgdmlld0JveD0iMCAwIDI3LjM1OTQgMjcuMzU5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMjA4OyYjMTQ1OyYjMjA4OyYjMTg0OyYjMjA4OyYjMTkwOyYjMjA4OyYjMTkxOyYjMjA5OyYjMTI4OyYjMjA4OyYjMTg0OyYjMjA4OyYjMTg5OyYjMjA5OyYjMTMwOyYjMjA4OyYjMTgxOyYjMjA5OyYjMTI4OyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik02LjgzOTg0IDIwLjUxOTVINC41NTk5QzMuOTU1MjIgMjAuNTE5NSAzLjM3NTMgMjAuMjc5MyAyLjk0NzczIDE5Ljg1MTdDMi41MjAxNiAxOS40MjQyIDIuMjc5OTUgMTguODQ0MyAyLjI3OTk1IDE4LjIzOTZWMTIuNTM5N0MyLjI3OTk1IDExLjkzNSAyLjUyMDE2IDExLjM1NTEgMi45NDc3MyAxMC45Mjc1QzMuMzc1MyAxMC41IDMuOTU1MjIgMTAuMjU5OCA0LjU1OTkgMTAuMjU5OEgyMi43OTk1QzIzLjQwNDIgMTAuMjU5OCAyMy45ODQxIDEwLjUgMjQuNDExNiAxMC45Mjc1QzI0LjgzOTIgMTEuMzU1MSAyNS4wNzk0IDExLjkzNSAyNS4wNzk0IDEyLjUzOTdWMTguMjM5NkMyNS4wNzk0IDE4Ljg0NDMgMjQuODM5MiAxOS40MjQyIDI0LjQxMTYgMTkuODUxN0MyMy45ODQxIDIwLjI3OTMgMjMuNDA0MiAyMC41MTk1IDIyLjc5OTUgMjAuNTE5NUgyMC41MTk1IiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzIiIGQ9Ik02LjgzOTg0IDEwLjI1OThWMy40MTk5MkM2LjgzOTg0IDMuMTE3NTggNi45NTk5NSAyLjgyNzYzIDcuMTczNzMgMi42MTM4NEM3LjM4NzUyIDIuNDAwMDUgNy42Nzc0OCAyLjI3OTk1IDcuOTc5ODIgMi4yNzk5NUgxOS4zNzk2QzE5LjY4MTkgMi4yNzk5NSAxOS45NzE5IDIuNDAwMDUgMjAuMTg1NiAyLjYxMzg0QzIwLjM5OTQgMi44Mjc2MyAyMC41MTk1IDMuMTE3NTggMjAuNTE5NSAzLjQxOTkyVjEwLjI1OTgiIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjxwYXRoIGlkPSJWZWN0b3JfMyIgZD0iTTcuOTc5ODIgMTUuOTU5NkgxOS4zNzk2QzIwLjAwOTEgMTUuOTU5NiAyMC41MTk1IDE2LjQ3IDIwLjUxOTUgMTcuMDk5NlYyMy45Mzk1QzIwLjUxOTUgMjQuNTY5IDIwLjAwOTEgMjUuMDc5NCAxOS4zNzk2IDI1LjA3OTRINy45Nzk4MkM3LjM1MDIzIDI1LjA3OTQgNi44Mzk4NCAyNC41NjkgNi44Mzk4NCAyMy45Mzk1VjE3LjA5OTZDNi44Mzk4NCAxNi40NyA3LjM1MDIzIDE1Ljk1OTYgNy45Nzk4MiAxNS45NTk2WiIgc3Ryb2tlLXdpZHRoPSIyLjI3OTk1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0id2hpdGUiLz4KPC9nPgo8L3N2Zz4K" alt=""><span class="mono">Точка 06 / 08</span></div><h3>Биопринтер «Орган.Авт»</h3><p class="hall">Стенд 3D-биопечати</p><p>Этот принтер создали, чтобы выращивать живые ткани и микроорганы в космическом полёте.</p></article><article class="story"><div class="station"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3LjM1OTQiIGhlaWdodD0iMjcuMzU5NCIgdmlld0JveD0iMCAwIDI3LjM1OTQgMjcuMzU5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMjA4OyYjMTU2OyYjMjA4OyYjMTc2OyYjMjA5OyYjMTI4OyYjMjA5OyYjMTI5Oy0zIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTI1LjA3OTQgMTMuNjc5N0MyNS4wNzk0IDE5Ljk3NTYgMTkuOTc1NiAyNS4wNzk0IDEzLjY3OTcgMjUuMDc5NEM3LjM4Mzc4IDI1LjA3OTQgMi4yNzk5NSAxOS45NzU2IDIuMjc5OTUgMTMuNjc5N0MyLjI3OTk1IDcuMzgzNzggNy4zODM3OCAyLjI3OTk1IDEzLjY3OTcgMi4yNzk5NUMxOS45NzU2IDIuMjc5OTUgMjUuMDc5NCA3LjM4Mzc4IDI1LjA3OTQgMTMuNjc5N1oiIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjxwYXRoIGlkPSJWZWN0b3JfMiIgZD0iTTEzLjY3OTQgMi4yNzk5NUMxMi4xNjc3IDMuNzkxNjUgMTEuMzE4NSA1Ljg0MTk1IDExLjMxODUgNy45Nzk4MkMxMS4zMTg1IDEwLjExNzcgMTIuMTY3NyAxMi4xNjggMTMuNjc5NCAxMy42Nzk3QzE1LjE5MTEgMTUuMTkxNCAxNy4yNDE0IDE2LjA0MDcgMTkuMzc5MyAxNi4wNDA3QzIxLjUxNzIgMTYuMDQwNyAyMy41Njc1IDE1LjE5MTQgMjUuMDc5MiAxMy42Nzk3IiBzdHJva2Utd2lkdGg9IjIuMjc5OTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8L2c+Cjwvc3ZnPgo=" alt=""><span class="mono">Точка 07 / 08</span></div><h3>Спускаемый аппарат «Марс-3»</h3><p class="hall">Зал исследований Луны и планет</p><p>Этот аппарат первым совершил мягкую посадку на поверхность Марса.</p></article><article class="story"><div class="station"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3LjM1OTQiIGhlaWdodD0iMjcuMzU5NCIgdmlld0JveD0iMCAwIDI3LjM1OTQgMjcuMzU5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMjA4OyYjMTYxOyYjMjA4OyYjMTkwOyYjMjA5OyYjMTQyOyYjMjA4OyYjMTgzOyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0yMy45Mzk1IDUuNjk5ODdDMjMuOTM5NSA3LjU4ODY0IDE5LjM0NiA5LjExOTc5IDEzLjY3OTcgOS4xMTk3OUM4LjAxMzM4IDkuMTE5NzkgMy40MTk5MiA3LjU4ODY0IDMuNDE5OTIgNS42OTk4N0MzLjQxOTkyIDMuODExMSA4LjAxMzM4IDIuMjc5OTUgMTMuNjc5NyAyLjI3OTk1QzE5LjM0NiAyLjI3OTk1IDIzLjkzOTUgMy44MTExIDIzLjkzOTUgNS42OTk4N1oiIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjxwYXRoIGlkPSJWZWN0b3JfMiIgZD0iTTMuNDE5OTIgNS42OTk4N1YyMS42NTk1QzMuNDE5OTIgMjIuNTY2NSA0LjUwMDg2IDIzLjQzNjQgNi40MjQ5NCAyNC4wNzc4QzguMzQ5MDIgMjQuNzE5MSAxMC45NTg2IDI1LjA3OTQgMTMuNjc5NyAyNS4wNzk0QzE2LjQwMDcgMjUuMDc5NCAxOS4wMTA0IDI0LjcxOTEgMjAuOTM0NCAyNC4wNzc4QzIyLjg1ODUgMjMuNDM2NCAyMy45Mzk1IDIyLjU2NjUgMjMuOTM5NSAyMS42NTk1VjUuNjk5ODciIHN0cm9rZS13aWR0aD0iMi4yNzk5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjwvZz4KPC9zdmc+Cg==" alt=""><span class="mono">Точка 08 / 08</span></div><h3>Спускаемый аппарат «Союз ТМА-12М»</h3><p class="hall">Рядом с выставочным залом</p><p>Найди капсулу, в которой Скворцов, Артемьев и Свонсон вернулись на Землю в 2014 году.</p></article></div><div class="controls"><button type="button" class="key" data-move="-1" aria-label="Назад, карта музея"><svg aria-hidden="true" class="icon"><use href="#nazad"/></svg></button><button type="button" class="key" data-move="1" aria-label="Вперёд, карта музея"><svg aria-hidden="true" class="icon"><use href="#dalee"/></svg></button>
 </div></div>
 </div></section>
@@ -4360,58 +4277,14 @@ new IntersectionObserver(([entry])=>{
 document.addEventListener('visibilitychange',refreshTimer);
 tick();
 
-const pins=all('.pin'),atlas=one('.atlas'),zoomButtons=all('.zoom button');
-// The building plan already contains the path. Highlight the selected stop.
-pins.forEach(pin=>{const tag=document.createElement('span');tag.textContent=pin.textContent;pin.replaceChildren(tag)});
-let place=0,zoom=1;
-let panX=0,panY=0,drag=null;
-function positionAtlas(){
- const xLimit=atlas.offsetWidth*(zoom-1)/2,yLimit=atlas.offsetHeight*(zoom-1)/2;
- panX=Math.max(-xLimit,Math.min(xLimit,panX));
- panY=Math.max(-yLimit,Math.min(yLimit,panY));
- atlas.style.transform='translate('+panX+'px,'+panY+'px) scale('+zoom+')';
-}
-function focusPin(){
- const target=pins[place];
- panX=(.5-parseFloat(target.style.left)/100)*atlas.offsetWidth*zoom;
- panY=(.5-parseFloat(target.style.top)/100)*atlas.offsetHeight*zoom;
- positionAtlas();
-}
-new ResizeObserver(focusPin).observe(atlas);
-atlas.addEventListener('pointerdown',e=>{
- if(zoom===1||!e.isPrimary||e.button!==0)return;
- drag={id:e.pointerId,x:e.clientX,y:e.clientY,px:panX,py:panY};
-});
-atlas.addEventListener('pointermove',e=>{
- if(!drag||drag.id!==e.pointerId||!e.buttons)return;
- const x=e.clientX-drag.x,y=e.clientY-drag.y;
- if(!atlas.classList.contains('panning')){
-  if(Math.hypot(x,y)<5)return;
-  atlas.setPointerCapture(e.pointerId);
-  atlas.classList.add('panning');
- }
- panX=drag.px+x;panY=drag.py+y;positionAtlas();
-});
-function endPan(e){
- if(drag?.id!==e.pointerId)return;
- drag=null;atlas.classList.remove('panning');
-}
-for(const type of ['pointerup','pointercancel','lostpointercapture'])atlas.addEventListener(type,endPan);
+const exhibits=all('#halls .story');
+let place=0;
 function selectPlace(i){
- place=(i+pins.length)%pins.length;
- all('.story').forEach((a,j)=>a.hidden=place!==j);
- pins.forEach((pin,j)=>pin.setAttribute('aria-pressed',place===j));
- atlas.classList.toggle('magnified',zoom>1);
- focusPin();
- atlas.style.setProperty('--inv',1/zoom);
- zoomButtons[0].disabled=zoom===1;
- zoomButtons[1].textContent=zoom*100+'%';
- zoomButtons[2].disabled=zoom===2;
- atlas.dispatchEvent(new CustomEvent('stationchange',{detail:place}));
+ place=(i+exhibits.length)%exhibits.length;
+ exhibits.forEach((article,j)=>article.setAttribute('aria-hidden',place!==j));
+ one('#halls .stories').dispatchEvent(new CustomEvent('stationchange',{detail:place}));
 }
-pins.forEach((pin,i)=>pin.onclick=()=>selectPlace(i));
 all('[data-move]').forEach(b=>b.onclick=()=>selectPlace(place+Number(b.dataset.move)));
-zoomButtons.forEach((b,i)=>b.onclick=()=>{zoom=i===1?1:Math.max(1,Math.min(2,zoom+(i-1)*.5));selectPlace(place)});
 selectPlace(0);
 
 function selectDay(day){
@@ -4764,155 +4637,6 @@ new ResizeObserver(()=>{
  }));
 })();
 </script>
-<script>const loadMuseum=()=>fetch('media/18d0dc129d366b387adb.json').then(r=>r.json());</script>
-<script>/* Orthographic view of the guide GLB, with event markers in model coordinates.
-   Station 2, 4, 5 and 7 use the actual exhibit centres. Other anchors are illustrative. */
-(()=>{
- const box=one('.mapbox'),flat=one('.atlas>img');
- const originals=pins.map(el=>[el.style.left,el.style.top]);
- const stations=[[-1,3,36],[6,4,17],[20,3,9],[16.8,4,-6.5],[-11.5,4,-32],[-15,2,-15],[-19.3,3,-35.2],[11,2,-51.8]];
- // Museum guide, M_HALLS. Stations without a confirmed hall use
- // neutral markers.
- const halls={utro:'#F0B898',tvortsy:'#EDCB6E',dom:'#9CC4EA',vest:'#E6D6BC',kino:'#C9BCE4',
-  luna:'#BDB0EA',mezhdu:'#98D7B9',chelovechestvu:'#E8A8BF',park:'#B5D592'};
- const areas=['utro','utro','tvortsy','dom','dom',null,'luna',null];
- const colors=areas.map(key=>halls[key]||'#e4ebf3');
- const canvas=document.createElement('canvas'),W=canvas.width=1440,H=canvas.height=1704;
- canvas.setAttribute('aria-label','Объёмный план Музея космонавтики, оба этажа');
- canvas.role='img';
- const project=([x,h,z])=>[12*(58+.94*x-.342*z),12*(84+.68*(.342*x+.94*z)-.733*h),.733*(.342*x+.94*z)+.68*h];
- const decode=b64=>new Int16Array(Uint8Array.from(atob(b64),c=>c.charCodeAt(0)).buffer);
- const surfaces={AM_cafe:[227,193,153],CafeBridge:[177,210,228],BridgeRail:[237,245,255]};
- for(const [key,hex] of Object.entries(halls)){
-  surfaces['Zone_'+key]=hex.slice(1).match(/../g).map(v=>parseInt(v,16));
- }
- // Highlight the visible floor only, keeping walls and exhibits in front.
- const highlight=document.createElement('canvas');
- highlight.width=W;highlight.height=H;
- highlight.className='hall-glow';
- highlight.setAttribute('aria-hidden','true');
- let paintHall=()=>{};
- function render(meshes){
-  const ctx=canvas.getContext('2d'),image=ctx.createImageData(W,H),pix=image.data;
-  const depth=new Float32Array(W*H).fill(-1e5);
-  const zones=new Uint8Array(W*H),keys=Object.keys(halls);
-  for(const [name,,v,f] of meshes){
-   const zone=name.startsWith('Zone_')?keys.indexOf(name.slice(5))+1:0;
-   const un=decode(v),indices=decode(f),verts=[];
-   for(let j=0;j<un.length;j+=3)verts.push(project([un[j]/100,un[j+1]/100,un[j+2]/100]));
-   const color=surfaces[name]||(name.startsWith('Wall')?[149,172,198]:name.startsWith('EX')?[196,216,235]:name.startsWith('Floor')?[39,51,72]:[125,151,179]);
-   for(let k=0;k<indices.length;k+=3){
-    const [x,y,z]=verts[indices[k]],[a,b,c]=verts[indices[k+1]],[r,s,t]=verts[indices[k+2]];
-    const ux=a-x,uy=b-y,vx=r-x,vy=s-y,det=ux*vy-uy*vx;
-    if(Math.abs(det)<.01)continue;
-    const dx=((c-z)*vy-(t-z)*uy)/det,dy=((t-z)*ux-(c-z)*vx)/det;
-    const light=.45+.68*Math.max(0,(1+dx*6+dy*3)/Math.hypot(1,dx*12,dy*12));
-    const maxX=Math.min(W-1,Math.max(x,a,r)),maxY=Math.min(H-1,Math.max(y,b,s));
-    const x0=Math.max(0,Math.ceil(Math.min(x,a,r)));
-    for(let py=Math.max(0,Math.ceil(Math.min(y,b,s)));py<=maxY;py++){
-     for(let px=x0;px<=maxX;px++){
-      const u=((px-x)*vy-(py-y)*vx)/det,w=((py-y)*ux-(px-x)*uy)/det;
-      if(u<0||w<0||u+w>1)continue;
-      const pos=py*W+px,d=z+dx*(px-x)+dy*(py-y);
-      if(d<depth[pos])continue;
-      depth[pos]=d;zones[pos]=zone;
-      for(let j=0;j<3;j++)pix[4*pos+j]=light*color[j];
-      pix[4*pos+3]=255;
-     }
-    }
-   }
-  }
-  for(let i=0;i<depth.length;i++){
-   const d=depth[i];if(d<-1e4)continue;
-   const shade=(depth[i-4*W-3]>d+.6?.68:1)*(depth[i-10*W-7]>d+1.35?.78:1);
-   const edge=Math.min(depth[i-2*W],depth[i-2])<d-.45?42:0;
-   const zone=zones[i],rim=zone&&(zones[i-3]!==zone||zones[i+3]!==zone||zones[i-3*W]!==zone||zones[i+3*W]!==zone);
-   for(let j=0;j<3;j++){
-    const c=pix[4*i+j];
-    pix[4*i+j]=zone?c*shade*(rim?1.06:.68)+edge:c*shade+edge;
-   }
-  }
-  ctx.putImageData(image,0,0);
-  const overlay=highlight.getContext('2d'),glow=overlay.createImageData(W,H);
-  let last=-1;
-  paintHall=()=>{
-   const zone=keys.indexOf(areas[place])+1;
-   if(last===zone)return;
-   last=zone;
-   if(!zone){overlay.clearRect(0,0,W,H);return}
-   const tint=surfaces['Zone_'+areas[place]];
-   for(let i=0;i<zones.length;i++){
-    const k=4*i;
-    if(zones[i]!==zone){glow.data[k+3]=0;continue}
-    glow.data[k]=tint[0];glow.data[k+1]=tint[1];glow.data[k+2]=tint[2];glow.data[k+3]=142;
-   }
-   overlay.putImageData(glow,0,0);
-  };
-  paintHall();
- }
- const loc=stations.map(project),offsets=[[-86,48],[50,0],[100,39],[98,-25],[106,62],[-62,30],[-110,-44],[78,-68]];
- const dots=loc.map(([x,y],i)=>[x+offsets[i][0],y+offsets[i][1]]);
- // Offset the badges from their anchors, especially where stations on the
- // original flat plan are closer together than a touch target.
- const flatLoc=originals.map(([x,y])=>[parseFloat(x)*6.57,parseFloat(y)*9]);
- const flatDots=[[429,710],[188,710],[181,612],[165,505],[476,528],[518,439],[489,343],[289,176]];
- function leaders(points,badges,w,h){
-  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
-  svg.setAttribute('viewBox','0 0 '+w+' '+h);
-  svg.setAttribute('aria-hidden','true');
-  svg.classList.add('geo-lines');
-  svg.innerHTML=points.map(([x,y],i)=>'<g stroke="'+colors[i]+'"><path d="M'+x+' '+y+' L'+badges[i].join(' ')+'" stroke-width="'+w/260+'"/><circle cx="'+x+'" cy="'+y+'" r="'+w/120+'" stroke-width="'+w/320+'" fill="#121b29"/></g>').join('');
-  return svg;
- }
- const lines=leaders(loc,dots,W,H),flatLines=leaders(flatLoc,flatDots,657,900);
- flat.after(flatLines);
- const switcher=document.createElement('div');
- switcher.className='geo-view';
- switcher.setAttribute('role','group');
- switcher.setAttribute('aria-label','Вид карты');
- switcher.innerHTML='<button>3D</button><button>Схема квеста</button>';
- box.append(switcher);atlas.prepend(canvas,highlight,lines);
- function change(volume){
-  box.classList.toggle('volume',volume);
-  all('button',switcher).forEach((el,i)=>el.setAttribute('aria-pressed',volume===(i===0)));
-  canvas.hidden=highlight.hidden=!volume;flat.hidden=volume;
-  lines.style.display=volume?'':'none';
-  flatLines.style.display=volume?'none':'';
-  pins.forEach((el,i)=>{
-   const [x,y]=volume?dots[i]:flatDots[i];
-   el.style.setProperty('--pin',colors[i]);
-   el.style.left=100*x/(volume?W:657)+'%';
-   el.style.top=100*y/(volume?H:900)+'%';
-  });
-  zoom=1;selectPlace(place);
- }
- all('button',switcher).forEach((el,i)=>el.onclick=()=>change(i===0));
- const label=document.createElement('div');
- label.className='geo-label';
- label.innerHTML='<b></b><span></span>';
- box.append(label);
- const names=['Спутник-3','Беркут','Ракета','Стыковка','Станция «Мир»','Биопринтер','Марс-3','Союз ТМА'];
- atlas.addEventListener('stationchange',()=>{
-  one('#halls').style.setProperty('--hall',colors[place]);
-  label.firstChild.textContent=String(place+1).padStart(2,'0');
-  label.lastChild.textContent=names[place];
-  paintHall();
- });
- change(true);
- const nearMap=new IntersectionObserver(entries=>{
-  if(!entries.some(entry=>entry.isIntersecting))return;
-  nearMap.disconnect();
-  if(typeof loadMuseum==='function'){
-   loadMuseum().then(render).catch(()=>{
-    change(false);
-    one('button',switcher).disabled=true;
-   });
-  }else render(museumMeshes);
- },{rootMargin:'800px 0px'});
- nearMap.observe(box);
- window.hallProjection={canvas,loc};
-})();
-</script>
 <script>/* Schematic index. The adjacent floor plan is the geographic reference. */
 (()=>{
  const root=one('.mission'),grid=one('.m-grid'),track=one('.m-track'),tabs=all('.m-switch button');
@@ -5094,7 +4818,7 @@ new ResizeObserver(()=>{
   active[mode]=(j+n)%n;
   if(!mode)selectPlace(active[0]);else update();
  }
- atlas.addEventListener('stationchange',e=>{
+ one('#halls .stories').addEventListener('stationchange',e=>{
   if(active[0]===e.detail&&mode!==0)return;
   active[0]=e.detail;
   if(mode!==0){mode=0;draw()}else update();
