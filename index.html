@@ -3132,26 +3132,6 @@ body :is(p,.lead,.steps p,.day li>div,.day small,.answers summary,.m-description
  }
 }
 
-.steps .prize-step{
- display:grid;grid-template-columns:minmax(0,1fr) clamp(112px,11vw,175px);
- column-gap:clamp(12px,1.3vw,20px);align-items:start
-}
-.prize-step img{
- grid-area:1/2/3/3;width:100%;aspect-ratio:1.36;object-fit:contain;align-self:center;
- filter:drop-shadow(0 8px 7px #152b3b20)
-}
-.prize-step a{font-weight:550;text-decoration:underline;text-underline-offset:.16em}
-@media(max-width:920px){
- .steps .prize-step{grid-template-columns:minmax(0,1fr) clamp(80px,24vw,118px)}
- .prize-step h3{grid-column:1/-1}
- .prize-step img{grid-row:2}
-}
-@media(max-width:480px){
- .steps .prize-step{display:flow-root}
- .prize-step img{float:right;width:26%;margin:12px 0 7px 12px}
- .prize-step p{hyphens:none}
-}
-
 /* The mixed edition follows the blue and ivory stock of the collaboration. */
 html[data-theme=auto]{
  --night:var(--steel);--paper:var(--cream);--ink:#203d4e;--slate:var(--steel);
@@ -3177,7 +3157,7 @@ html[data-theme=auto] .band .airlock:is(:hover,:focus-visible) .bolt{
  background:var(--gold);color:var(--graphite)
 }
 html[data-theme=auto] .band.light h2{color:var(--steel)}
-html[data-theme=auto] .light .steps h3 span{background:var(--steel);color:var(--cream)}
+
 html[data-theme=auto] .notice{background:linear-gradient(123deg,var(--blue),#284a5e)}
 html[data-theme=auto] .goods .good{background:var(--sky)}
 html[data-theme=auto] .goods .good .product-label{background:#203e50}
@@ -3414,67 +3394,79 @@ html[data-theme=auto] #map>.surface,
 html[data-theme=auto] #map>.surface:before{background:#121822;--upper:var(--steel)}
 html[data-theme=auto] #plan>.surface{--upper:#121822}
 html[data-theme=auto] #quest>.surface{
- background:var(--relief) center top/cover no-repeat,radial-gradient(ellipse at 75% 23%,#7194a6,transparent 35%),
+ background:var(--relief) center top/cover no-repeat,
  linear-gradient(105deg,var(--blue),var(--steel) 76%,#385b6d)
 }
-#quest .quest-grid{
- display:grid;grid-template-columns:55fr 45fr;gap:0;
- align-items:center
-}
-#quest .brief{display:contents}
-#quest .section-art{grid-column:1;align-self:end}
-#quest .lead{grid-column:1;align-self:start;max-width:34ch;margin-top:1.2em}
-#quest .questpic{
- display:block;position:relative;grid-area:1/2/3/3;width:clamp(150px,15vw,228px);
- margin:auto;min-height:0;aspect-ratio:auto;border-radius:12% / 7%;
- border:5px solid #202026;box-shadow:0 0 0 2px #98a2aa,0 12px 30px #10243160,0 0 82px #fff8ed59;
-}
-#quest .questpic img{position:static;width:100%;height:auto}
+/* A single route with three stops. The photo and copy share the same left edge. */
+#quest .quest-grid{display:block}
+#quest .brief{padding:0;display:grid;grid-template-columns:1.55fr 1fr;gap:0 6%;align-items:end}
+#quest .section-art{align-items:center}
+#quest .lead{max-width:31ch;margin:0 0 .25em;color:inherit;text-wrap:balance}
 #quest .steps{
- grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.3vw,23px);
- margin:clamp(28px,3.8vw,60px) 0 28px
+ --space:clamp(22px,3vw,54px);
+ --route:var(--gold);
+ grid-column:1/-1;
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space);
+ margin:clamp(36px,4.6vw,72px) 0 32px
 }
-#quest .steps li{
- display:flex;flex-direction:column;position:relative;padding:clamp(16px,1.6vw,27px);
- background:var(--cream);--cut:clamp(28px,4vw,68px);
- clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));
- border:none;color:var(--steel)
-}
-#quest .steps img{
- align-self:flex-end;width:51%;aspect-ratio:1.12;object-fit:cover;margin:0 0 1.15em;
-}
-#quest .steps .prize-step img{object-fit:contain}
+html[data-theme=light] #quest .steps{--route:var(--steel)}
+#quest .steps li{position:relative;padding:0;border:0;min-width:0}
 #quest .steps h3{
- display:block;font:700 clamp(18px,2.05vw,31px)/1.07 'Astra Forma Round','Astra Forma',sans-serif;
- letter-spacing:-.025em;text-transform:uppercase
+ display:flex;align-items:center;gap:.55em;
+ font:600 clamp(21px,2.1vw,32px)/1.12 'Astra Forma Round','Astra Forma',sans-serif;
+ letter-spacing:-.02em;color:inherit
 }
 #quest .steps h3 span{
- position:absolute;top:calc(var(--cut) + 2px);background:none;display:block;
- color:var(--steel);clip-path:none;font:400 16px/1 'Astra Forma Axis Mono',monospace
+ color:var(--route);background:none;width:auto;aspect-ratio:auto;clip-path:none;
+ font:400 .82em/1 'Astra Forma Axis Mono',monospace;letter-spacing:0
 }
-#quest .steps h3:before{
- content:'';display:block;width:1.36em;height:.47em;
- background:var(--chevrons) left center/auto 100% repeat-x;
- transform:rotate(180deg);margin:0 0 .22em
+#quest .steps img{
+ display:block;width:100%;aspect-ratio:1.9;object-fit:cover;
+ margin:clamp(14px,1.35vw,22px) 0;
+ border-radius:3px
 }
-#quest .steps p{margin:12px 5% 10px 0;font-size:clamp(15px,1.18vw,18px);color:#284b60}
-#quest .brief>.textlink{grid-column:1/-1;justify-self:center}
+#quest .steps .prize-step img{
+ object-fit:contain;padding:2%;
+ background:radial-gradient(ellipse at 63% 86%,#cd7537 1%,#844327 35%,#331f1b 86%)
+}
+#quest .steps p{max-width:42ch;margin:0;color:inherit;font-size:clamp(16px,1.25vw,19px);line-height:1.45;text-wrap:pretty}
+#quest .steps a{font-weight:550;text-decoration:underline;text-underline-offset:.16em}
+#quest .brief>.textlink{grid-column:1/-1;justify-self:start}
+#quest .steps li:before,#quest .steps li:not(:last-child):after{
+ content:'';position:absolute;pointer-events:none
+}
+#quest .steps li:before{width:9px;height:9px;background:var(--route);rotate:45deg;left:2px;top:0}
+#quest .steps li:not(:last-child):after{
+ background:currentColor;opacity:.5;top:4px;left:19px;
+ width:calc(100% + var(--space) - 25px);height:1px
+}
+@media(min-width:851px){
+ #quest .steps li{padding-top:30px}
+ #quest .section-art .poster br{display:none}
+ #quest .section-art .poster{font-size:clamp(32px,3.55vw,56px);width:auto}
+ #quest .section-art .page-sticker{width:21%;margin:0 0 0 auto;align-self:center}
+}
 @media(max-width:850px){
- #quest .steps{grid-template-columns:1fr}
- #quest .steps li{display:block;--cut:24px;padding:22px}
- #quest .steps img{float:right;width:30%;max-width:170px;margin:0 0 12px 18px}
- #quest .steps h3 span{position:static;display:inline;margin-right:8px;font-size:.78em}
- #quest .steps h3:before{display:none}
- #quest .steps p{max-width:none;margin-bottom:0}
+ #quest .brief{display:block}
+ #quest .steps{display:block;margin:32px 0 22px}
+ #quest .lead{max-width:36ch;margin-top:16px;text-wrap:pretty}
+ #quest .steps li{padding-left:clamp(25px,5vw,36px)}
+ #quest .steps li:not(:last-child){padding-bottom:32px}
+ #quest .steps li:before{top:9px}
+ #quest .steps li:not(:last-child):after{top:26px;left:6px;bottom:-1px;width:1px;height:auto}
+ #quest .steps h3{font-size:clamp(21px,5.9vw,28px)}
+ #quest .steps p{max-width:55ch}
+ #quest .steps img{aspect-ratio:2.08}
+ #quest .brief>.textlink{margin-left:clamp(25px,5vw,36px)}
 }
-@media(max-width:620px){
- #quest .quest-grid{grid-template-columns:1fr}
- #quest .questpic{grid-area:3/1/4/2;width:clamp(130px,39vw,188px);margin-top:24px}
- #quest .steps li{padding:18px}
- #quest .steps img{width:26%;margin:0 0 10px 10px}
- #quest .steps h3{font-size:clamp(16px,4.7vw,25px)}
- #quest .steps p{margin:8px 0 4px;line-height:1.35}
+@media(prefers-reduced-motion:no-preference){
+ @supports (animation-timeline:view()){
+  #quest .steps li:before{
+   animation:reach-stop linear both;animation-timeline:view();animation-range:entry 0% entry 75%
+  }
+ }
 }
+@keyframes reach-stop{from{opacity:.3;scale:.7}to{opacity:1;scale:1}}
 @media(max-width:760px) and (orientation:landscape) and (prefers-reduced-motion:no-preference){
  header[data-poster] .show-date{display:flex;font-size:clamp(14px,2.9vw,20px)}
  html[data-v="1"] header .brand img{width:28vw}
@@ -3715,16 +3707,23 @@ html[data-theme=auto] #quest>.surface{
  <div class="brief"><div class="section-art"><h2 class="poster"><small>Квест в телефоне</small>Операция <br>Восток</h2></div>
  <p class="lead">Собери ракету в залах музея 23 и 24 января с 11:00 до 17:00.</p>
  <ol class="steps">
- <li><img loading="lazy" src="media/fcfbb97a4536bf6c81ec.webp" alt=""><h3><span>01</span>Открывай квест</h3><p>Отсканируй QR-код на входе, чтобы открыть квест на телефоне.</p></li>
- <li><img loading="lazy" src="media/e7c31661a16fe0164f62.webp" alt=""><h3><span>02</span>Ищи экспонаты</h3><p>Найди экспонаты по карте и ответь на вопросы операторов. За каждый верный ответ получишь деталь ракеты.</p></li>
+ <li>
+  <h3><span>01</span>Открой квест</h3>
+  <img loading="lazy" src="media/fcfbb97a4536bf6c81ec.webp" alt="Посетитель с телефоном у ракеты в зале музея">
+  <p>Отсканируй QR-код на входе в музей. Квест откроется на телефоне.</p>
+ </li>
+ <li>
+  <h3><span>02</span>Собери ракету</h3>
+  <img loading="lazy" src="media/e7c31661a16fe0164f62.webp" alt="Посетители изучают экспонаты у витрины">
+  <p>Ищи экспонаты по карте и отвечай на вопросы операторов. Каждый верный ответ открывает деталь ракеты.</p>
+ </li>
  <li class="prize-step">
+  <h3><span>03</span>Дай старт</h3>
   <img loading="lazy" src="media/0473944b1ef9397eb6f4.webp" alt="Белый и оранжевый смартфоны realme">
-  <h3><span>03</span>Получай призы</h3>
-  <p>Запусти ракету в ЦУП и получи промокод на игровые бонусы. Ты также сможешь выиграть призы от технологичного партнёра <a href="#partner">realme</a>.</p>
+  <p>Запусти ракету в ЦУП, чтобы получить промокод на игровые бонусы и участвовать в розыгрыше призов от технологичного партнёра <a href="#partner">realme</a>.</p>
  </li>
  </ol>
  <a class="textlink" href="#map">Открыть карту <svg aria-hidden="true" class="icon"><use href="#dalee"/></svg></a></div>
- <figure class="questpic"><img loading="lazy" src="media/28861026caf8380b6cd3.webp" alt="Стартовый экран квеста «Операция Восток»"></figure>
 </div></section>
 <section class="band" id="map"><div hidden class="wrap mission" aria-label="Маршрут" role="region">
  <div class="m-head"><h2>Маршрут</h2><div class="m-switch" role="group" aria-label="Вид маршрута"><button>Станции</button><button>Гости</button><button>Мерч</button></div><a href="#halls" class="m-plan">План залов ↘</a></div>
